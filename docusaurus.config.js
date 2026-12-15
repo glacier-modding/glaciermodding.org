@@ -68,7 +68,7 @@ module.exports = {
                             to: "/tools/online/xtea",
                         },
                         {
-                            label: "Material Overrides",
+                            label: "Material Overrides (SMFv2)",
                             to: "/material-overrides",
                         }
                     ],
@@ -140,6 +140,12 @@ module.exports = {
         colorMode: {
             defaultMode: "dark",
         },
+        announcementBar: {
+            id: 'qn3.2',
+            content: '<strong>Note!</strong> Simple Mod Framework and GlacierKit have recently updated with entirely new formats. Info and guides may be inaccurate for a time. <a href="/docs/quickentity3.2">Learn more about what this means.</a>',
+            backgroundColor: '#aa0009',
+            textColor: '#e3e3e3'
+        }
     },
     themes: [
         '@docusaurus/theme-mermaid',
