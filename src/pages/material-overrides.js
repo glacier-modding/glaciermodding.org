@@ -20,6 +20,11 @@ export default function MaterialOverrides() {
         try {
             const jsonData = JSON.parse(text);
 
+            if (!jsonData.MATI && jsonData.id) {
+                setMessage(`The .material.json you've uploaded appears to be for SMFv3. This tool is only for SMFv2 .material.json files.\nGlacierKit can convert .material.json files to .material.entity.json files natively.\nExtract the MATI as a JSON to your project, right click it in the GlacierKit project view, and click Create Material Entity.`);
+                return;
+            }
+
             if (jsonData.MATI.startsWith("[") && jsonData.MATI.endsWith(".pc_mi")) {
                 jsonData.MATT = jsonData.MATI.replace(".pc_mi", ".pc_entitytype");
                 jsonData.MATB = jsonData.MATI.replace(".pc_mi", ".pc_entityblueprint");
@@ -53,8 +58,8 @@ export default function MaterialOverrides() {
 
     return (
         <Layout
-            title="Material overrides"
-            description="Automatically populate overrides section in a material.json file"
+            title="Material overrides (SMFv2)"
+            description="Automatically populate overrides section in a (legacy SMFv2) material.json file"
         >
             <main>
                 <div className="container margin-vert--lg">
@@ -70,7 +75,7 @@ export default function MaterialOverrides() {
                             color: "var(--ifm-navbar-link-color)"
                         }}
                     >
-                        <h2>Drop your material.json file here</h2>
+                        <h2>Drop your (legacy SMFv2) material.json file here</h2>
                         <p>and overrides will be automatically added into it.</p>
                         {message && (
                             <div>
