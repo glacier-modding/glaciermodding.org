@@ -294,7 +294,7 @@ Let's also delete the original `Floor` entity, now that we have custom geometry 
 In GlacierKit, press the save button.
 
 ## Regenerating the NAVP and AIRG again
-Let's open NavKit, and just as before, extract the scene, build the obj, navp, and airg, and replace the original NAVP and AIRG files in our mod. You don't need to redeploy to do this, as it operates directly on what is in game at the moment of generation.
+Let's open NavKit, and just as before, extract the scene, build the GLB, NAVP, and AIRG (`Extract > Extract Scene, build navp and airg`), and replace the original NAVP and AIRG files in our mod. You don't need to redeploy to do this, as it operates directly on what is in game at the moment of generation.
 ![navkit_regenerated.jpg](/img/customcampaigns/navkit_regenerated.jpg)
 
 Redeploy, relaunch, and start the mission.

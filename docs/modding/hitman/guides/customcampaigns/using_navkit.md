@@ -18,7 +18,7 @@ Now that we know why we need NavKit when making custom levels, let's install it.
 ## Installing NavKit
 To install NavKit, click the link above, download the latest release `.msi` installer file, and run it.
 
-You will need to make sure you have ZHMModSDK installed (described in the [previous step](scene_modified.md)).
+You will need to make sure you have ZHMModSDK installed (described in the [previous step](scene_modified.md)), with the NavKitSDKMod mod that sends the scene to NavKit. Copy `NavKitSDKMod.dll` from the [NavKitSDKMod release](https://github.com/glacier-modding/NavKitSDKMod/releases) named in the NavKit release notes to the `Retail\mods` folder, and enable `NavKitSDKMod` in the ZHMModSDK menu in game.
 
 You will need to install [Blender](https://www.blender.org/download/), as NavKit uses it to build a 3D mesh of the extracted scene with the level's geometry. 
 
@@ -26,18 +26,22 @@ You will also need to install the latest Visual C++ Redistributable from https:/
 
 That's it, now you should be able to launch the `NavKit.exe` file and see the NavKit user interface.
 
-![navkit.jpg](/img/customcampaigns/navkit.jpg)
+![navkit.jpg](/img/navkit/tutorials/navkit_main_window.jpg)
+
+> For a step by step guide to every part of NavKit, see the [NavKit tutorials](/docs/modding/hitman/tools/navkit/tutorials).
 
 ## Using NavKit
-The first thing you may notice is the cell grid and the coordinate axes. Note that here Y is up and Z is forward, unlike in Hitman, which is Z-up and Y-forward. This is due to the tool NavKit uses ([Recast](https://recastnav.com/)) under the hood for a lot of the generation features. Don't worry, it will automatically convert between the coordinate systems as needed.
+The first thing you may notice is the coordinate axes. Note that here Y is up and Z is forward, unlike in Hitman, which is Z-up and Y-forward. This is due to the tool NavKit uses ([Recast](https://recastnav.com/)) under the hood for a lot of the generation features. Don't worry, it will automatically convert between the coordinate systems as needed.
 
-With NavKit you can load, save, and visualize NAVP and AIRG files. You can also do the same with OBJ files, which are 3D model files.
+With NavKit you can load, save, and visualize NAVP and AIRG files, and many of the other files a map needs, such as crowd maps and 2D maps. You can also do the same with GLB files, which are 3D model files.
 
 The main way to use NavKit is to follow these 4 steps:
 1. Extract a scene from the game to a `.nav.json` file.
-2. Take the `.nav.json` file and use it to build a `.obj` file.
-3. Take the `.obj` file and use it to build a `.navp`. file.
-4. Take the `.navp` file and use it to build a `.airg` file.
+2. Take the `.nav.json` file and use it to build a `.glb` file (a 3D mesh of the scene).
+3. Take the `.nav.json` and `.glb` files and use them to build a `.navp` file.
+4. Take the `.navp` and `.glb` files and use them to build a `.airg` file.
+
+> `Extract > Extract Scene, build navp and airg` does all four steps in one go. In this guide we will do them one at a time, to see what each step does.
 
 Once you have the NAVP and AIRG files, you can tell your custom mission to use them and the NPCs will follow your custom level geometry.
 
@@ -88,9 +92,9 @@ Let's take a look at the original New York NAVP and see why this is happening.
 First we need to extract the original NAVP and AIRG.
 
 ## Loading a NAVP file and AIRG from the game files
-In NavKit, click `File > Open Navp from Rpkg`. In the dropdown, scroll down until you see `greedy/mission_raccoon/scene_raccoon_basic.navp`. Click it and then click `Open Navp`.
+In NavKit, click `File > Open > Navmesh from Rpkg`. Type `raccoon` in the box at the top to filter the list, and click `[assembly:/_pro/scenes/missions/greedy/mission_raccoon/scene_raccoon_basic.navp].pc_navp`. Then click `Open Navp`.
 
-Now, click `File > Open Airg from Rpkg`. In the dropdown, scroll down until you see `greedy/mission_raccoon/scene_raccoon_basic_scene.airg`. Click it and then click `Open Airg`.
+Now, click `File > Open > Airg from Rpkg`. Type `raccoon` in the box at the top, and click `[assembly:/_pro/scenes/missions/greedy/mission_raccoon/scene_raccoon_basic_scene.airg].pc_airg`. Then click `Open Airg`.
 
 Once they are both done loading, you should see both the NAVP and AIRG displayed in NavKit.
 ![new_york_navp_and_airg.jpg](/img/customcampaigns/new_york_navp_and_airg.jpg)
@@ -109,63 +113,65 @@ The first step to generating a new NAVP file and a new AIRG file is to extract a
 For this we will need to set a couple of settings. Click `Settings > NavKit Settings`.
 
 1. Set your `Hitman 3` directory by pressing the `Browse` button next to `Hitman Directory`.
-2. Set the `Output` directory to a directory of your choice by pressing the `Browse` button next to `Output Directory`. It should be on a drive that has a decent amount of space. I recommend a drive with at least 1 GB of free space, since there will need to be a lot of ALOC (collision) files extracted and an OBJ file will need to be generated. While the ALOC files are small, the OBJ files can get pretty large.
+2. Set the `Output` directory to a directory of your choice by pressing the `Browse` button next to `Output Directory`. It should be on a drive that has a decent amount of space. I recommend a drive with at least 1 GB of free space, since there will need to be a lot of ALOC (collision) files extracted and a GLB file will need to be generated. While the ALOC files are small, the GLB files can get pretty large.
 3. Set the `blender.exe` path by pressing the `Browse` button next to `Blender Executable`.
 
-Now that the settings are configured. Make sure Hitman is running and your custom mission is loaded.
+Click `OK` to save the settings. Now that the settings are configured, make sure Hitman is running and your custom mission is loaded.
 
 Click `Extract > Extract Scene from game`.
 
-This may take a few minutes, as it walks the entity tree to gather all the entities with collision and extracts all the ALOC files the scenario uses from the RPKG files. Once you have the ALOC files extracted, the next time you export, it will be faster.
+NavKit connects to NavKitSDKMod in the game, which walks the entity tree and sends NavKit the scene: the meshes, rooms, pathfinding boxes and seed points, and the other entities NavKit uses. NavKit saves it as `output.nav.json` in your output folder and loads it.
 
-Once it is done, you should see some red boxes appear in NavKit. These are `Pathfinding Boxes` with an `Exclude` type. They tell NPCs to avoid that region, even if it is within a valid NAVP area.
+> If the game has an older NavKitSDKMod than your NavKit needs, NavKit tells you which version to install. Install it, restart the game, and extract again.
+
+Once it is done, you should see the scene's bounding box and some red boxes appear in NavKit. These are `Pathfinding Boxes` with an `Exclude` type. They tell NPCs to avoid that region, even if it is within a valid NAVP area.
 ![navkit_extracted_scene.jpg](/img/customcampaigns/navkit_extracted_scene.jpg)
 
 Now that you have the scene extracted, let's save it so we can load it later if we want.
 
-To save the extracted scene, click `File > Save Scene`.
+To save the extracted scene, click `File > Save > Scene`.
 
 You can save the file anywhere, but it can be helpful to keep a copy of all the outputs in the output folder. To stay organized, let's create a new folder in the `output` folder for our campaign named `Hitman Campaign Demo`. Create another new folder in that folder named `Bank`. Then name the file `bank.nav.json` and click the `Save` button.
 
-## Building an OBJ (3D mesh) of the scene
+## Building a GLB (3D mesh) of the scene
 Now that we have the scene extracted, you can close Hitman if you want.
 
-Click `Build > Build obj from Scene`.
+Click `Build > Build GLB from Scene`.
 
-This may take a few minutes as well, and when it's done, you will see a 3D representation of your custom mission comprised of the collision files for all the entities in the level. These are lower fidelity models of the 3D models of the level geometry that are used to calculate collisions efficiently.
+This may take a few minutes, as NavKit extracts all the ALOC (collision) files the scene uses from the RPKG files and uses Blender to put them together. Once you have the ALOC files extracted, the next time you build, it will be faster. When it's done, you will see a 3D representation of your custom mission comprised of the collision files for all the entities in the level. These are lower fidelity models of the 3D models of the level geometry that are used to calculate collisions efficiently.
 
 ![navkit_obj_built.jpg](/img/customcampaigns/navkit_obj_built.jpg)
 
 As you can see, the new chair is there, and the crate has been moved to the new location.
 
-Let's save this OBJ file so we can load it again later if we want.
+Let's save this GLB file so we can load it again later if we want.
 
-Save it as `bank.obj` in your new `Bank` folder by clicking `File > Save Obj`.
+Save it as `bank.glb` in your new `Bank` folder by clicking `File > Save > GLB`.
 
 Now let's build the NAVP.
 
-## Building a NAVP from an OBJ and NavKit scene file
-Now that we have the `NavKit Scene` file and the `OBJ` file loaded for our custom mission, click `Build > Build Navp from Obj and Scene`.
+## Building a NAVP from a GLB and NavKit scene file
+Now that we have the `NavKit Scene` file and the `GLB` file loaded for our custom mission, click `Build > Build Navmesh from GLB and Scene`.
 
 After around a minute, the new navp should be loaded.
 ![navkit_generated_navp.jpg](/img/customcampaigns/navkit_generated_navp.jpg)
 
 You can see that the new navp has been generated and there are now cutouts for both the chairs. In this case, it also generated some sloped ares on the chairs, but since they are not connected to anything, they shouldn't cause any issues.
 
-> If you'd like to experiment with the settings, you can lower the `Max Climb` or `Max Slope` values using the sliders on the `Navp menu` (the left sidebar) and regenerate the NAVP, but for the tutorial we'll proceed with this version.
+> If you'd like to experiment with the settings, you can lower the `Max Climb` or `Max Slope` values in `Settings > Recast Settings` and regenerate the NAVP, but for the tutorial we'll proceed with this version.
 
-Once you are satisfied with the NAVP, click `File > Save Navp` and save it to your `Bank` folder as `bank.navp`.
+Once you are satisfied with the NAVP, click `File > Save > Navp` and save it to your `Bank` folder as `bank.navp`.
 
 The AIRG waypoints and connections still go through the new chair, so let's build the AIRG.
 
 ## Building an AIRG from a NAVP file
-Now that we have the NAVP loaded, click `Build > Build Airg from Navp`.
+Now that we have the NAVP and GLB loaded, click `Build > Build Airg from Navmesh and GLB`.
 
 This may take a few minutes. When it's done, you should see that the airg waypoints and connections mostly no longer go through the new chair.
 
 > The AIRG will connect over small gaps like corners or small obstacles. This is OK because it's just used for the initial pathfinding calculation. If the NPC determines it can walk from one AIRG waypoint to another, it will perform the pathfinding calculation using the NAVP to determine the actual path it will walk.
 
-Click `File > Save Airg` and in your new `Bank` folder, save the file as `bank.airg`.
+Click `File > Save > Airg` and in your new `Bank` folder, save the file as `bank.airg`.
 
 Now we have a new NAVP file and a new AIRG file for our custom scene that uses the new level geometry properly. Let's make the custom scene use these files.
 
@@ -218,7 +224,7 @@ In GlacierKit, go to the `Text tools` tab on the left sidebar and enter:
 `[assembly:/_pro/scenes/missions/hitman_campaign_demo/mission_bank/scene_bank.navp].pc_navp`  
 into the `Hash calculator`. Click the copy icon next to the `Hex` field, to copy the value `00DCA47815BC371B`.
 
-Let's save another copy of our NAVP file, this time to the actual mod. In NavKit, click the `Save Navp` button and navigate to `[HITMAN DIRECTORY]/Simple Mod Framework/Mods/HitmanCampaignDemo/bank/chunk12/`, and use our hashed value `00DCA47815BC371B` for the name.
+Let's save another copy of our NAVP file, this time to the actual mod. In NavKit, click `File > Save > Navp` and navigate to `[HITMAN DIRECTORY]/Simple Mod Framework/Mods/HitmanCampaignDemo/bank/chunk12/`, and use our hashed value `00DCA47815BC371B` for the name.
 
 Now the game will be able to find and load our NAVP file.
 
@@ -273,7 +279,7 @@ In GlacierKit, go to the `Text tools` tab on the left sidebar and enter:
 `[assembly:/_pro/scenes/missions/hitman_campaign_demo/mission_bank/scene_bank.airg].pc_airg`  
 into the `Hash calculator`. Click the copy icon next to the `Hex` field, to copy the value `0065C805E39F128A`.
 
-Let's save another copy of our AIRG file, this time to the actual mod. In NavKit, click the `Save Airg` button and navigate to `[HITMAN DIRECTORY]/Simple Mod Framework/Mods/HitmanCampaignDemo/bank/chunk12/`, and use our hashed value `0065C805E39F128A` for the name.
+Let's save another copy of our AIRG file, this time to the actual mod. In NavKit, click `File > Save > Airg` and navigate to `[HITMAN DIRECTORY]/Simple Mod Framework/Mods/HitmanCampaignDemo/bank/chunk12/`, and use our hashed value `0065C805E39F128A` for the name.
 
 Now the game will be able to find and load our AIRG file.
 
