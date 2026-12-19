@@ -7,14 +7,15 @@ description: Importing, editing and exporting MJBA animations
 Animations (`.mjba`) can be imported onto a character mesh, edited, and exported back. This works for character meshes
 from all three games in Hitman: World of Assassination (Hitman 2016, Hitman 2 and Hitman 3).
 
-The example below uses Agent 47's suit and his standing idle, but the steps are the same for any character.
+The example below uses Agent 47's suit and the idle he plays while standing still in it, but the steps are the same for any
+character.
 
 | File                                         | Hash               | Path in GlacierKit                        |
 | -------------------------------------------- | ------------------ | ----------------------------------------- |
 | Mesh (`.prim`)                               | `007749C5E756ACF0` | `.../agent47_s2_suit.weightedprim](bodypart).pc_weightedprim` |
 | Mesh skeleton (`.borg`)                      | `00015C2AAD155541` | `.../agent47_s2_suit.weightedprim](bodypart).pc_bonerig`      |
 | Animation rig (`.mrtr`)                      | `00E71E841B0C2B05` | `[assembly:/geometry/characters/_export_rigs/biped~~.xml].pc_rtr` |
-| Animation (`.mjba`)                          | `00F837DF464B2072` | `.../hm_stand_idle.xmdtake](assembly:/geometry/characters/_export_rigs/biped~~.xml).pc_animation` |
+| Animation (`.mjba`)                          | `00908BF8682B6AB3` | `.../hm_stand_idle_suit_relaxed.xmdtake](assembly:/geometry/characters/_export_rigs/biped~~.xml).pc_animation` |
 
 ## 1. Find and extract the files
 Use [GlacierKit](https://github.com/atampy25/glacierkit/releases/latest), with the game selected in its settings.
@@ -41,12 +42,20 @@ To extract the example files:
  1. Search for `007749C5E756ACF0` and click `[agent47_s2_suit.weightedprim](bodypart)`.
  2. Click *Extract file*, and save it in an empty folder, like `C:\workspace\output\007749C5E756ACF0.PRIM`.
  3. In *References*, click `00015C2AAD155541.BORG`, then *Extract file* and save it in the same folder.
- 4. Search for `hm_stand_idle.xmd` and click `[hm_stand_idle.xmdtake](assembly:/geometry/characters/_export_rigs/biped~~.xml).animation`,
-    under `animations > hitman01 > movement > 003_stand idle`. It's `00F837DF464B2072`. Extract it to the same folder.
+ 4. Search for `hm_stand_idle_suit_relaxed.xmd` and click
+    `[hm_stand_idle_suit_relaxed.xmdtake](assembly:/geometry/characters/_export_rigs/biped~~.xml).animation`, under
+    `animations > hitman01 > movement > 004_idles_fidgets > stand > disguises`. It's `00908BF8682B6AB3`. Extract it to
+    the same folder.
  5. In its *References*, click `00E71E841B0C2B05.MRTR`, and extract it to the same folder.
 
 Keep the file names that GlacierKit suggests (`HASH.TYPE`). Each file is saved with a `.meta` file next to it. Because
 the `.mrtr` is in the same folder as the `.mjba`, the add-on finds it on its own in step 4.
+
+:::tip
+47 has more than one standing idle. When he stops he plays `hm_stand_idle` (`00F837DF464B2072`) for a moment, then
+after about 10 seconds he moves into `hm_stand_idle_suit_relaxed`, which plays for most of the time he stands still.
+That's why the example edits the relaxed one: the change is easy to see in game.
+:::
 
 ## 2. Start with an empty scene
  1. Open Blender and make sure this add-on is enabled (*Edit > Preferences > Add-ons*, search for "Glacier").
@@ -66,7 +75,7 @@ the `.mrtr` is in the same folder as the `.mjba`, the add-on finds it on its own
 
 ## 4. Import the animation
  1. Select the armature: click `00015C2AAD155541` in the Outliner. Selecting one of its mesh pieces works too.
- 2. *File > Import > Glacier Animation (.mjba)*, and select `00F837DF464B2072.MJBA`. The options on the right are:
+ 2. *File > Import > Glacier Animation (.mjba)*, and select `00908BF8682B6AB3.MJBA`. The options on the right are:
     * *Keep Bone Lengths* (on): keep the proportions of the mesh skeleton. Turn it off to use the rig's proportions.
     * *Root Motion* (on): move the armature object along the path that the character walks. The mesh pieces are
       parented to the armature so they follow it.
@@ -98,7 +107,7 @@ locations are exported; scale is ignored.
 ## 6. Export to `.mjba`
  1. Select the armature (in *Object Mode* or *Pose Mode*).
  2. *File > Export > Glacier Animation (.mjba)*.
- 3. Name the file after the animation it replaces, so the game loads it instead, here `00F837DF464B2072.MJBA`.
+ 3. Name the file after the animation it replaces, so the game loads it instead, here `00908BF8682B6AB3.MJBA`.
     *Keep Bone Lengths* and *Root Motion* are set to what was used on import; leave them that way.
  4. Click *Export MJBA Animation*.
 
