@@ -1,5 +1,7 @@
 ---
-sidebar_position: 6
+sidebar_position: 1
+title: NavKit
+description: Details about NavKit
 ---
 
 # NavKit
@@ -10,7 +12,7 @@ NavKit can be downloaded from [here](/navkit)
 Source code can be found [https://github.com/glacier-modding/NavKit](https://github.com/glacier-modding/NavKit)
 :::
 
-A tool for creating custom Navp (Navmesh) and Airg (AI Reasoning Grid) files for Hitman WoA.
+A tool for creating the files needed for custom maps in HITMAN: World of Assassination, 007 First Light and Hitman: Absolution: scenes, scene meshes, navmeshes (NAVP and NMSH), AI reasoning grids (AIRG), crowd maps (CRMD), 2D maps (GFXF and GFX), voxel spaces (VOXL) and scatter data (SCDA). It can also export a scene as a Glacier brick, or as a HITMAN 3 mod.
 
 #### Installation:
 To install NavKit, click the link above, download the latest release `.msi` installer file, and run it.
@@ -32,6 +34,8 @@ Now you should be able to launch the `NavKit.exe` file and see the NavKit user i
 
 #### Usage:
 
-More details for how to use NavKit are available on the [Using NavKit](../guides/customcampaigns/using_navkit) page of the [Custom Campaign and Missions](../guides/customcampaigns) guide.
+Step by step tutorials for each part of NavKit are in the [Tutorials](/docs/modding/hitman/tools/navkit/tutorials) section, starting with [Setup and Configuration](/docs/modding/hitman/tools/navkit/tutorials/setup_and_config).
+
+More details for how to use NavKit in a custom mission are available on the [Using NavKit](/docs/modding/hitman/guides/customcampaigns/using_navkit) page of the [Custom Campaign and Missions](/docs/modding/hitman/guides/customcampaigns) guide.
 
 ![navKit](/img/navkit/gui.png)
