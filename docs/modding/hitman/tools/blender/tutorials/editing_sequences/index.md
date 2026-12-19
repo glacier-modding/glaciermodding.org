@@ -115,6 +115,53 @@ Editor*). That includes its facial animation and its events. See
 To play it in the game, put the `.entity.json` in your Simple Mod Framework mod's `content` folder (in the chunk of the
 brick), and the `.mjba` files with their original `.meta` files in `content\chunk0`. Then deploy the mod.
 
+## Make a new sequence
+A sequence can also show things the game doesn't have. This example walks the robot dog from [Making New
+Rigs](/docs/modding/hitman/tools/blender/tutorials/making_rigs/index.md) across the floor while a new camera shot
+circles it.
+
+![The robot dog's sequence in the game](/img/blender/tutorials/editing_sequences/robot_dog_sequence.jpg)
+
+### 1. Make the animations
+ * **The actor's animation**: the dog's walk, exported with *Root Motion* so the dog moves along the floor.
+ * **The camera shot**: *File > Import > Glacier Rig (.mrtr)* with a game camera rig, like `00DB205433500983.MRTR`.
+   The rig comes with a Blender camera on its camera bone. Leave *Original MJBA* empty, and animate the armature
+   object: its movement is the camera's path. Look through the camera (<kbd>Numpad 0</kbd>) to frame the shot, and key
+   *Field of View* in the *Camera* box of the *Animation* panel. Export it as a new `.mjba`, with *Root Motion*.
+
+Both animations need the same frame range. Name them after hashes of your own, as for the rigs.
+
+### 2. Add the entities
+[robot_dog_sequence.entity.json](/files/blender/tutorials/editing_sequences/robot_dog_sequence.entity.json) has
+everything the sequence needs. Copy its entities into a brick of your mod with GlacierKit or QuickEntity, and change
+the hashes to your own:
+
+| Entity | Type | What to set |
+| ------ | ---- | ----------- |
+| `RobotDogSequence` | `ZSpatialEntity` | Where the sequence happens: the animations are placed relative to it. |
+| `RobotDog` | `ZLinkedEntity` with the animation player aspect, an animated prop | `m_ResourceID`: the creature's `.prim`. |
+| `RobotDogCamera` | `ZCameraEntity` | Nothing: the sequence moves it. |
+| `SEQ_RobotDog` | `ZSequenceEntity` | `m_duration`: the length in ticks (1048576 per second). `m_sequenceOrigin`: `RobotDogSequence`. |
+| `Active Camera Track` > `ActiveCameraItem` | `ZRenderDestinationTrack` > `ZSingleActiveCameraSource` | `m_pCamera`: `RobotDogCamera`, for the whole duration. |
+| `EntityTrack_RobotDog` | `ZEntityGroup` | `m_targetEntity`: `RobotDog`. |
+| `DogBoneTrack` > `DogBones` | `ZMorphemeBoneTrack` > `ZMorphemeBoneSource` | `m_animationResourceID`: the walk. |
+| `DogTrajectoryTrack` > `DogTrajectory` | `ZMorphemeTrajectoryTrack` > `ZMorphemeTrajectorySource` | The walk again, in `CSPACE_SEQUENCE_ORIGIN`: its root motion moves the dog. |
+| `EntityTrack_Camera` | `ZEntityGroup` | `m_targetEntity`: `RobotDogCamera`. |
+| `CameraTrajectoryTrack` > `CameraTrajectory` | `ZTrajectoryTrack` > `ZMorphemeTrajectorySource` | The camera shot: moves the camera. |
+| `CameraFovTrack` > `CameraFov` | `ZEntityPropertyTrack` (`m_fFovYDeg`) > `ZMorphemeFovSource` | The camera shot again: its field of view. |
+
+Every item has an `m_startTime` and an `m_duration`. Each track lists its items in `m_aItems`, and the sequence and the
+groups list their tracks and groups in `m_aTracksAndGroups`.
+
+### 3. Play it
+Put the `.prim`, `.borg`, `.mrtr` and `.mjba` files with their `.meta.json` files in `content\chunk0`, deploy the mod,
+and start the sequence by signalling its `Start` input pin. For a test, use the
+[ZHMModSDK](https://github.com/OrfeasZ/ZHMModSDK) Editor. In a mission, connect `Start` to whatever should trigger it,
+like an area trigger. The sequence takes over the camera, letterboxes the screen, and plays the dog's walk and the
+camera shot together.
+
+Once the sequence is in the `.entity.json`, it can be imported into Blender and edited like any other.
+
 ## Limits
  * You can change, move, shorten and remove what a sequence has, but not add new actors or tracks. Add those to the
    `.entity.json` with GlacierKit or QuickEntity, then import it again.

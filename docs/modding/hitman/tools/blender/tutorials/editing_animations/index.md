@@ -100,6 +100,25 @@ Every frame has a key, so a change only affects the frame you're on. To change a
 *Dope Sheet*, select that bone's keys between two frames, delete them (<kbd>X</kbd>), and key the new pose at the
 first and last frame of that range: Blender blends in between.
 
+### Animate with an edit rig
+The game's skeleton is hard to pose by hand: its bones point wherever the game's axes point, and the arms, legs and spine
+are hidden between face, twist, muscle and attachment bones. The *Edit Rig* panel (under *Animation* in the *Glacier*
+tab) adds a temporary, simple rig to animate with instead:
+
+ 1. Select the armature (or one of its meshes) and click *Add Edit Rig*. This makes a new armature with only the main
+    bones, each pointing at the next one, and keys it with the current animation. The game armature follows it, and
+    is hidden.
+ 2. Animate the edit rig in *Pose Mode* as above. The meshes move with it.
+ 3. Export the `.mjba` as usual, with the edit rig or the game armature selected: the export saves what the edit rig
+    shows.
+ 4. When you're done, click *Apply* to key the game armature with the edit rig's animation and remove the edit rig.
+    *Discard* removes it and goes back to the game armature's own animation.
+
+Bones whose names contain a word of *Leave Out* get no bone in the edit rig and keep following their parent. The
+default leaves out the face, twist, muscle, attachment and end bones. Clear it to get every bone.
+
+![The game's bones (left) and the edit rig (right) on Agent 47's suit](/img/blender/tutorials/editing_animations/edit_rig.jpg)
+
 To make the animation longer or shorter, change *End* in the timeline.
 Everything between the *Start* and *End* frame is exported, at the scene's frame rate. Bone rotations and locations
 are exported, and bone scale too, for the few bones that the game scales (keys of a bone's scale in *Pose Mode*).
@@ -116,6 +135,10 @@ Editor*. *Add Face Pose* adds a pose that the animation doesn't use yet.
 To see the face move, import a head mesh with its `.borg`, like `00DF2AB1D3CC2BE0` (47's cinematic head, with
 `00C21B89428DDB37.BORG`), and click *Preview Face*. This keys the face bones from the weights. Click it again after
 changing a weight. The face bones are only for the preview: the weights are what gets exported.
+
+The game plays face weights in cutscene animations. When the example idle was given a smile and blinks, 47's face
+didn't change during gameplay, while the rest of the animation played. The game's own gameplay idles have no face
+weights.
 
 ### Events
 An animation can have an events file (`.atmd`): footsteps, sounds, hand poses, props to pick up, and so on. It's
@@ -140,6 +163,24 @@ To use the animation in the game, put it in the `content\chunk0` folder of a
 `.meta` next to it (GlacierKit saves it with the `.mjba`): it links the animation to its rig.
 
 ![A walk animation on a Hitman 3 suit](/img/blender/tutorials/editing_animations/mjba_animation.jpg)
+
+## Make a new animation
+An animation doesn't have to start from a game animation. This example replaces the same idle with a wave made from
+scratch:
+
+ 1. Import the mesh with its skeleton, as in step 3. Don't import an animation.
+ 2. In the *Glacier* tab, set *Rig (MRTR)* to the character's animation rig (`00E71E841B0C2B05.MRTR`) and leave
+    *Original MJBA* empty. The panel shows *None: a new animation for the rig*.
+ 3. Animate the armature (an [edit rig](#animate-with-an-edit-rig) makes this easier). Set the frame range in the
+    timeline. Here: 180 frames at 30 fps. The arm comes up, waves, and goes back down, so the loop starts and ends in
+    the idle pose.
+ 4. *File > Export > Glacier Animation (.mjba)* as `00908BF8682B6AB3.MJBA`. Untick *Root Motion*, since an idle
+    doesn't move 47. A new animation gets a new `.meta.json` that links it to the rig, so no `.meta` needs to be
+    copied.
+
+Bones the armature doesn't have keep the rig's rest pose. Face weights and bone scale keys are exported too.
+
+![A new wave animation playing as 47's idle in the game](/img/blender/tutorials/editing_animations/new_animation_ingame.jpg)
 
 ### Blend file download
 

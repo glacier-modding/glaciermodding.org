@@ -1,0 +1,491 @@
+{
+	"tempHash": "0015231C7819DA9C",
+	"tbluHash": "00811FB71E5ED43A",
+	"rootEntity": "c1a0de0000000001",
+	"entities": {
+		"c1a0de0000000001": {
+			"parent": null,
+			"name": "RobotDogSequence",
+			"factory": "[modules:/zspatialentity.class].pc_entitytype",
+			"blueprint": "[modules:/zspatialentity.class].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"position": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						}
+					}
+				}
+			}
+		},
+		"c1a0de0000000002": {
+			"parent": "c1a0de0000000001",
+			"name": "RobotDog",
+			"factory": "[assembly:/templates/aspectdummy.aspect]([modules:/zlinkedentity.class].entitytype,[assembly:/templates/_viewers/animplayeraspect.template?/anim player aspect.entitytemplate].entitytype).pc_entitytype",
+			"blueprint": "[assembly:/templates/aspectdummy.aspect]([modules:/zlinkedentity.class].entitytype,[assembly:/templates/_viewers/animplayeraspect.template?/anim player aspect.entitytemplate].entitytype).pc_entityblueprint",
+			"properties": {
+				"m_ResourceID": {
+					"type": "ZRuntimeResourceID",
+					"value": {
+						"resource": "00EBF335BF89083C",
+						"flag": "5F"
+					}
+				},
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"position": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						}
+					}
+				},
+				"m_fLODScale": {
+					"type": "float32",
+					"value": 1
+				},
+				"m_bVisible": {
+					"type": "bool",
+					"value": true
+				},
+				"m_bVisibleInBoxReflection": {
+					"type": "bool",
+					"value": true
+				},
+				"m_eRoomBehaviour": {
+					"type": "ZSpatialEntity.ERoomBehaviour",
+					"value": "ROOM_DYNAMIC"
+				}
+			}
+		},
+		"c1a0de0000000003": {
+			"parent": "c1a0de0000000001",
+			"name": "RobotDogCamera",
+			"factory": "[modules:/zcameraentity.class].pc_entitytype",
+			"blueprint": "[modules:/zcameraentity.class].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"position": {
+							"x": 0,
+							"y": -3,
+							"z": 1.5
+						}
+					}
+				},
+				"m_eProjectionType": {
+					"type": "ICameraEntity.EProjectionType",
+					"value": "ePerspectiveRH"
+				},
+				"m_fFovYDeg": {
+					"type": "float32",
+					"value": 45
+				},
+				"m_fWidth": {
+					"type": "float32",
+					"value": 16.128999710083008
+				},
+				"m_fAspectWByH": {
+					"type": "float32",
+					"value": 1
+				},
+				"m_fNearZ": {
+					"type": "float32",
+					"value": 0.05000000074505806
+				},
+				"m_fFarZ": {
+					"type": "float32",
+					"value": 3000
+				}
+			}
+		},
+		"c1a0de0000000007": {
+			"parent": "c1a0de0000000001",
+			"name": "SEQ_RobotDog",
+			"factory": "[modules:/zsequenceentity.class].pc_entitytype",
+			"blueprint": "[modules:/zsequenceentity.class].pc_entityblueprint",
+			"properties": {
+				"m_duration": {
+					"type": "ZGameTime",
+					"value": {
+						"m_nTicks": 5033164
+					}
+				},
+				"m_bLetterbox": {
+					"type": "bool",
+					"value": true
+				},
+				"m_eLetterBoxAspect": {
+					"type": "ZSequenceEntity.ELetterBoxAspect",
+					"value": "LETTERBOXASPECT_CINEMASCOPE"
+				},
+				"m_bCanBeInterrupted": {
+					"type": "bool",
+					"value": true
+				},
+				"m_sequenceOrigin": {
+					"type": "SEntityTemplateReference",
+					"value": "c1a0de0000000001",
+					"postInit": true
+				},
+				"m_aTracksAndGroups": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": [
+						"c1a0de0000000004",
+						"c1a0de0000000005",
+						"c1a0de0000000006"
+					],
+					"postInit": true
+				}
+			}
+		},
+		"c1a0de0000000004": {
+			"parent": "c1a0de0000000007",
+			"name": "Active Camera Track",
+			"factory": "[modules:/zrenderdestinationtrack.class].pc_entitytype",
+			"blueprint": "[modules:/zrenderdestinationtrack.class].pc_entityblueprint",
+			"properties": {
+				"m_aItems": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": [
+						"c1a0de0000000008"
+					],
+					"postInit": true
+				}
+			}
+		},
+		"c1a0de0000000008": {
+			"parent": "c1a0de0000000004",
+			"name": "ActiveCameraItem",
+			"factory": "[modules:/zsingleactivecamerasource.class].pc_entitytype",
+			"blueprint": "[modules:/zsingleactivecamerasource.class].pc_entityblueprint",
+			"properties": {
+				"m_startTime": {
+					"type": "ZGameTime",
+					"value": {
+						"m_nTicks": 0
+					}
+				},
+				"m_duration": {
+					"type": "ZGameTime",
+					"value": {
+						"m_nTicks": 5033164
+					}
+				},
+				"m_pCamera": {
+					"type": "SEntityTemplateReference",
+					"value": "c1a0de0000000003",
+					"postInit": true
+				}
+			}
+		},
+		"c1a0de0000000005": {
+			"parent": "c1a0de0000000007",
+			"name": "EntityTrack_RobotDog",
+			"factory": "[modules:/zentitygroup.class].pc_entitytype",
+			"blueprint": "[modules:/zentitygroup.class].pc_entityblueprint",
+			"properties": {
+				"m_targetEntity": {
+					"type": "SEntityTemplateReference",
+					"value": "c1a0de0000000002"
+				},
+				"m_aTracksAndGroups": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": [
+						"c1a0de0000000009",
+						"c1a0de000000000a"
+					],
+					"postInit": true
+				}
+			}
+		},
+		"c1a0de0000000009": {
+			"parent": "c1a0de0000000005",
+			"name": "DogBoneTrack",
+			"factory": "[modules:/zmorphemebonetrack.class].pc_entitytype",
+			"blueprint": "[modules:/zmorphemebonetrack.class].pc_entityblueprint",
+			"properties": {
+				"m_sSlotName": {
+					"type": "ZString",
+					"value": "FullBody"
+				},
+				"m_bUpperBody": {
+					"type": "bool",
+					"value": false
+				},
+				"m_entityGroup": {
+					"type": "SEntityTemplateReference",
+					"value": "c1a0de0000000005",
+					"postInit": true
+				},
+				"m_aItems": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": [
+						"c1a0de000000000b"
+					],
+					"postInit": true
+				}
+			}
+		},
+		"c1a0de000000000b": {
+			"parent": "c1a0de0000000009",
+			"name": "DogBones",
+			"factory": "[modules:/zmorphemebonesource.class].pc_entitytype",
+			"blueprint": "[modules:/zmorphemebonesource.class].pc_entityblueprint",
+			"properties": {
+				"m_startTime": {
+					"type": "ZGameTime",
+					"value": {
+						"m_nTicks": 0
+					}
+				},
+				"m_duration": {
+					"type": "ZGameTime",
+					"value": {
+						"m_nTicks": 5033164
+					}
+				},
+				"m_animationResourceID": {
+					"type": "ZRuntimeResourceID",
+					"value": {
+						"resource": "0089CC32BB2FAEF1",
+						"flag": "5F"
+					}
+				}
+			}
+		},
+		"c1a0de000000000a": {
+			"parent": "c1a0de0000000005",
+			"name": "DogTrajectoryTrack",
+			"factory": "[modules:/zmorphemetrajectorytrack.class].pc_entitytype",
+			"blueprint": "[modules:/zmorphemetrajectorytrack.class].pc_entityblueprint",
+			"properties": {
+				"m_aItems": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": [
+						"c1a0de000000000c"
+					]
+				},
+				"m_bRestoreValueAfterEnd": {
+					"type": "bool",
+					"value": false
+				},
+				"m_entityGroup": {
+					"type": "SEntityTemplateReference",
+					"value": "c1a0de0000000005",
+					"postInit": true
+				}
+			}
+		},
+		"c1a0de000000000c": {
+			"parent": "c1a0de000000000a",
+			"name": "DogTrajectory",
+			"factory": "[modules:/zmorphemetrajectorysource.class].pc_entitytype",
+			"blueprint": "[modules:/zmorphemetrajectorysource.class].pc_entityblueprint",
+			"properties": {
+				"m_startTime": {
+					"type": "ZGameTime",
+					"value": {
+						"m_nTicks": 0
+					}
+				},
+				"m_duration": {
+					"type": "ZGameTime",
+					"value": {
+						"m_nTicks": 5033164
+					}
+				},
+				"m_eCoordinateSpace": {
+					"type": "ECoordinateSpace",
+					"value": "CSPACE_SEQUENCE_ORIGIN"
+				},
+				"m_animationResourceID": {
+					"type": "ZRuntimeResourceID",
+					"value": {
+						"resource": "0089CC32BB2FAEF1",
+						"flag": "5F"
+					}
+				}
+			}
+		},
+		"c1a0de0000000006": {
+			"parent": "c1a0de0000000007",
+			"name": "EntityTrack_Camera",
+			"factory": "[modules:/zentitygroup.class].pc_entitytype",
+			"blueprint": "[modules:/zentitygroup.class].pc_entityblueprint",
+			"properties": {
+				"m_targetEntity": {
+					"type": "SEntityTemplateReference",
+					"value": "c1a0de0000000003",
+					"postInit": true
+				},
+				"m_aTracksAndGroups": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": [
+						"c1a0de000000000d",
+						"c1a0de000000000e"
+					],
+					"postInit": true
+				}
+			}
+		},
+		"c1a0de000000000d": {
+			"parent": "c1a0de0000000006",
+			"name": "CameraTrajectoryTrack",
+			"factory": "[modules:/ztrajectorytrack.class].pc_entitytype",
+			"blueprint": "[modules:/ztrajectorytrack.class].pc_entityblueprint",
+			"properties": {
+				"m_entityGroup": {
+					"type": "SEntityTemplateReference",
+					"value": "c1a0de0000000006"
+				},
+				"m_aItems": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": [
+						"c1a0de000000000f"
+					]
+				},
+				"m_bRestoreValueAfterEnd": {
+					"type": "bool",
+					"value": false
+				}
+			}
+		},
+		"c1a0de000000000f": {
+			"parent": "c1a0de000000000d",
+			"name": "CameraTrajectory",
+			"factory": "[modules:/zmorphemetrajectorysource.class].pc_entitytype",
+			"blueprint": "[modules:/zmorphemetrajectorysource.class].pc_entityblueprint",
+			"properties": {
+				"m_startTime": {
+					"type": "ZGameTime",
+					"value": {
+						"m_nTicks": 0
+					}
+				},
+				"m_duration": {
+					"type": "ZGameTime",
+					"value": {
+						"m_nTicks": 5033164
+					}
+				},
+				"m_eCoordinateSpace": {
+					"type": "ECoordinateSpace",
+					"value": "CSPACE_SEQUENCE_ORIGIN"
+				},
+				"m_animationResourceID": {
+					"type": "ZRuntimeResourceID",
+					"value": {
+						"resource": "00BEE7A6E3A1E9C8",
+						"flag": "5F"
+					}
+				},
+				"m_bCrop": {
+					"type": "bool",
+					"value": false
+				},
+				"m_SkipFromEnd": {
+					"type": "ZGameTime",
+					"value": {
+						"m_nTicks": 0
+					}
+				}
+			}
+		},
+		"c1a0de000000000e": {
+			"parent": "c1a0de0000000006",
+			"name": "CameraFovTrack",
+			"factory": "[modules:/zentitypropertytrack.class].pc_entitytype",
+			"blueprint": "[modules:/zentitypropertytrack.class].pc_entityblueprint",
+			"properties": {
+				"m_sPropertyName": {
+					"type": "ZString",
+					"value": "m_fFovYDeg"
+				},
+				"m_bRestoreValueAfterEnd": {
+					"type": "bool",
+					"value": false
+				},
+				"m_entityGroup": {
+					"type": "SEntityTemplateReference",
+					"value": "c1a0de0000000006",
+					"postInit": true
+				},
+				"m_aItems": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": [
+						"c1a0de0000000010"
+					],
+					"postInit": true
+				}
+			}
+		},
+		"c1a0de0000000010": {
+			"parent": "c1a0de000000000e",
+			"name": "CameraFov",
+			"factory": "[modules:/zmorphemefovsource.class].pc_entitytype",
+			"blueprint": "[modules:/zmorphemefovsource.class].pc_entityblueprint",
+			"properties": {
+				"m_startTime": {
+					"type": "ZGameTime",
+					"value": {
+						"m_nTicks": 0
+					}
+				},
+				"m_duration": {
+					"type": "ZGameTime",
+					"value": {
+						"m_nTicks": 5033164
+					}
+				},
+				"m_animationResourceID": {
+					"type": "ZRuntimeResourceID",
+					"value": {
+						"resource": "00BEE7A6E3A1E9C8",
+						"flag": "5F"
+					}
+				},
+				"m_bCrop": {
+					"type": "bool",
+					"value": false
+				},
+				"m_SkipFromEnd": {
+					"type": "ZGameTime",
+					"value": {
+						"m_nTicks": 0
+					}
+				}
+			}
+		}
+	},
+	"propertyOverrides": [],
+	"overrideDeletes": [],
+	"pinConnectionOverrides": [],
+	"pinConnectionOverrideDeletes": [],
+	"externalScenes": [],
+	"subType": "template",
+	"quickEntityVersion": 3.1,
+	"extraFactoryDependencies": [],
+	"extraBlueprintDependencies": [],
+	"comments": []
+}
