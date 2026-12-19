@@ -53,8 +53,32 @@ that is named after a hash.
 
 ### 4. Export the meshes
 *File > Export > Glacier RenderPrimitive (.prim)* and choose the collection. The mesh is saved in the rest pose,
-whatever pose the armature is in. The `.prim` refers to its bone rig through its `.meta`: copy the `.meta` of a game
-character mesh and replace the `BORG` in its references with your own.
+whatever pose the armature is in.
+
+The `.prim` refers to its bone rig and its materials through its `.meta.json`. Each mesh's *Material ID* (in its
+*Object Data* properties) is its material's place in the list, counting the bone rig first, so the first material is 1.
+For the robot dog, with one game material:
+
+```json
+{
+    "hash_value": "00EBF335BF89083C",
+    "hash_offset": 0,
+    "hash_size": 0,
+    "hash_resource_type": "PRIM",
+    "hash_reference_table_size": 22,
+    "hash_reference_table_dummy": 0,
+    "hash_size_final": 18544,
+    "hash_size_in_memory": 4294967295,
+    "hash_size_in_video_memory": 4294967295,
+    "hash_reference_data": [
+        { "hash": "00A711DC3DA23A01", "flag": "1F" },
+        { "hash": "[assembly:/_pro/characters/assets/hero/agent47/materials/agent47_accessories_02.mi].pc_mi", "flag": "5F" }
+    ]
+}
+```
+
+The first reference is the dog's `.borg`, the second is the material. `hash_reference_table_size` is 4 plus 9 per
+reference, and `hash_size_final` is the size of the `.prim` file in bytes.
 
 ### 5. Animate
  1. Animate the armature as usual, with the bones and with the armature object for root motion.
@@ -70,6 +94,15 @@ Open a new scene and import what you made, the same way as a game character:
 
 The meshes should move exactly as they did when you animated them.
 
+![The robot dog in Blender, walking](/img/blender/tutorials/making_rigs/robot_dog_blender.jpg)
+
+### 7. Put it in the game
+Put all the files and their `.meta.json` files in the `content\chunk0` folder of a
+[Simple Mod Framework](https://github.com/atampy25/simple-mod-framework) mod. A new creature isn't used by anything in
+the game yet: an entity has to show its mesh and play its animations. A sequence can do both. See [Make a new
+sequence](/docs/modding/hitman/tools/blender/tutorials/editing_sequences/index.md#make-a-new-sequence), which walks the
+robot dog across the floor with a new camera shot.
+
 ## Add bones to a game skeleton
 For example, to give a character an antenna that a new animation can move:
  1. Import the character mesh with its bone rig, as in [Editing Character
@@ -83,6 +116,13 @@ For example, to give a character an antenna that a new animation can move:
     game's animations still fit, and gets the bones you added. The mesh skeleton's own extra bones (face bones, twist
     bones) aren't added to it.
  5. Export the mesh, and make animations for the new rig like above.
+
+To see it in the game, replace the character's mesh: export it named after the `.prim` the character wears (for the
+example, the outfit `00C32AB85F240E67.PRIM`). Copy that mesh's `.meta.json` and change the `BORG` in its references
+(the first one, flag `1F`) to the hash of the new `.borg`. The animations that the character already plays move the new
+bone with its parent, so the antenna follows the head.
+
+![47 with an antenna in the game](/img/blender/tutorials/making_rigs/antenna_ingame.jpg)
 
 Without *Use Armature Rest Pose*, the bones that the rig already has keep the rig's rest pose. Tick it to move them to
 where the armature has them.
