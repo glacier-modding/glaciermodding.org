@@ -20,7 +20,7 @@ Cloth lives inside the `.prim`, in two kinds of mesh:
    has a number, and a *Cloth ID* of 192 + that number (or 128 + that number in some older meshes): the tie's Cloth ID
    is 193, so it is cage 1.
  * **Meshes that follow the cloth.** The detailed meshes you see. Each of their vertices is attached to a quad of a
-   cage, and moves with it. In the signature suit these are `_6`, `_7` and `_8` (parts of the jacket) and `_9`
+   cage, and moves with it. In the signature suit these are `_5`, `_6`, and `_7` (parts of the jacket) and `_8`
    (the tie).
 
 The vertex color's **blue** channel means something different in each:
@@ -88,7 +88,7 @@ A new piece of cloth needs a cage, and a mesh that follows it. As an example, th
  3. Paint how the cape moves: in the *Object Data* tab, add a color attribute (*Color Attributes > +*,
     *Face Corner*, *Color*) and set its color to blue `0, 0, 1, 1`. In *Vertex Paint Mode*, turn on vertex selection
     masking (the vertex icon at the top of the 3D view), select the top row of vertices, set the brush color to black
-    and press <kbd>Shift</kbd> + <kbd>K</kbd> (*Paint > Set Vertex Colors*). The top row is now held to the back and
+    and press <kbd>Shift</kbd> + <kbd>K</kbd> (or <kbd>Ctrl</kbd> + <kbd>X</kbd> in Blender 4.3.2) (*Paint > Set Vertex Colors*). The top row is now held to the back and
     the rest swings freely. Lower blue on the rows just below the top (like 0.25 and 0.5) for a stiffer start.
  4. In *Prim Properties*, set *Cloth ID* to 196 (cage 4, a number no other cage of the suit uses), and copy
     *Material ID* from one of the suit's cages (`_1` has 7). Tick all the LOD boxes.
