@@ -11,3 +11,4 @@ description: Tutorials for the Glacier 2 Blender Add-on
 * ## [Editing Animations](/docs/modding/hitman/tools/blender/tutorials/editing_animations/index.md)
 * ## [Editing Character Meshes](/docs/modding/hitman/tools/blender/tutorials/editing_weighted_meshes/index.md)
 * ## [Editing Cloth](/docs/modding/hitman/tools/blender/tutorials/editing_cloth/index.md)
+* ## [Editing Camera Sequences](/docs/modding/hitman/tools/blender/tutorials/editing_sequences/index.md)
