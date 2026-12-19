@@ -101,8 +101,28 @@ Every frame has a key, so a change only affects the frame you're on. To change a
 first and last frame of that range: Blender blends in between.
 
 To make the animation longer or shorter, change *End* in the timeline.
-Everything between the *Start* and *End* frame is exported, at the scene's frame rate. Only bone rotations and
-locations are exported; scale is ignored.
+Everything between the *Start* and *End* frame is exported, at the scene's frame rate. Bone rotations and locations
+are exported, and bone scale too, for the few bones that the game scales (keys of a bone's scale in *Pose Mode*).
+
+### Facial animation
+Animations of talking characters also move the face. The face isn't animated bone by bone, but by mixing face poses
+(`Jaw_Open`, `Smile_L`, `Eye_L_Blink`, ...) that the character's `.borg` stores. Each pose has a weight per frame,
+mostly between 0 and 1.
+
+The *Facial Animation* panel (under *Animation* in the *Glacier* tab) has a slider for every pose the animation uses.
+Each one is keyed on every frame: change a slider and key it (<kbd>I</kbd> over it), or edit the keys in the *Graph
+Editor*. *Add Face Pose* adds a pose that the animation doesn't use yet.
+
+To see the face move, import a head mesh with its `.borg`, like `00DF2AB1D3CC2BE0` (47's cinematic head, with
+`00C21B89428DDB37.BORG`), and click *Preview Face*. This keys the face bones from the weights. Click it again after
+changing a weight. The face bones are only for the preview: the weights are what gets exported.
+
+### Events
+An animation can have an events file (`.atmd`): footsteps, sounds, hand poses, props to pick up, and so on. It's
+imported with the animation when it's next to it, and its events show in the *Events (ATMD)* panel. They also show as
+markers in the *Action Editor* (*View > Show Pose Markers*), where you can move them. Select an event in the list to
+change its values. *+* and *-* add and remove events. Export them with the *Export* button of the panel, named after the
+original `.atmd`.
 
 ## 6. Export to `.mjba`
  1. Select the armature (in *Object Mode* or *Pose Mode*).
@@ -111,8 +131,7 @@ locations are exported; scale is ignored.
     *Keep Bone Lengths* and *Root Motion* are set to what was used on import; leave them that way.
  4. Click *Export MJBA Animation*.
 
-The export starts from the original game animation: events, scale and camera tracks, and bones that the armature
-doesn't have (like the face) are copied from it. This is the last imported `.mjba`, unless you set
+The export starts from the original game animation: bones that the armature doesn't have are copied from it. This is the last imported `.mjba`, unless you set
 *Original MJBA* in the *Glacier* tab of the sidebar. Turning *Root Motion* off keeps the original's path instead of
 the armature object's movement.
 
