@@ -117,3 +117,7 @@ Nothing extra is needed for cloth: cages that didn't change, and meshes that fol
 written back exactly as they were in the game.
 
 ![47's signature suit, made bulkier in Blender: the jacket tails still swing as he runs](/img/blender/tutorials/editing_cloth/cloth_running.jpg)
+
+### Blend file download
+
+[puffy_cape_thumbs_up.blend](/files/blender/tutorials/animation_weightedprim_cloth/puffy_cape_thumbs_up.blend)

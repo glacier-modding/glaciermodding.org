@@ -81,3 +81,7 @@ To use the mesh in the game, put it in the `content\chunk0` folder of a
 saves it with the `.PRIM`) next to it, and deploy the mod.
 
 ![47's signature suit, made bulkier in Blender, in game](/img/blender/tutorials/editing_weighted_meshes/weighted_suit.jpg)
+
+### Blend file download
+
+[puffy_cape_thumbs_up.blend](/files/blender/tutorials/animation_weightedprim_cloth/puffy_cape_thumbs_up.blend)

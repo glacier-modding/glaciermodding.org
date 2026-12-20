@@ -21,6 +21,7 @@ const repos = [
     "glacier-modding/rebone",
     "glacier-modding/NavKit",
     "glacier-modding/primport",
+    "glacier-modding/io_scene_glacier",
 ]
 
 ;(async () => {

@@ -4,5 +4,6 @@
     "RPKG-Tool": "v2.33.0",
     "rebone": "v0.3.0",
     "NavKit": "v4.11.0",
-    "primport": "v0.1.0"
+    "primport": "v0.1.0",
+    "io_scene_glacier": "v1.0.0"
 }
