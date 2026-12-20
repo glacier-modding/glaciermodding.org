@@ -61,7 +61,7 @@ Press **Scan RPKG files for missions** to scan again, for example after a game u
 * **Move Up** and **Move Down** change the order of the selected queued missions.
 * **Select All** and **Deselect All** act on the list you last clicked.
 
-In the screenshot at the top, Sapienza's `mission01` and Bangkok's `scene_zika` are queued.
+In the screenshot at the top, Sapienza's `mission01`, Bangkok's `scene_zika`, and a new mission `navptestworld` are queued.
 
 ### New missions
 
@@ -70,6 +70,8 @@ To generate files for a brand-new mission, such as one a mod adds:
 1. Deploy the mod with SMF, so the mission's scene is in the game's RPKG files.
 2. Press **Add New Mission...** under the Mission Selector, and give the scene's path, such as `assembly:/_pro/scenes/missions/mymod/scene_mymission.entity`. The `.entity` can be left off, and `[assembly:/...entity].pc_entitytemplate` works too.
 3. The mission is listed with `(new mission)` after it. Queue it and press **Start** like any other mission.
+
+![NavKit Bulk Generation Tool New Mission window](/img/navkit/tutorials/bulk_new_mission.jpg)
 
 A new mission stays listed, saved in `NavKitBulkGeneration.ini`, until you select it and press **Delete**.
 
@@ -81,10 +83,6 @@ Its files are written to the chunk of its scene, and files that replace resource
 With **Brick** ticked, the brick uses them too.
 
 A new mission has no official map or crowd maps to match, so it only gets a CRMD for a crowd whose CRMD is in the game, and a GFXF only when the scene uses a map of its own. Voxel spaces and scatter boxes are built as for any mission.
-
-:::note
-**Add New Mission...** was added after NavKit v4.11.0, so the screenshots on this page don't show it yet.
-:::
 
 ## Running the queue
 
