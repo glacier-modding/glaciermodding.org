@@ -21,6 +21,7 @@ These tutorials walk through NavKit one part at a time. Start with setup, then e
 * ## [Scatter Data (SCDA)](/docs/modding/hitman/tools/navkit/tutorials/scatter_data/index.md)
 * ## [Exporting a Glacier Brick](/docs/modding/hitman/tools/navkit/tutorials/glacier_brick/index.md)
 * ## [Exporting a HITMAN 3 Mod](/docs/modding/hitman/tools/navkit/tutorials/hitman3_mod/index.md)
+* ## [Bulk Generation Tool](/docs/modding/hitman/tools/navkit/tutorials/bulk_generation_tool/index.md)
 
 ## File types at a glance
 
