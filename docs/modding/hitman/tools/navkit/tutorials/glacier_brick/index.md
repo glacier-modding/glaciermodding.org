@@ -17,7 +17,7 @@ description: Exporting a NavKit scene as a Glacier brick for Simple Mod Framewor
 
 ## Requirements
 
-* A HITMAN 3 or 007 First Light scene extracted with **NavKitSDKMod v1.4.0 or later**, which records the geometry template of each mesh. Meshes of scenes extracted earlier are left out, and so are meshes NavKit finds no template for. The log says how many were left out.
+* A HITMAN 3 or 007 First Light scene extracted with **NavKitSDKMod v1.4.0 or later**. The brick places each of the scene's meshes as an entity of the same template the game made it from, such as a chair's prop template. NavKitSDKMod v1.4.0 and later records that template for each mesh when it extracts the scene; earlier versions don't, so a scene extracted with them gives a brick with no meshes, and you need to extract it again. A few meshes have no template NavKitSDKMod can find, such as the parked vehicles in 007 First Light. Those are left out too, and the log says how many.
 * Load the navmesh and AIRG you want in the brick. With a GLB loaded, NavKit also builds the SCDAs of the scene's NavKit scatter boxes.
 
 ## Exporting
