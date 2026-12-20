@@ -58,7 +58,7 @@ export default function NavKit() {
             </header>
             <main>
                 <div className="container margin-vert--lg">
-                    <img src="/img/navkit/gui.png" />
+                    <img src="/img/navkit/gui.jpg" />
                 </div>
             </main>
         </Layout>

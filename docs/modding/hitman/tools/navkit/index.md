@@ -38,4 +38,4 @@ Step by step tutorials for each part of NavKit are in the [Tutorials](/docs/modd
 
 More details for how to use NavKit in a custom mission are available on the [Using NavKit](/docs/modding/hitman/guides/customcampaigns/using_navkit) page of the [Custom Campaign and Missions](/docs/modding/hitman/guides/customcampaigns) guide.
 
-![navKit](/img/navkit/gui.png)
+![navKit](/img/navkit/gui.jpg)

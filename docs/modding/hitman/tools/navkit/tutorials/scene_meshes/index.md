@@ -17,8 +17,8 @@ Before building, check **Settings > Scene Mesh Settings**:
 * **Mesh Type for Build**:
   * **Aloc** builds the scene mesh from the game's collision meshes (ALOC). This is what the navmesh should be built from, as it matches where NPCs and 47 can actually walk. Meshes without collision are left out, except water.
   * **Prim** builds it from the visible meshes (PRIM), at the levels of detail picked in **Prim Level of Detail**. Use it to see the level as it looks, or for a Blender scene.
-* **Build Type for Blender File**: **Copy** gives each mesh in the `.blend` its own copy of the geometry; **Instance** shares the geometry of meshes that appear more than once, which makes a smaller file.
-* **Skip Aloc / Prim Extraction from RPKG files**: reuse the meshes extracted the last time, which is faster when you rebuild the same level.
+* **Build Type for Blender File**: **Copy** gives each mesh in the `.blend` its own copy of the geometry; **Instance** shares the geometry of meshes that appear more than once, which makes a smaller file and generates faster.
+* **Skip Aloc / Prim Extraction from RPKG files**: can be enabled if you've already extracted all the meshes for a level to skip looking up the meshes again, which is slightly faster.
 * **Filter meshes to include box**: leave out the meshes outside the scene's pathfinding include boxes.
 * **Extract texture TEXT files from RPKG files** and **Apply textures to scene mesh**: with Prim, give the scene mesh the game's textures.
 
@@ -29,7 +29,7 @@ Before building, check **Settings > Scene Mesh Settings**:
 
 ![Build menu](/img/navkit/tutorials/build_menu.jpg)
 
-3. NavKit extracts the meshes from the game's resource packages, has Blender put them together, and loads the result. The log shows the progress, and it takes from a few seconds to a few minutes, depending on the size of the level.
+3. NavKit extracts the meshes from the game's resource packages, has Blender put them together, and loads the result. The log shows the progress, and it takes from a few seconds to a few minutes, depending on the size of the level and whether ALOCs or PRIMs are being used, and whether COPY or INSTANCE mode is enabled.
 
 ![A GLB built from a scene, from above](/img/navkit/tutorials/glb_top_view.jpg)
 

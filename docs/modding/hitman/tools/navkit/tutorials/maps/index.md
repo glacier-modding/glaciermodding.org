@@ -32,7 +32,7 @@ Turn on **View > Show GFXF**, and switch to **View > Orthographic Top View**. Na
 
 ![Gfxf Settings, View page](/img/navkit/tutorials/gfxf_settings_view.jpg)
 
-The **Map Style** page sets how the maps NavKit builds look. **Use the style of** copies the style of one of the game's maps. The **Colours** group sets each tone of the map (ground, indoor floor, stairs, walls and so on), and the **This level** group picks which tone each kind of surface is drawn in. Changing a color recolors the map NavKit built at once; the other options apply to the next map it builds.
+The **Map Style** page sets how the maps NavKit builds look. **Use the style of** copies the style of one of the game's maps. The **Colors** group sets each tone of the map (ground, indoor floor, stairs, walls and so on), and the **This level** group picks which tone each kind of surface is drawn in. Changing a color recolors the map NavKit built at once; the other options apply to the next map it builds.
 
 ![Gfxf Settings, Map Style page](/img/navkit/tutorials/gfxf_settings_map_style.jpg)
 

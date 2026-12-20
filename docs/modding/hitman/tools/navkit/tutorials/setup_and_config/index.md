@@ -30,17 +30,17 @@ When NavKit starts, you see an empty viewport with the menu bar at the top and t
 
 ### Moving the camera
 
-| Control | Action |
-| --- | --- |
-| W / S | Move forward / back |
-| A / D | Move left / right |
-| Q / E | Move up / down |
-| Right mouse button (drag) | Rotate the camera |
-| Left mouse button | Select a navmesh area or AIRG waypoint, or deselect it |
-| Shift | Move faster |
-| Ctrl | Move slower |
-| Tab | Show or hide the status text |
-| Mouse wheel | Zoom, in the orthographic top view |
+| Control | Action                                                             |
+| --- |--------------------------------------------------------------------|
+| W / S | Move forward / back                                                |
+| A / D | Move left / right                                                  |
+| Q / E | Move up / down                                                     |
+| Right mouse button (drag) | Rotate the camera                                                  |
+| Left mouse button | Select a navmesh area or AIRG waypoint, or deselect it             |
+| Shift | Move faster                                                        |
+| Ctrl | Move slower                                                        |
+| Tab | Show or hide the status text                                       |
+| Mouse wheel | Perspective view: Move forward / back. Orthographic top view: Zoom |
 
 View > Orthographic Top View looks straight down on the level, which is the easiest way to see a whole map at once. Turning it off puts the camera back where it was.
 
