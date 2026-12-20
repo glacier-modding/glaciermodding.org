@@ -6,7 +6,7 @@ description: Generating NavKit files for many vanilla missions at once with the 
 
 # Bulk Generation Tool
 
-The **NavKit Bulk Generation Tool** generates NAVP, AIRG, CRMD, GFXF, SCDA and VOXL files for a queue of vanilla missions without any manual steps. For each mission it starts HITMAN 3, loads the mission, extracts the scene, closes the game, and builds and saves the files, as you would do by hand in NavKit. When the queue is finished it can deploy the files with Simple Mod Framework (SMF) and check that the game will load them.
+The **NavKit Bulk Generation Tool** generates NAVP, AIRG, CRMD, GFXF, SCDA and VOXL files for a queue of missions without any manual steps. For each mission it starts HITMAN 3, loads the mission, extracts the scene, closes the game, and builds and saves the files, as you would do by hand in NavKit. When the queue is finished it can deploy the files with Simple Mod Framework (SMF) and check that the game will load them.
 
 The tool is installed with NavKit. Open it from the Start menu (**NavKit Bulk Generation Tool**), or from NavKit with **Tools > Open Bulk Generation Tool**.
 
@@ -52,7 +52,9 @@ Two more options on the right:
 
 ## Building the queue
 
-The first time the tool opens, it scans the game's RPKG files for every mission scene that uses a NAVP or AIRG, and lists them in the **Mission Selector** by scene path, such as `assembly:/_pro/scenes/missions/coastaltown/mission01.entity`. It saves the list beside the tool and loads it after that. Press **Scan RPKG files for missions** to scan again, for example after a game update.
+The first time the tool opens, it scans the game's RPKG files for every mission scene that uses a NAVP or AIRG, and lists them in the **Mission Selector** by scene path, such as `assembly:/_pro/scenes/missions/coastaltown/mission01.entity`. It saves the list beside the tool and loads it after that.
+
+The scan finds a mission by the official names of its NAVP and AIRG, so it lists the game's own missions but not new missions that a mod adds. The game is extracted as it runs, though, so a mission that a deployed mod changes is generated with the mod's changes, including any NavKit scatter boxes it adds. Press **Scan RPKG files for missions** to scan again, for example after a game update.
 
 * Select missions (Ctrl and Shift click to pick several) and press **Add to Queue >**, or double-click a mission.
 * **Remove from Queue \<** takes the selected missions out again.
@@ -72,7 +74,7 @@ Press **Start**. For each mission in the queue, the tool:
 
 If launching or extracting fails, the mission is tried once more in a new game. The progress bar and the line under it show how far along the queue is.
 
-**Pause** stops after the mission in progress, and **Start** continues the queue. The window can't be closed while a mission or a scan is running.
+**Pause** stops after the mission in progress, and **Start** continues the queue. Closing the window while a mission or a scan is running will prompt for confirmation.
 
 A variant scene, such as an escalation, uses its base mission's NAVP, AIRG and crowd maps, so the tool leaves those files to the base mission and only writes the variant's own. A scene without a pathfinding include box is built over its own geometry.
 
