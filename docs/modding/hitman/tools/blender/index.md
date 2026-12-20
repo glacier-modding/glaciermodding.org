@@ -4,7 +4,7 @@ title: Glacier 2 Blender Add-on
 description: Details about the Glacier 2 Blender Add-on
 ---
 
-The Glacier 2 [Blender](https://www.blender.org/) Add-on allows importing and exporting various Glacier 2 file formats (Only supports exporting to PRIM and ALOC at the moment).
+The Glacier 2 [Blender](https://www.blender.org/) Add-on allows importing and exporting various Glacier 2 file formats.
 
 ![lod_slider](/img/blender/lod_slider.gif)
 
@@ -17,6 +17,7 @@ The following games are supported by this addon:
 -   Hitman 2016
 -   Hitman 2
 -   Hitman 3
+-   007 First Light (`.prim` and `.borg`, see [Linked Meshes, Vertex Paint and 007 First Light](/docs/modding/hitman/tools/blender/tutorials/linked_meshes_vertex_paint/index.md#007-first-light))
 
 The addon supports the following formats:
 
@@ -24,12 +25,13 @@ The addon supports the following formats:
 | ------------- | ------------------------------ |:----------:|:----------:|
 | .prim         | Standard RenderPrimitive       |    Yes     |    Yes     |
 | .weightedprim | Weighted RenderPrimitive       |    Yes     |    Yes     |
-| .linkedprim   | Linked RenderPrimitive         |    Yes     |     No     |
-| .borg         | AnimationBoneData              |    Yes     |     No     |
-| .aloc         | Physics                        |    Yes     |    Yes     |
+| .linkedprim   | Linked RenderPrimitive         |    Yes     |    Yes     |
+| .borg         | AnimationBoneData              |    Yes     |    Yes     |
+| .aloc         | Physics                        |     No     |    Yes     |
 | .mjba         | MorphemeJointBoneAnimationData |    Yes     |    Yes     |
-| .mrtr         | MorphemeRuntimeRig             |     No     |     No     |
-| .vtxd         | VertexData                     |     No     |     No     |
+| .mrtr         | MorphemeRuntimeRig             |    Yes     |    Yes     |
+| .atmd         | Animation events               |    Yes     |    Yes     |
+| .vtxd         | VertexData                     |    Yes     |    Yes     |
 
 _Support for more formats or titles may be added in the future_
 

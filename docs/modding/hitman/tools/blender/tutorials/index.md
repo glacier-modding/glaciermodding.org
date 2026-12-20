@@ -13,3 +13,4 @@ description: Tutorials for the Glacier 2 Blender Add-on
 * ## [Editing Cloth](/docs/modding/hitman/tools/blender/tutorials/editing_cloth/index.md)
 * ## [Editing Camera Sequences](/docs/modding/hitman/tools/blender/tutorials/editing_sequences/index.md)
 * ## [Making New Rigs](/docs/modding/hitman/tools/blender/tutorials/making_rigs/index.md)
+* ## [Linked Meshes, Vertex Paint and 007 First Light](/docs/modding/hitman/tools/blender/tutorials/linked_meshes_vertex_paint/index.md)
