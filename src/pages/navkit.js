@@ -1,10 +1,10 @@
 import React from "react"
 import Layout from "@theme/Layout"
 import IconExternalLink from "@theme/Icon/ExternalLink"
-import versionData from "../../tool-versions.json"
+import useLatestVersion from "../components/useLatestVersion"
 
 export default function NavKit() {
-    const NavKitVersion = versionData.NavKit
+    const NavKitVersion = useLatestVersion("NavKit")
     return (
         <Layout
             title="NavKit"
@@ -33,7 +33,7 @@ export default function NavKit() {
                             <li>
                                 <a
                                     className="dropdown__link"
-                                    href={`https://github.com/glacier-modding/NavKit/releases/download/${NavKitVersion}/NavKit.msi`}
+                                    href={`https://github.com/glacier-modding/NavKit/releases/latest/download/NavKit.msi`}
                                 >
                                     Windows
                                 </a>

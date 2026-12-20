@@ -1,10 +1,10 @@
 import React from "react"
 import Layout from "@theme/Layout"
 import IconExternalLink from "@theme/Icon/ExternalLink"
-import versionData from "../../tool-versions.json"
+import useLatestVersion from "../components/useLatestVersion"
 
 export default function PrimPort() {
-    const primportVersion = versionData.primport
+    const primportVersion = useLatestVersion("primport")
     return (
         <Layout
             title="PrimPort"
@@ -33,7 +33,7 @@ export default function PrimPort() {
                             <li>
                                 <a
                                     className="dropdown__link"
-                                    href={`https://github.com/glacier-modding/primport/releases/download/${primportVersion}/primport-windows-x64.zip`}
+                                    href={`https://github.com/glacier-modding/primport/releases/latest/download/primport-windows-x64.zip`}
                                 >
                                     Windows
                                 </a>
@@ -41,7 +41,7 @@ export default function PrimPort() {
                             <li>
                                 <a
                                     className="dropdown__link"
-                                    href={`https://github.com/glacier-modding/primport/releases/download/${primportVersion}/primport-linux-x64.zip`}
+                                    href={`https://github.com/glacier-modding/primport/releases/latest/download/primport-linux-x64.zip`}
                                 >
                                     Linux
                                 </a>
@@ -49,7 +49,7 @@ export default function PrimPort() {
                             <li>
                                 <a
                                     className="dropdown__link"
-                                    href={`https://github.com/glacier-modding/primport/releases/download/${primportVersion}/primport-macos-x64.zip`}
+                                    href={`https://github.com/glacier-modding/primport/releases/latest/download/primport-macos-x64.zip`}
                                 >
                                     MacOS
                                 </a>

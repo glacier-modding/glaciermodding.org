@@ -1,10 +1,10 @@
 import React from "react"
 import Layout from "@theme/Layout"
 import IconExternalLink from "@theme/Icon/ExternalLink"
-import versionData from "../../tool-versions.json"
+import useLatestVersion from "../components/useLatestVersion"
 
 export default function G2WwiseDataTool() {
-    const G2WwiseDataToolVersion = versionData.G2WwiseDataTool
+    const G2WwiseDataToolVersion = useLatestVersion("G2WwiseDataTool")
     return (
         <Layout
             title="G2WwiseDataTool"
@@ -29,7 +29,7 @@ export default function G2WwiseDataTool() {
                             <li>
                                 <a
                                     className="dropdown__link"
-                                    href={`https://github.com/glacier-modding/G2WwiseDataTool/releases/download/${G2WwiseDataToolVersion}/win-x64.zip`}
+                                    href={`https://github.com/glacier-modding/G2WwiseDataTool/releases/latest/download/win-x64.zip`}
                                 >
                                     Windows
                                 </a>
@@ -37,7 +37,7 @@ export default function G2WwiseDataTool() {
                             <li>
                                 <a
                                     className="dropdown__link"
-                                    href={`https://github.com/glacier-modding/G2WwiseDataTool/releases/download/${G2WwiseDataToolVersion}/linux-x64.zip`}
+                                    href={`https://github.com/glacier-modding/G2WwiseDataTool/releases/latest/download/linux-x64.zip`}
                                 >
                                     Linux
                                 </a>
@@ -45,7 +45,7 @@ export default function G2WwiseDataTool() {
                             <li>
                                 <a
                                     className="dropdown__link"
-                                    href={`https://github.com/glacier-modding/G2WwiseDataTool/releases/download/${G2WwiseDataToolVersion}/osx-x64.zip`}
+                                    href={`https://github.com/glacier-modding/G2WwiseDataTool/releases/latest/download/osx-x64.zip`}
                                 >
                                     MacOS
                                 </a>

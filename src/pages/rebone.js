@@ -1,10 +1,10 @@
 import React from "react"
 import Layout from "@theme/Layout"
 import IconExternalLink from "@theme/Icon/ExternalLink"
-import versionData from "../../tool-versions.json"
+import useLatestVersion from "../components/useLatestVersion"
 
 export default function Rebone() {
-    const reboneVersion = versionData.rebone
+    const reboneVersion = useLatestVersion("rebone")
     return (
         <Layout
             title="Rebone"
@@ -33,7 +33,7 @@ export default function Rebone() {
                             <li>
                                 <a
                                     className="dropdown__link"
-                                    href={`https://github.com/glacier-modding/rebone/releases/download/${reboneVersion}/rebone-windows-x64.zip`}
+                                    href={`https://github.com/glacier-modding/rebone/releases/latest/download/rebone-windows-x64.zip`}
                                 >
                                     Windows
                                 </a>
@@ -41,7 +41,7 @@ export default function Rebone() {
                             <li>
                                 <a
                                     className="dropdown__link"
-                                    href={`https://github.com/glacier-modding/rebone/releases/download/${reboneVersion}/rebone-linux-x64.zip`}
+                                    href={`https://github.com/glacier-modding/rebone/releases/latest/download/rebone-linux-x64.zip`}
                                 >
                                     Linux
                                 </a>
@@ -49,7 +49,7 @@ export default function Rebone() {
                             <li>
                                 <a
                                     className="dropdown__link"
-                                    href={`https://github.com/glacier-modding/rebone/releases/download/${reboneVersion}/rebone-macos-x64.zip`}
+                                    href={`https://github.com/glacier-modding/rebone/releases/latest/download/rebone-macos-x64.zip`}
                                 >
                                     MacOS
                                 </a>
