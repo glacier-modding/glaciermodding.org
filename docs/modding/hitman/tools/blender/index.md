@@ -21,13 +21,13 @@ The following games are supported by this addon:
 The addon supports the following formats:
 
 | Extension     | Description                    | Can import | Can export |
-| ------------- | ------------------------------ | :--------: |:----------:|
+| ------------- | ------------------------------ |:----------:|:----------:|
 | .prim         | Standard RenderPrimitive       |    Yes     |    Yes     |
-| .weightedprim | Weighted RenderPrimitive       |    Yes     |     No     |
+| .weightedprim | Weighted RenderPrimitive       |    Yes     |    Yes     |
 | .linkedprim   | Linked RenderPrimitive         |    Yes     |     No     |
 | .borg         | AnimationBoneData              |    Yes     |     No     |
-| .aloc         | Physics                        |     No     |    Yes     |
-| .mjba         | MorphemeJointBoneAnimationData |     No     |     No     |
+| .aloc         | Physics                        |    Yes     |    Yes     |
+| .mjba         | MorphemeJointBoneAnimationData |    Yes     |    Yes     |
 | .mrtr         | MorphemeRuntimeRig             |     No     |     No     |
 | .vtxd         | VertexData                     |     No     |     No     |
 

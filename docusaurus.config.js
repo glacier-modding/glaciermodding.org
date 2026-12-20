@@ -64,6 +64,10 @@ module.exports = {
                             to: "/primport",
                         },
                         {
+                            label: "Blender Add-on",
+                            to: "/io_scene_glacier",
+                        },
+                        {
                             label: "Online XTEA Tool",
                             to: "/tools/online/xtea",
                         },

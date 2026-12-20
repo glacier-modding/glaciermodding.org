@@ -121,3 +121,7 @@ To use the animation in the game, put it in the `content\chunk0` folder of a
 `.meta` next to it (GlacierKit saves it with the `.mjba`): it links the animation to its rig.
 
 ![A walk animation on a Hitman 3 suit](/img/blender/tutorials/editing_animations/mjba_animation.jpg)
+
+### Blend file download
+
+[puffy_cape_thumbs_up.blend](/files/blender/tutorials/animation_weightedprim_cloth/puffy_cape_thumbs_up.blend)
