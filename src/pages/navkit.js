@@ -38,10 +38,29 @@ export default function NavKit() {
                                     Windows
                                 </a>
                             </li>
+                            <li>
+                                <a
+                                    className="dropdown__link"
+                                    href={`https://github.com/glacier-modding/NavKit/releases/latest/download/NavKit-linux-x86_64.AppImage`}
+                                >
+                                    Linux
+                                </a>
+                            </li>
+                            <li>
+                                <a
+                                    className="dropdown__link"
+                                    href={`https://github.com/glacier-modding/NavKit/releases/latest/download/NavKit-macos-universal.dmg`}
+                                >
+                                    MacOS
+                                </a>
+                            </li>
                         </ul>
                     </div>
                     <span className="margin-horiz--sm"></span>
-                    <a href="/docs/modding/hitman/tools/NavKit" className="button button--info">
+                    <a
+                        href="/docs/modding/hitman/tools/NavKit"
+                        className="button button--info"
+                    >
                         How to use
                     </a>
                     <div className="margin-vert--sm">
