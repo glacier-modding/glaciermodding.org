@@ -13,13 +13,19 @@ description: Loading, viewing and building scatter data with NavKit
 Scatter data is shown in its scatter box, so open the [scene](/docs/modding/hitman/tools/navkit/tutorials/scenes) that has the box first.
 
 * **File > Open > Scda** opens one or more `.SCDA` files from disk.
-* **File > Open > Scda from Rpkg** opens them straight from the game. The SCDAs of the scene's scatter boxes come first, named after their box; every other SCDA in the game follows, by its hash.
+* **File > Open > Scda from Rpkg** opens them straight from the game. The SCDAs of the scene's scatter boxes come first, named after their box; every other SCDA in the game follows, by its hash. Pick one or more (Ctrl or Shift click to pick several), and click **Open Scdas**.
+
+![File > Open > Scda from Rpkg](/img/navkit/tutorials/file_open_scda_menu.jpg)
+
+![Load Scda from resource package](/img/navkit/tutorials/open_scda_from_rpkg.jpg)
 
 An SCDA goes in the scatter box whose `m_ScatterData` is the file's hash, or the NavKit scatter box it was built for; otherwise NavKit asks which box to show it in.
 
 ## Viewing scatter data
 
-Turn on **View > Show Scda**. Each instance is drawn as a stalk as tall as its size, leaning as it does, and colored by its mesh, inside the outline of its box.
+Turn on **View > Show Scda**. Each instance is drawn as a stalk as tall as its size, leaning as it does, and colored by its mesh, inside the outline of its box. Here are two of a forest scene's scatter boxes from above, with the GLB hidden (`ScatterContainer_Grass_Lawn_A` and `ScatterContainer_Rocks_Twigs_A_01`).
+
+![Scatter data loaded from the game](/img/navkit/tutorials/scda_loaded.jpg)
 
 ## Building scatter data
 
