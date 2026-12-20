@@ -1,12 +1,12 @@
 ---
 sidebar_position: 15
 title: Bulk Generation Tool
-description: Generating NavKit files for many vanilla missions at once with the NavKit Bulk Generation Tool
+description: Generating NavKit files for many missions at once with the NavKit Bulk Generation Tool
 ---
 
 # Bulk Generation Tool
 
-The **NavKit Bulk Generation Tool** generates NAVP, AIRG, CRMD, GFXF, SCDA and VOXL files for a queue of missions without any manual steps. For each mission it starts HITMAN 3, loads the mission, extracts the scene, closes the game, and builds and saves the files, as you would do by hand in NavKit. When the queue is finished it can deploy the files with Simple Mod Framework (SMF) and check that the game will load them.
+The **NavKit Bulk Generation Tool** generates NAVP, AIRG, CRMD, GFXF, SCDA and VOXL files for a queue of missions, the game's own or new ones that a mod adds, without any manual steps. For each mission it starts HITMAN 3, loads the mission, extracts the scene, closes the game, and builds and saves the files, as you would do by hand in NavKit. When the queue is finished it can deploy the files with Simple Mod Framework (SMF) and check that the game will load them.
 
 The tool is installed with NavKit. Open it from the Start menu (**NavKit Bulk Generation Tool**), or from NavKit with **Tools > Open Bulk Generation Tool**.
 
@@ -54,7 +54,7 @@ Two more options on the right:
 
 The first time the tool opens, it scans the game's RPKG files for every mission scene that uses a NAVP or AIRG, and lists them in the **Mission Selector** by scene path, such as `assembly:/_pro/scenes/missions/coastaltown/mission01.entity`. It saves the list beside the tool and loads it after that.
 
-The scan finds a mission by the official names of its NAVP and AIRG, so it lists the game's own missions but not new missions that a mod adds. The game is extracted as it runs, though, so a mission that a deployed mod changes is generated with the mod's changes, including any NavKit scatter boxes it adds. Press **Scan RPKG files for missions** to scan again, for example after a game update.
+Press **Scan RPKG files for missions** to scan again, for example after a game update. The scan lists the game's own missions. The game is extracted as it runs, so a mission that a deployed mod changes is generated with the mod's changes, including any NavKit scatter boxes it adds. For a new mission that a mod adds, see [New missions](#new-missions) below.
 
 * Select missions (Ctrl and Shift click to pick several) and press **Add to Queue >**, or double-click a mission.
 * **Remove from Queue \<** takes the selected missions out again.
@@ -62,6 +62,29 @@ The scan finds a mission by the official names of its NAVP and AIRG, so it lists
 * **Select All** and **Deselect All** act on the list you last clicked.
 
 In the screenshot at the top, Sapienza's `mission01` and Bangkok's `scene_zika` are queued.
+
+### New missions
+
+To generate files for a brand-new mission, such as one a mod adds:
+
+1. Deploy the mod with SMF, so the mission's scene is in the game's RPKG files.
+2. Press **Add New Mission...** under the Mission Selector, and give the scene's path, such as `assembly:/_pro/scenes/missions/mymod/scene_mymission.entity`. The `.entity` can be left off, and `[assembly:/...entity].pc_entitytemplate` works too.
+3. The mission is listed with `(new mission)` after it. Queue it and press **Start** like any other mission.
+
+A new mission stays listed, saved in `NavKitBulkGeneration.ini`, until you select it and press **Delete**.
+
+Its files are written to the chunk of its scene, and files that replace resources the scene already uses keep those resources' hashes. When the scene references no NAVP or AIRG, NavKit makes new ones, named after the scene as the game names its own: `[<scene>.navp].pc_navp` and `[<scene>_scene.airg].pc_airg`. They are written with the metadata SMF needs to add a resource (`.meta.json`, or `.metadata.json` for SMF v3), and a warning in the log names the property to point at each:
+
+* the NAVP: `m_NavpowerResourceID` of the scene's `ZPathfinderConfiguration`
+* the AIRG: `m_pGrid` of its `ZReasoningGridConfigEntity`
+
+With **Brick** ticked, the brick uses them too.
+
+A new mission has no official map or crowd maps to match, so it only gets a CRMD for a crowd whose CRMD is in the game, and a GFXF only when the scene uses a map of its own. Voxel spaces and scatter boxes are built as for any mission.
+
+:::note
+**Add New Mission...** was added after NavKit v4.11.0, so the screenshots on this page don't show it yet.
+:::
 
 ## Running the queue
 
@@ -98,7 +121,7 @@ The **Log level** sets how much the log shows:
 
 Warnings (orange) mean a mission was written with something left out, and errors (red) mean it failed. The log is also saved to `NavKitBulkGeneration.log` beside the tool, with every step at any log level. Each run works in `%TEMP%\NavKitBulkGeneration\run-<number>`: a mission's work folder is deleted when it succeeds and kept when it fails, and the log names it.
 
-The output directories, file types, options and log level are saved in `NavKitBulkGeneration.ini` beside the tool.
+The output directories, file types, options, log level and new missions are saved in `NavKitBulkGeneration.ini` beside the tool.
 
 ## Filling in downloaded mods
 
@@ -120,6 +143,6 @@ The tool can also run unattended:
 NavKitBulkGenerationTool.exe --output <game files folder> [--source-output <source files folder>] --queue <scene path or part of one>... [--keep-scene-files] [--save-projects] --start --close-when-done
 ```
 
-Missions are queued in the order of the `--queue` arguments. A whole scene path queues just that scene, and part of one queues every scene whose path contains it. `--fill-mod <scene .nav.json> <mod folder>` fills in a downloaded mod instead.
+Missions are queued in the order of the `--queue` arguments. A whole scene path queues just that scene, and part of one queues every scene whose path contains it. A whole scene path that no listed mission matches is added as a [new mission](#new-missions) and queued. Without `--source-output`, the source files go in `navkit-source` beside the `--output` folder. `--fill-mod <scene .nav.json> <mod folder>` fills in a downloaded mod instead.
 
 The tool's **Help > Help Contents** describes each step in more detail.
