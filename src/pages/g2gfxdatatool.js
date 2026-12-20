@@ -1,10 +1,10 @@
 import React from "react"
 import Layout from "@theme/Layout"
 import IconExternalLink from "@theme/Icon/ExternalLink"
-import versionData from "../../tool-versions.json"
+import useLatestVersion from "../components/useLatestVersion"
 
 export default function G2GFxDataTool() {
-    const G2GFxDataToolVersion = versionData.G2GFxDataTool
+    const G2GFxDataToolVersion = useLatestVersion("G2GFxDataTool")
     return (
         <Layout
             title="G2GFxDataTool"
@@ -18,7 +18,7 @@ export default function G2GFxDataTool() {
                     </p>
                     <div className="dropdown dropdown--hoverable">
                         <a
-                            href={`https://github.com/glacier-modding/G2GFxDataTool/releases/download/${G2GFxDataToolVersion}/win-x64.zip`}
+                            href={`https://github.com/glacier-modding/G2GFxDataTool/releases/latest/download/win-x64.zip`}
                             className="button button--secondary"
                         >
                             Download latest {G2GFxDataToolVersion}

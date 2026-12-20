@@ -969,11 +969,9 @@ Sometimes (usually) if it crashes, there's more than one issue, so don't get dis
 ![modtown_initial.jpg](/img/customcampaigns/modtown_initial.jpg)
 The lighting is nice, there is a sky, and there is a floor we can walk on that reflects the sky properly. But the NPC isn't where we expected him. Let's see if we can fix that by making a NAVP and AIRG.
 
-Open NavKit and click the `Extract from game and build obj` button on the `Extract menu` on the right sidebar.
+Open NavKit and click `Extract > Extract Scene, build navp and airg`. NavKit extracts the scene from the game, builds its GLB, then builds the NAVP and the AIRG from it.
 
-Once that's done, click the `Build Navp from Obj and Scene` button on the left sidebar.
-
-Once that's done, click the `Build Airg from Navp` button on the `Airg menu` on the right sidebar.
+> You can also do these steps one at a time: `Extract > Extract Scene from game and build GLB`, then `Build > Build Navmesh from GLB and Scene`, then `Build > Build Airg from Navmesh and GLB`.
 ![navkit_modtown.jpg](/img/customcampaigns/navkit_modtown.jpg)
 Let's make some new IOI strings for the NAVP and AIRG. For the NAVP, let's use:  
 `[assembly:/_pro/scenes/missions/hitman_campaign_demo/mission_modtown/scene_modtown.navp].pc_navp`  
@@ -981,7 +979,7 @@ In GlacierKit, go to the `Settings` tab and on the `Custom paths` section, scrol
 
 On the `Text tools` tab, paste that IOI string into the `Hash calculator` field and copy the value in the `Hex` text field.
 
-Back in NavKit, click the `Save Navp` button, and navigate to the `shared/chunk2` folder and name it the hex value you copied.
+Back in NavKit, click `File > Save > Navp`, and navigate to the `shared/chunk2` folder and name it the hex value you copied.
 
 For the AIRG, let's use:  
 `[assembly:/_pro/scenes/missions/hitman_campaign_demo/mission_modtown/scene_modtown.airg].pc_airg`  
@@ -990,7 +988,7 @@ In GlacierKit, go to the `Settings` tab and on the `Custom paths` section, scrol
 
 On the `Text tools` tab, paste that IOI string into the `Hash calculator` field and copy the value in the `Hex` text field.
 
-Back in NavKit, click the `Save Airg` button, and navigate to the `shared/chunk2` folder and name it the hex value you copied.
+Back in NavKit, click `File > Save > Airg`, and navigate to the `shared/chunk2` folder and name it the hex value you copied.
 
 Now that we have our NAVP and AIRG files, we need to tell the scenario to use them. In GlacierKit, go to the `scenario_modtown.entity.json` file on the `Tree` view, expand the `Scenario_Modtown > AI` node. Right-click on the `Pathfinding` node and click `Create Entity`, name it `Pathfinder_Configuration`, click on the new node and in the contents, replace everything after the `parent` field with:
 ```json
@@ -1154,11 +1152,11 @@ Now that we've modified the geometry, the old NAVP and AIRG don't accurately rep
 ![modtown_need_new_navp.jpg](/img/customcampaigns/modtown_need_new_navp.jpg)
 
 Let's open NavKit up, and follow the same steps as before:  
-1. Click the `Extract from game and build obj` button
-2. Click the `Build Navp from Obj and Scene` button
-3. Save the NAVP file to `shared/chunk2/0051279576303266.navp`
-4. Click the `Build Airg from Navp` button
-5. Save the AIRG file to `shared/chunk2/00D89D1CB094AD54.airg`  
+1. Click `Extract > Extract Scene from game and build GLB`
+2. Click `Build > Build Navmesh from GLB and Scene`
+3. Save the NAVP file with `File > Save > Navp` to `shared/chunk2/0051279576303266.navp`
+4. Click `Build > Build Airg from Navmesh and GLB`
+5. Save the AIRG file with `File > Save > Airg` to `shared/chunk2/00D89D1CB094AD54.airg`  
 
 ![modtown_new_navp_and_airg.jpg](/img/customcampaigns/modtown_new_navp_and_airg.jpg)  
 Redeploy, relaunch, and start the mission, and now Super Targetman will walk around the house if you throw a coin behind the house, or walk through the door if you lure him into the house.

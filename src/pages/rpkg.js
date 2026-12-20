@@ -3,7 +3,7 @@ import Layout from "@theme/Layout"
 import IconExternalLink from "@theme/Icon/ExternalLink"
 import "react-responsive-carousel/lib/styles/carousel.min.css"
 import { Carousel } from "react-responsive-carousel"
-import versionData from "../../tool-versions.json"
+import useLatestVersion from "../components/useLatestVersion"
 
 const ImageCarousel = () => {
     const images = [
@@ -51,7 +51,7 @@ const ImageCarousel = () => {
 }
 
 export default function RPKG() {
-    const RPKGToolVersion = versionData["RPKG-Tool"]
+    const RPKGToolVersion = useLatestVersion("RPKG-Tool")
 
     return (
         <Layout
@@ -66,14 +66,14 @@ export default function RPKG() {
                         formats
                     </p>
                     <a
-                        href={`https://github.com/glacier-modding/RPKG-Tool/releases/download/${RPKGToolVersion}/rpkg_${RPKGToolVersion}-gui.zip`}
+                        href={`https://github.com/glacier-modding/RPKG-Tool/releases/latest/download/rpkg_${RPKGToolVersion}-gui.zip`}
                         className="button button--secondary"
                     >
                         Download latest GUI {RPKGToolVersion}
                     </a>
                     <span className="margin-horiz--sm"></span>
                     <a
-                        href={`https://github.com/glacier-modding/RPKG-Tool/releases/download/${RPKGToolVersion}/rpkg_${RPKGToolVersion}-cli.zip`}
+                        href={`https://github.com/glacier-modding/RPKG-Tool/releases/latest/download/rpkg_${RPKGToolVersion}-cli.zip`}
                         className="button button--secondary"
                     >
                         Download latest CLI {RPKGToolVersion}

@@ -19,6 +19,7 @@ const repos = [
     "glacier-modding/G2GFxDataTool",
     "glacier-modding/RPKG-Tool",
     "glacier-modding/rebone",
+    "glacier-modding/NavKit",
     "glacier-modding/primport",
 ]
 
