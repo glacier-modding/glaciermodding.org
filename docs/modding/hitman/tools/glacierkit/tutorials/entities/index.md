@@ -22,6 +22,8 @@ Both open in the entity editor. Its three views are at the top: **Metadata**, **
 The Tree view has three panes: the **tree** at the top left, the **meta pane** below it, and the **editor** on the
 right.
 
+![The Tree view, with a chair selected](/img/glacierkit/entity_tree.jpg)
+
 ### The tree
 The tree shows every entity in the file, under its parent. Each one shows its name and its ID, like
 `Agent47_Default (6a561b6be27290db)`. Entities whose factory is a plain `zentity` with children show as folders.
@@ -32,6 +34,9 @@ file from *Game content* onto the tree to add an entity of it.
 
 Right-click an entity for:
 
+![The right-click menu of an entity](/img/glacierkit/entity_tree_menu.jpg)
+
+
 | Item | Does |
 | ---- | ---- |
 | *Create Entity* | Adds a child entity. Type its name and press <kbd>Enter</kbd>. It starts as a plain `zentity` with a new random ID: change its factory, blueprint and properties in the editor pane. |
@@ -40,7 +45,7 @@ Right-click an entity for:
 | *Clipboard > Copy* | Copies the entity and its children. |
 | *Clipboard > Paste* | Pastes the copied entities under this one, in this file or another. They get new IDs, references between them are kept, and references to entities that aren't in this file are removed. External scenes they need are added. |
 | *Templates* | Adds a ready-made entity, like an NPC or a logic entity, as a child. |
-| *Editor* | Works with the running game, see [The Editor connection](#the-editor-connection). |
+| *Editor* | Works with the running game, when the Editor connection is on. See [The Editor connection](#the-editor-connection). |
 | *Copy ID* | Copies the entity's ID. |
 | *Help* | Shows the default value of every property of the entity's factory, and the input and output pins it has. |
 
@@ -114,6 +119,8 @@ default values. Right-click in the editor pane for:
 A brick or scene can change entities that it doesn't contain, in the other bricks loaded with it. These changes are
 its overrides, and they're applied when it loads. The Overrides view has four lists, each edited as JSON:
 
+![The Overrides view](/img/glacierkit/entity_overrides.jpg)
+
 | List | What it does |
 | ---- | ------------ |
 | **Property overrides** | Sets properties of other entities. |
@@ -185,6 +192,8 @@ keeps its changes in one place, and works with other mods that patch the same br
 :::
 
 ## The Metadata view
+![The Metadata view](/img/glacierkit/entity_metadata.jpg)
+
  * **Factory hash** and **Blueprint hash**: the hashes of the entity's TEMP and TBLU, the files it becomes. Type a
    hash, or a path, which GlacierKit turns into its hash. A path in your project's *Custom paths* shows under it.
    Once an entity patch is saved, they can't be changed.

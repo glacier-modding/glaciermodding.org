@@ -4,6 +4,8 @@ title: Overview
 description: The main parts of GlacierKit, and its contextual help button
 ---
 
+![GlacierKit, with a project open in the Files tool](/img/glacierkit/overview.jpg)
+
 GlacierKit's window has four parts:
 
  * the **title bar** at the top, with the contextual help button,
@@ -12,9 +14,11 @@ GlacierKit's window has four parts:
  * the **task bar** at the bottom.
 
 ## Contextual help
-The **?** button in the title bar, left of the minimise button, turns on contextual help. The window darkens, the
-cursor becomes a question mark, and a box next to the cursor explains whatever is under it: a panel, a button, a
-checkbox or a view. Move the mouse around to learn what each part of GlacierKit does.
+The **?** button in the title bar, left of the minimise button, turns on contextual help. The cursor becomes a question
+mark, and a box next to it explains whatever is under it: a panel, a button, a checkbox or a view. Move the mouse
+around to learn what each part of GlacierKit does.
+
+![Contextual help explaining the Files panel](/img/glacierkit/contextual_help.jpg)
 
 Press <kbd>Escape</kbd>, or click **?** again, to turn it off.
 
