@@ -143,7 +143,7 @@ To use the animation in the game, put it in the `content\chunk0` folder of a
 [Simple Mod Framework](https://github.com/atampy25/simple-mod-framework) mod, and deploy the mod. Put the original's
 `.meta` next to it (GlacierKit saves it with the `.mjba`): it links the animation to its rig.
 
-![A walk animation on a Hitman 3 suit](/img/blender/tutorials/editing_animations/mjba_animation.jpg)
+![The idle animation on Agent 47's suit](/img/blender/tutorials/editing_animations/mjba_animation.jpg)
 
 ## Make a new animation
 An animation doesn't have to start from a game animation. This example replaces the same idle with a wave made from

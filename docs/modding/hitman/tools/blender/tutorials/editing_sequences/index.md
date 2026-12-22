@@ -1,7 +1,7 @@
 ---
 sidebar_position: 6
 title: Camera Sequences
-description: Importing, framing, editing and exporting cutscenes and camera sequences
+description: Making, importing, framing, editing and exporting cutscenes and camera sequences
 ---
 
 Sequences are the cutscenes and scripted camera moments of the game: an intro, a kill, a mission failure. A sequence
@@ -10,6 +10,8 @@ is an entity (`ZSequenceEntity`) in a brick. It has a track for every entity it 
 
 The add-on loads a whole sequence from a [QuickEntity](https://github.com/atampy25/quickentity-rs) `.entity.json`. You
 can then change the camera work, the timing and the actors' animations, and write the changes back to the same file.
+It can also make a new sequence from cameras and actors you set up in Blender: see the
+[camera intro example](#example-a-new-camera-intro-for-47).
 
 The example below uses `SEQ_Fail_SUV` from Hawke's Bay, the shot of a target escaping in an SUV. It has three actors (the
 target, a dock worker and the SUV), a camera with three shots, and a cut to that camera.
@@ -115,9 +117,250 @@ Editor*). That includes its facial animation and its events. See
 To play it in the game, put the `.entity.json` in your Simple Mod Framework mod's `content` folder (in the chunk of the
 brick), and the `.mjba` files with their original `.meta` files in `content\chunk0`. Then deploy the mod.
 
-## Make a new sequence
-A sequence can also show things the game doesn't have. This example walks the robot dog from [Making New
-Rigs](/docs/modding/hitman/tools/blender/tutorials/making_rigs/index.md) across the floor while a new camera shot
+## Example: a new camera intro for 47
+This example makes a new intro for The Final Test (the ICA Facility training mission): three shots of 47 with camera
+cuts between them, and a field of view that changes during each shot. It uses only 47 and the game's own files. There's
+no new rig, mesh or bone. It goes through the whole workflow, from the level in the game to the sequence playing in it.
+
+You need:
+ * [ZHMModSDK](https://github.com/OrfeasZ/ZHMModSDK) with [NavKitSDKMod](https://github.com/glacier-modding/NavKitSDKMod),
+   and [NavKit](/docs/modding/hitman/tools/navkit/index.md) set up as in its
+   [Setup and Configuration](/docs/modding/hitman/tools/navkit/tutorials/setup_and_config) page,
+ * [GlacierKit](/glacierkit),
+ * Blender with the add-on,
+ * a [Simple Mod Framework](https://github.com/atampy25/simple-mod-framework) mod to put the sequence in.
+
+### 1. Load the mission in the game
+Start HITMAN 3 with ZHMModSDK and NavKitSDKMod, and load The Final Test. To skip the menus, set ZHMModSDK's
+`auto_load_scene` in `Retail\mods.ini`:
+
+```ini
+[sdk]
+auto_load_scene = assembly:/_pro/scenes/missions/thefacility/_scene_mission_polarbear_module_002.entity
+```
+
+Remove the line again afterwards, or every start of the game skips the menu.
+
+### 2. Extract the scene to NavKit
+ 1. In NavKit, open *Settings > Scene Mesh Settings* and pick how the level should look in Blender:
+    * *Mesh Type for Build: Prim*, with *Extract texture TEXT files from RPKG files* and *Apply textures to scene
+      mesh* ticked, gives the level as it looks in the game, with its textures. It takes the longest.
+    * *Mesh Type for Build: Aloc* gives its collision meshes, without textures. It's quicker, and enough to frame shots.
+ 2. With the mission running, choose *Extract > Extract Scene from game*. See
+    [Extracting a Scene](/docs/modding/hitman/tools/navkit/tutorials/extracting_scenes) for more.
+
+### 3. Save the scene mesh as a .blend file
+ 1. Choose *Build > Build Blend from Scene*. NavKit has Blender put the level's meshes together, as in
+    [Scene Meshes](/docs/modding/hitman/tools/navkit/tutorials/scene_meshes).
+ 2. Choose *File > Save > Blend*, and save it as `thefacility_scene.blend`.
+
+You can close the game now.
+
+### 4. Open the level in Blender
+Open `thefacility_scene.blend` in Blender, and enable the add-on if it isn't. The level is where it is in the game. A
+point in Blender is the same point in the game, with Z up, so you can frame shots against the real level.
+
+### 5. Import 47
+In GlacierKit, search for these hashes and extract each into a folder, like `C:\workspace\intro`, with its `.meta`
+file:
+
+| File | Hash | What it is |
+| ---- | ---- | ---------- |
+| `.prim` | `00C32AB85F240E67` | 47's signature suit |
+| `.borg` | `00015C2AAD155541` | the suit's skeleton |
+| `.prim` | `002F5293D4F41A8D` | 47's head |
+| `.mjba` | `00908BF8682B6AB3` | `hm_stand_idle_suit_relaxed`, the idle 47 stands in |
+| `.mrtr` | `00E71E841B0C2B05` | the rig of the idle |
+
+ 1. *File > Import > Glacier RenderPrimitive (.prim)*, select the suit with *Use BoneRig* ticked, and import it. Do the
+    same for the head. See [Animations](/docs/modding/hitman/tools/blender/tutorials/editing_animations/index.md)
+    for more about importing 47.
+ 2. Select the armature, and in the sidebar (<kbd>N</kbd>), *Glacier* tab, *Animation* panel, set *Rig (MRTR)* to the
+    `.mrtr` and click *Import MJBA* with the idle. 47 now breathes and shifts his weight like in the game.
+ 3. Put the armature where 47 starts. In GlacierKit, open the mission's `location_interior.brick`
+    (`[assembly:/_pro/scenes/missions/thefacility/location_interior.brick]`) and find `Agent47_Default` under `Hero`.
+    Copy the position and rotation of its *m_mTransform* to the armature's *Location* and *Rotation* (in degrees, *XYZ
+    Euler*): here that's X -1.318, Y 20.141, Z -1.469, and a Z rotation of 56°. Note the ID of `Agent47_Default`,
+    `6a561b6be27290db`. The sequence plays the idle on that entity.
+ 4. In the *Sequence* panel of the *Glacier* tab, with the armature selected, click *Make Actor*, and paste the ID into
+    *Actor Entity*.
+
+### 6. Make the sequence
+Here you make a new sequence. To change an existing one, import it with *File > Import > Glacier Sequence
+(.entity.json)* instead, and go on as in [Import the sequence](#2-import-the-sequence).
+
+ 1. Set the length: in the timeline, set *Start* to 1 and *End* to 271 (9 seconds at 30 frames a second, the frame
+    rate of the idle).
+ 2. Make a collection named `SEQ_47_Intro`, and make it the active collection (click it in the Outliner). Move 47's
+    armature and meshes into it.
+ 3. Add an empty (*Add > Empty > Plain Axes*) at 47's position, and name it `SEQ_47_Intro Origin`. The sequence plays
+    relative to it.
+ 4. Add three cameras (*Add > Camera*) in the collection, named `Cam_Wide`, `Cam_Face` and `Cam_Hands`. For each:
+    1. Parent it to the origin: select the camera, then <kbd>Shift</kbd>-click the origin, press <kbd>Ctrl</kbd> +
+       <kbd>P</kbd>, and choose *Object (Without Inverse)*. The camera jumps to the origin, and its location is now
+       relative to it, the way the sequence stores it.
+    2. In the *Sequence* panel, click *Add Field of View*. It's the game's vertical field of view in degrees, and it
+       drives the camera's lens.
+    3. Look through the camera (select it and press <kbd>Ctrl</kbd> + <kbd>Numpad 0</kbd>), and frame the shot. Key
+       the camera's location and rotation (<kbd>I</kbd>) at the start and end of its shot, and key *Field of View
+       (vertical)* the same way (hover over it and press <kbd>I</kbd>). For example:
+
+       | Camera | Frames | Movement | Field of view |
+       | ------ | ------ | -------- | ------------- |
+       | `Cam_Wide` | 1 to 91 | Pulls back from behind 47, showing the room | 35° to 50° |
+       | `Cam_Face` | 91 to 181 | Slides past his face, from the left to the front | 30° to 18°: a slow zoom in |
+       | `Cam_Hands` | 181 to 271 | Drops from his shoulder to his hands | 55° to 40° |
+
+ 5. Add the cuts. In the timeline, go to frame 1, press <kbd>M</kbd> to add a marker, select `Cam_Wide`, and choose
+    *Marker > Bind Camera to Markers* (<kbd>Ctrl</kbd> + <kbd>B</kbd>). Do the same for `Cam_Face` at frame 91 and
+    `Cam_Hands` at frame 181.
+
+Press <kbd>Numpad 0</kbd> and <kbd>Space</kbd> to watch it: the markers switch the camera, as the game will.
+
+:::tip
+Keep the cameras' *Rotation Mode* at *XYZ Euler*, the way sequences store rotations. 47's armature isn't parented to
+the origin, so he plays his idle where he stands in the game. An actor parented to the origin is moved by its
+animation's root motion from the origin instead.
+:::
+
+### 7. Export the sequence
+ 1. Click the `SEQ_47_Intro` collection in the Outliner, so it's the active collection.
+ 2. *File > Export > Glacier New Sequence (.entity.json)*, or *Export New Sequence* in the *Sequence* panel.
+ 3. Set *Name* to `SEQ_47_Intro`, name the file `seq_47_intro.entity.json`, and click *Export New Sequence*.
+
+This writes a new `.entity.json` with the sequence in it:
+ * the origin, with every new entity under it,
+ * a `ZCameraEntity` for each camera, moved by curves made from its keys, with its field of view keys as another curve,
+ * an *Active Camera Track* with a cut for each camera marker,
+ * a group that plays the idle on 47's entity, and a stand-in entity with 47's ID, so the file is valid on its own.
+
+To change the sequence, change it in Blender and export it again with the same name: the new sequence replaces the old
+one. You can also export it straight into a brick of your mod. Pick the brick's `.entity.json` as the file, and the
+sequence is added to it.
+
+The idle is a game animation, so there's no `.mjba` to export. If you animate 47 yourself, export his animation as in
+[Animations](/docs/modding/hitman/tools/blender/tutorials/editing_animations/index.md), then import that
+`.mjba` back on the armature before you export the sequence, so the sequence names its hash.
+
+### 8. Play it in the game with GlacierKit
+ 1. In GlacierKit, open your mod's folder as the project, then `location_interior.brick`, the brick with 47 in it.
+    GlacierKit keeps your changes to a game brick as an entity patch (`.entity.patch.json`) in your mod.
+ 2. Open `seq_47_intro.entity.json` in GlacierKit too. Select `SEQ_47_Intro Origin` in its tree, copy it with
+    <kbd>Ctrl</kbd> + <kbd>C</kbd>, and paste it into `location_interior.brick` under `Scene`. Everything under the
+    origin comes along.
+ 3. The group `EntityTrack_Agent47...` that plays the idle has 47's ID in *m_targetEntity*. In
+    `seq_47_intro.entity.json` that ID belongs to a stand-in entity outside the origin, so it isn't copied. In
+    `location_interior.brick` it's the real `Agent47_Default`, so it works as it is. If you pasted the sequence into another brick,
+    point *m_targetEntity* at 47 again.
+ 4. Start the sequence when the mission starts. Add a `GameEventListener` entity
+    (`[modules:/zgameeventlistenerentity.class]`) with *m_eEvent* set to `GET_IntroCutEnd`, and connect its
+    `EventOccurred` output to the `Start` input of `SEQ_47_Intro`, so yours plays after the game's fly-in. A level
+    loaded with `auto_load_scene` has no contract and skips the game's intro: use `GET_GameplayStart` there.
+    To start it at once and lock the controls, see [Make it play like a mission intro](#make-it-play-like-a-mission-intro).
+ 5. Save the brick, deploy the mod with Simple Mod Framework, and start the mission.
+
+The game's own intro plays, then yours: the letterbox comes up, the three shots cut from one to the next, and the field
+of view changes during each, while 47 stands in his idle. When it ends, the camera goes back to 47.
+
+## Make it play like a mission intro
+The intros of the game's missions start as soon as 47 spawns, take the controls away until they end, and often cut to
+other characters. This continues the [camera intro example](#example-a-new-camera-intro-for-47), and makes it work the
+same way.
+
+![Two guards talking in a new intro](/img/blender/tutorials/editing_sequences/intro_talking_guards.jpg)
+
+### 1. Start at once, without control of 47
+The game does both with one entity, the `HeroSpawnSequenceDirector`. It plays its sequences when 47 spawns. While they
+play, 47 can't move and the HUD is hidden, and the player can skip them. Afterwards the HUD fades back in.
+
+In GlacierKit, add this entity to the brick with your sequence, under the same parent as the sequence's origin. Use an ID
+of your own:
+
+```json
+"feed00000000d1c7": {
+    "parent": "fffffffffffffffe",
+    "name": "HeroSpawnSequenceDirector",
+    "factory": "[assembly:/_pro/design/screenplay/sequence.template?/herospawnsequencedirector.entitytemplate].pc_entitytype",
+    "blueprint": "[assembly:/_pro/design/screenplay/sequence.template?/herospawnsequencedirector.entitytemplate].pc_entityblueprint",
+    "properties": {
+        "m_rSpawner": { "type": "SEntityTemplateReference", "value": "ID of the HeroSpawn" },
+        "m_aSequences": { "type": "TArray<SEntityTemplateReference>", "value": ["ID of SEQ_47_Intro"] },
+        "m_bOriginalCameraDisabled": { "type": "bool", "value": false },
+        "m_nPriority": { "type": "uint32", "value": 200 }
+    }
+}
+```
+
+ * `m_rSpawner` is the starting location the intro belongs to: a `HeroSpawn` entity, made from
+   `herospawn.entitytemplate`. The default one has *m_bDefaultHeroSpawn* ticked. If it's in another brick, make the
+   value a reference with an `externalScene`.
+ * `m_aSequences` lists the sequences, which play one after the other.
+ * Remove the `GameEventListener` or anything else that starts the sequence. The director does that now.
+
+A mission of the game already has a director for its own intro. To replace that intro, change *m_aSequences* of the
+director it has instead of adding a second one.
+
+### 2. Fade out the black bars
+When you export the sequence, *Letterbox Fade Out* sets how many seconds the black bars take to fade out at the end. The
+default is 1.5, as in the game's intros. With 0 they disappear at once.
+
+In a sequence you already have, it's the *m_letterboxFadeOut* property of the `ZSequenceEntity`, a `ZGameTime` in ticks
+(1048576 per second):
+
+```json
+"m_letterboxFadeOut": { "type": "ZGameTime", "value": { "m_nTicks": 1572864 } }
+```
+
+If your intro has more than one sequence, set it only on the last one.
+
+### 3. Cut to two characters talking
+A sequence can move characters somewhere else, play animations on them, and put them back. The player only sees them
+talking.
+
+ 1. Pick two characters of the level, and copy their entity IDs. They use the `npcactor.entitytemplate` template.
+ 2. Find an animation for each. The game's standing conversations are in `mr_stand_basic.xmd` and
+    `mr_stand_confident.xmd`, for men. These two are used here:
+
+    | Character | Animation | Hash | Length |
+    | --------- | --------- | ---- | ------ |
+    | Talking, with both hands | `mr_stand_basic`, `angry_gesture_7sec_02` | `003D6A7B163A51D4` | 211 frames |
+    | Listening | `mr_stand_confident`, `base_loop` | `00EA3213AFF25420` | 364 frames |
+
+    Other takes are named `neutral_gesture`, `angry_gesture` and `neutral_listen`, with their length in seconds. Pick
+    animations made for the `biped` rig. The ones under `010_crowd` are made for crowds, which have a smaller skeleton.
+ 3. Extract both `.mjba` files, and the biped rig `00E71E841B0C2B05.MRTR`.
+ 4. Make room for the shot. Set the scene's *End* to 482, and move the third camera's keys and marker to start at frame
+    392. The guards get frames 181 to 392.
+ 5. For each character, with the `SEQ_47_Intro` collection active:
+    1. Add an empty where they should stand (*Add > Empty > Single Arrow*). This is their mark. Characters face -Y when
+       the empty isn't rotated. To make them face each other, 1.2 meters apart along X, rotate the left one 90° around Z
+       and the right one -90°.
+    2. Deselect everything, and import their animation with *File > Import > Glacier Animation (.mjba)* and the biped
+       rig. This makes a new armature.
+    3. Parent the armature to the mark, and not to the sequence's origin: select the armature, <kbd>Shift</kbd>-click the
+       mark, press <kbd>Ctrl</kbd> + <kbd>P</kbd>, and choose *Object (Without Inverse)*.
+    4. In the *Sequence* panel, click *Make Actor*. Paste the character's ID in *Actor Entity*, and tick *Return
+       Afterwards*.
+    5. In the *NLA Editor*, click *Push Down Action* next to the armature's action. Move its strip to start at frame 181,
+       and set the strip's end to 392, so it doesn't last longer than the shot.
+ 6. Add a camera for the shot as in [Make the sequence](#6-make-the-sequence), framed on the two armatures, with a
+    camera marker at frame 181.
+ 7. Export the sequence again with the same name.
+
+The export turns this into, for each character:
+ * a `ZMorphemeBoneTrack` that plays the animation, for as long as the strip,
+ * a `ZTrajectoryTrack` with a `ZEulerAngleTrajectorySource`, which holds the character on the mark,
+ * *m_bRestoreValueAfterEnd* ticked on that `ZTrajectoryTrack`, by *Return Afterwards*. The game then puts the character
+   back where they stood when the strip ends. Without it they stay on the mark.
+
+:::tip
+Keep both strips inside the shot. A character jumps to the mark at the start of the strip and back at its end, so the
+camera shouldn't be on them, or on the place they come from, outside of it.
+:::
+
+## Make a new sequence with a new rig
+A sequence can also show things the game doesn't have. This example makes its entities by hand. It walks the robot dog
+from [Making New Rigs](/docs/modding/hitman/tools/blender/tutorials/making_rigs/index.md) across the floor while a new camera shot
 circles it.
 
 ![The robot dog's sequence in the game](/img/blender/tutorials/editing_sequences/robot_dog_sequence.jpg)
@@ -163,8 +406,12 @@ camera shot together.
 Once the sequence is in the `.entity.json`, it can be imported into Blender and edited like any other.
 
 ## Limits
- * You can change, move, shorten and remove what a sequence has, but not add new actors or tracks. Add those to the
-   `.entity.json` with GlacierKit or QuickEntity, then import it again.
+ * When you import a sequence, you can change, move, shorten and remove what it has, but not add new actors or tracks.
+   To add those, make the sequence again with *Export New Sequence*, as in the [camera intro
+   example](#example-a-new-camera-intro-for-47), or add them to the `.entity.json` with GlacierKit or QuickEntity and
+   import it again.
+ * *Export New Sequence* makes cameras moved by curves, and actors that play an animation on an entity of the scene.
+   Other kinds of tracks, like events and sound, are added with GlacierKit.
  * Actors placed relative to a character (`CSPACE_CHARACTER_RELATIVE`) are shown relative to the sequence's origin.
  * A few camera animations store their starting orientation differently. They can show up pointing away from the
    actors in Blender. They still export correctly, as long as you change them relative to how they're imported.

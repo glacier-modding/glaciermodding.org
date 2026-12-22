@@ -100,7 +100,7 @@ The meshes should move exactly as they did when you animated them.
 Put all the files and their `.meta.json` files in the `content\chunk0` folder of a
 [Simple Mod Framework](https://github.com/atampy25/simple-mod-framework) mod. A new creature isn't used by anything in
 the game yet: an entity has to show its mesh and play its animations. A sequence can do both. See [Make a new
-sequence](/docs/modding/hitman/tools/blender/tutorials/editing_sequences/index.md#make-a-new-sequence), which walks the
+sequence](/docs/modding/hitman/tools/blender/tutorials/editing_sequences/index.md#make-a-new-sequence-with-a-new-rig), which walks the
 robot dog across the floor with a new camera shot.
 
 ## Add bones to a game skeleton
