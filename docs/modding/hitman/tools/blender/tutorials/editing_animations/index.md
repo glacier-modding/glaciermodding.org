@@ -20,11 +20,17 @@ character.
 ## 1. Find and extract the files
 Extract the four files in the table above with [GlacierKit](/docs/modding/hitman/tools/glacierkit), into one empty
 folder, keeping the names it suggests (`HASH.TYPE`) and the `.meta` files it saves next to them.
-[Finding and Extracting Files](/docs/modding/hitman/tools/glacierkit/tutorials/finding_files#example-47s-suit-and-an-animation)
-goes through these exact files step by step, and shows how to find the mesh, skeleton, rig and animations of any
-other character.
+[Finding and Extracting Files](/docs/modding/hitman/tools/glacierkit/tutorials/finding_files) shows how to search
+for files and extract them.
 
 Because the `.mrtr` is in the same folder as the `.mjba`, the add-on finds it on its own in step 4.
+
+:::tip
+Human characters (47, NPCs, guards) from all three games share the same skeleton, so an animation made for one plays
+on any of them. Most use the `biped` rig (`00E71E841B0C2B05`) and have `biped~~.xml` in their path. Crowd animations
+use the smaller `crowdrig` (`00F4856AB12C44F5`), and a few cutscene animations use a character's own rig, like
+`male_reg` or Diana's. Animals and props have rigs of their own.
+:::
 
 :::tip
 47 has more than one standing idle. When he stops he plays `hm_stand_idle` (`00F837DF464B2072`) for a moment, then
