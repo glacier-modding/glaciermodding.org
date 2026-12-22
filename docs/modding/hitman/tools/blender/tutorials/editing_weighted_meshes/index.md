@@ -23,8 +23,8 @@ Changing it doesn't change the suit in missions.
 :::
 
 ## 1. Extract the files
-Use [GlacierKit](https://github.com/atampy25/glacierkit/releases/latest), with the game selected in its settings
-(see [Animations](/docs/modding/hitman/tools/blender/tutorials/editing_animations/index.md#1-find-and-extract-the-files)
+Use [GlacierKit](/glacierkit), with the game selected in its settings
+(see [Finding and Extracting Files](/docs/modding/hitman/tools/glacierkit/tutorials/finding_files)
 for how to search and extract).
 
  1. Search for `00C32AB85F240E67`, click it, and click *Extract file*. Save it in an empty folder, keeping the name

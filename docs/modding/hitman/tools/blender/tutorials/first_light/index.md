@@ -4,8 +4,8 @@ title: 007 First Light
 description: Importing 007 First Light meshes and bone rigs, and exporting meshes for HITMAN or 007 First Light
 ---
 
-Use [GlacierKit](https://github.com/atampy25/glacierkit/releases/latest) to find and extract the files (see
-[Animations](/docs/modding/hitman/tools/blender/tutorials/editing_animations/index.md#1-find-and-extract-the-files)
+Use [GlacierKit](/glacierkit) to find and extract the files (see
+[Finding and Extracting Files](/docs/modding/hitman/tools/glacierkit/tutorials/finding_files)
 for how to search and extract).
 
 The add-on reads and writes PRIMs (static, weighted and linked meshes, with their cloth) and bone rigs (`.borg`) of 007

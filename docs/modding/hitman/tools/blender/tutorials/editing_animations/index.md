@@ -18,38 +18,13 @@ character.
 | Animation (`.mjba`)                          | `00908BF8682B6AB3` | `.../hm_stand_idle_suit_relaxed.xmdtake](assembly:/geometry/characters/_export_rigs/biped~~.xml).pc_animation` |
 
 ## 1. Find and extract the files
-Use [GlacierKit](https://github.com/atampy25/glacierkit/releases/latest), with the game selected in its settings.
-Its *Game content* view shows every file of the game in a tree, sorted by path.
+Extract the four files in the table above with [GlacierKit](/docs/modding/hitman/tools/glacierkit), into one empty
+folder, keeping the names it suggests (`HASH.TYPE`) and the `.meta` files it saves next to them.
+[Finding and Extracting Files](/docs/modding/hitman/tools/glacierkit/tutorials/finding_files#example-47s-suit-and-an-animation)
+goes through these exact files step by step, and shows how to find the mesh, skeleton, rig and animations of any
+other character.
 
- * **Search.** Type a hash or part of a path in the search box above the tree, and press <kbd>Enter</kbd>. Click a
-   file to open its *Resource overview*: its full path, *Hash*, *Type* and *Partition*, an *Extract file* button, and
-   two lists: *References* (the files it uses) and *Reverse references* (the files that use it). Click a file in
-   either list to open it.
- * **The mesh and its skeleton.** A character mesh is a *weighted* prim (type `PRIM`, path ending in
-   `.pc_weightedprim`). Its skeleton is the `BORG` in the mesh's *References*.
- * **Animations that fit the mesh.** Human characters (47, NPCs, guards) from all three games share the same
-   skeleton, so animations made for one can be played on any of them. Every animation lists the `MRTR` (rig) it was
-   made for in its *References*, and the *Reverse references* of a rig list every animation made for it. Most
-   animations use the `biped` rig, `[assembly:/geometry/characters/_export_rigs/biped~~.xml].pc_rtr`
-   (`00E71E841B0C2B05`), and have `biped~~.xml` in their path, like
-   `[hm_stand_idle.xmdtake](assembly:/geometry/characters/_export_rigs/biped~~.xml).animation`. Crowd animations use
-   the smaller `crowdrig` (`00F4856AB12C44F5`), and a few cutscene animations use a character's own rig, like
-   `male_reg` or Diana's. These work on human meshes too.
- * Animals and props have their own rigs. A human animation can't be used on them.
-
-To extract the example files:
-
- 1. Search for `007749C5E756ACF0` and click `[agent47_s2_suit.weightedprim](bodypart)`.
- 2. Click *Extract file*, and save it in an empty folder, like `C:\workspace\output\007749C5E756ACF0.PRIM`.
- 3. In *References*, click `00015C2AAD155541.BORG`, then *Extract file* and save it in the same folder.
- 4. Search for `hm_stand_idle_suit_relaxed.xmd` and click
-    `[hm_stand_idle_suit_relaxed.xmdtake](assembly:/geometry/characters/_export_rigs/biped~~.xml).animation`, under
-    `animations > hitman01 > movement > 004_idles_fidgets > stand > disguises`. It's `00908BF8682B6AB3`. Extract it to
-    the same folder.
- 5. In its *References*, click `00E71E841B0C2B05.MRTR`, and extract it to the same folder.
-
-Keep the file names that GlacierKit suggests (`HASH.TYPE`). Each file is saved with a `.meta` file next to it. Because
-the `.mrtr` is in the same folder as the `.mjba`, the add-on finds it on its own in step 4.
+Because the `.mrtr` is in the same folder as the `.mjba`, the add-on finds it on its own in step 4.
 
 :::tip
 47 has more than one standing idle. When he stops he plays `hm_stand_idle` (`00F837DF464B2072`) for a moment, then
