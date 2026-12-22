@@ -17,7 +17,7 @@ target, a dock worker and the SUV), a camera with three shots, and a cut to that
 ## 1. Get the sequence and its files
  1. Get the brick that holds the sequence as a `.entity.json`. For a [Simple Mod Framework](https://github.com/atampy25/simple-mod-framework)
     mod it's usually already in the mod's `content` folder. For a game brick, open it in
-    [GlacierKit](https://github.com/atampy25/glacierkit/releases/latest) and save it as a QuickEntity entity.
+    [GlacierKit](/glacierkit) and save it as a QuickEntity entity.
  2. Make a folder for the sequence's game files, like `C:\workspace\sequence`.
  3. Every animation in the sequence is named in the `.entity.json` by its hash. Its `m_animationResourceID` is in a
     `ZMorphemeBoneSource`, `ZMorphemeTrajectorySource` or `ZMorphemeFovSource` item. In GlacierKit, search for each

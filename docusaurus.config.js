@@ -36,8 +36,8 @@ module.exports = {
                     position: "left",
                     items: [
                         {
-                            href: "https://github.com/atampy25/glacierkit/releases/latest",
                             label: "GlacierKit",
+                            to: "/glacierkit",
                         },
                         {
                             label: "NavKit",
