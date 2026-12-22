@@ -8,7 +8,7 @@ A linked mesh (`.linkedprim`) is a prop whose parts each follow one bone, like a
 chair that breaks into pieces.
 
 Use [GlacierKit](https://github.com/atampy25/glacierkit/releases/latest) to find and extract the files (see
-[Editing Animations](/docs/modding/hitman/tools/blender/tutorials/editing_animations/index.md#1-find-and-extract-the-files)
+[Animations](/docs/modding/hitman/tools/blender/tutorials/editing_animations/index.md#1-find-and-extract-the-files)
 for how to search and extract).
 
 ## Edit a linked mesh

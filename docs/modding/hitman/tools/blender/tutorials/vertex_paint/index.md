@@ -7,7 +7,7 @@ description: Importing, painting and exporting VTXD vertex paint
 Vertex paint (`.vtxd`) is colours painted on a placed mesh, like the dirt and wear on a car.
 
 Use [GlacierKit](https://github.com/atampy25/glacierkit/releases/latest) to find and extract the files (see
-[Editing Animations](/docs/modding/hitman/tools/blender/tutorials/editing_animations/index.md#1-find-and-extract-the-files)
+[Animations](/docs/modding/hitman/tools/blender/tutorials/editing_animations/index.md#1-find-and-extract-the-files)
 for how to search and extract).
 
 A VertexData (`.vtxd`) has a colour for every vertex of every mesh of a PRIM. The entity that places the PRIM refers

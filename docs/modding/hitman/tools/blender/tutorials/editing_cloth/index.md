@@ -1,6 +1,6 @@
 ---
 sidebar_position: 5
-title: Editing Cloth
+title: Cloth
 description: Editing and creating cloth on character meshes, like jacket tails, ties and capes
 ---
 
@@ -8,7 +8,7 @@ Some parts of character meshes are simulated as cloth by the game: jacket tails,
 add-on imports and exports cloth with the mesh, so you can edit the cloth parts of a mesh, change the cloth itself, or
 add new cloth, like a cape. This works for character meshes from all three games in Hitman: World of Assassination.
 
-This page builds on [Editing Character Meshes](/docs/modding/hitman/tools/blender/tutorials/editing_weighted_meshes/index.md),
+This page builds on [Character Meshes](/docs/modding/hitman/tools/blender/tutorials/editing_weighted_meshes/index.md),
 which shows how to extract, import and export a character mesh. The example is the same: 47's signature suit,
 `00C32AB85F240E67`.
 
@@ -32,7 +32,7 @@ The vertex color's **blue** channel means something different in each:
    bones), 255 means fully, and values in between blend the two.
 
 ## 1. Import
-Import the mesh as in [Editing Character Meshes](/docs/modding/hitman/tools/blender/tutorials/editing_weighted_meshes/index.md#2-import-the-mesh-with-its-skeleton).
+Import the mesh as in [Character Meshes](/docs/modding/hitman/tools/blender/tutorials/editing_weighted_meshes/index.md#2-import-the-mesh-with-its-skeleton).
 Cloth needs nothing extra. Select a mesh and look at *Prim Properties* in the *Object* tab:
 
  * *Cloth ID*: for a cage, 192 + its number. Meshes that follow cloth get theirs on export.
@@ -105,14 +105,14 @@ from a copy of that cage instead (and give the copy a new *Cloth ID*).
  3. In *Prim Properties*, set *Cloth ID* to 0, *Cloth Cages* to `4`, and *Material ID* to the material it should use
     (the jacket `_6` has 5). Unwrap it (*UV > Unwrap*) onto the part of that material's texture it should show.
 
-**Export** as in [Editing Character Meshes](/docs/modding/hitman/tools/blender/tutorials/editing_weighted_meshes/index.md#4-export-to-prim).
+**Export** as in [Character Meshes](/docs/modding/hitman/tools/blender/tutorials/editing_weighted_meshes/index.md#4-export-to-prim).
 The console shows `Cloth cage 4: built its constraints from its 48 quads` and how many vertices of the cape it bound
 to the cage.
 
 ![The cape hanging behind 47 as he stands](/img/blender/tutorials/editing_cloth/cape_standing.jpg)
 
 ## 5. Export
-Export the collection as in [Editing Character Meshes](/docs/modding/hitman/tools/blender/tutorials/editing_weighted_meshes/index.md#4-export-to-prim).
+Export the collection as in [Character Meshes](/docs/modding/hitman/tools/blender/tutorials/editing_weighted_meshes/index.md#4-export-to-prim).
 Nothing extra is needed for cloth: cages that didn't change, and meshes that follow cloth and didn't move, are
 written back exactly as they were in the game.
 

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 3
-title: Editing Animations
-description: Importing, editing and exporting MJBA animations
+title: Animations
+description: Importing, editing, making and exporting MJBA animations
 ---
 
 Animations (`.mjba`) can be imported onto a character mesh, edited, and exported back. This works for character meshes
