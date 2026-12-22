@@ -1,6 +1,6 @@
 ---
 sidebar_position: 6
-title: Editing Camera Sequences
+title: Camera Sequences
 description: Importing, framing, editing and exporting cutscenes and camera sequences
 ---
 
@@ -58,7 +58,7 @@ If an animation is missing from the folder, the import lists it in a warning and
 Actors are imported as skeletons. To see a character in the shot, add its mesh and make it follow the actor:
 
  1. Import the character's mesh with its skeleton (*File > Import > Glacier RenderPrimitive (.prim)* with *Use BoneRig*),
-    as in [Editing Animations](/docs/modding/hitman/tools/blender/tutorials/editing_animations/index.md).
+    as in [Animations](/docs/modding/hitman/tools/blender/tutorials/editing_animations/index.md).
  2. Click the mesh's armature, then <kbd>Shift</kbd>-click the actor's armature, so the actor is active.
  3. In the sidebar (<kbd>N</kbd>), *Glacier* tab, *Sequence* panel, click *Dress Actor*.
 
@@ -99,7 +99,7 @@ camera's location and rotation, and their field of view as keys of *Field of Vie
 ## 6. Edit the actors
 Each actor's animation is edited like a single animation, with its strip in tweak mode (<kbd>Tab</kbd> in the *NLA
 Editor*). That includes its facial animation and its events. See
-[Editing Animations](/docs/modding/hitman/tools/blender/tutorials/editing_animations/index.md).
+[Animations](/docs/modding/hitman/tools/blender/tutorials/editing_animations/index.md).
 
 ## 7. Export
  1. *File > Export > Glacier Sequence (.entity.json)*. The file name is the one that was imported. Click *Export
