@@ -17,7 +17,7 @@ The following games are supported by this addon:
 -   Hitman 2016
 -   Hitman 2
 -   Hitman 3
--   007 First Light (`.prim` and `.borg`, see [Linked Meshes, Vertex Paint and 007 First Light](/docs/modding/hitman/tools/blender/tutorials/linked_meshes_vertex_paint/index.md#007-first-light))
+-   007 First Light (`.prim` and `.borg`, see [007 First Light](/docs/modding/hitman/tools/blender/tutorials/first_light/index.md))
 
 The addon supports the following formats:
 
