@@ -55,24 +55,14 @@ its *References*:
 Going the other way, the *Reverse references* of a file show where the game uses it: the templates that place a
 mesh, or the scenes that use a template.
 
-## Example: 47's suit and an animation
-These are the files for [Animations](/docs/modding/hitman/tools/blender/tutorials/editing_animations/index.md) in
-the Blender add-on's tutorials:
+## Example: a chair and its mesh
+ 1. In *Game content*, search for `leather_chair_italian` and click
+    `leather_chair_italian_a.entitytemplate`, under `_pro > environment > templates > props > furniture >
+    antique_furniture_b.template`. Its overview shows that it's a `TEMP`, with the hash `00194931A7FA2F7D`.
+ 2. Click *Extract as QuickEntity JSON* to save the chair's entity, which you can open in GlacierKit's editor or put
+    in your mod.
+ 3. In *References*, click `001B79632475D36C.PRIM`: the chair's mesh. Its overview shows the mesh in the preview.
+ 4. Click *Extract file*, and save it with the suggested name. Its `.meta` file is saved next to it.
 
- 1. Search for `007749C5E756ACF0` and click `[agent47_s2_suit.weightedprim](bodypart)`. It's 47's suit: a *weighted*
-    prim (a character mesh), whose path ends in `.pc_weightedprim`.
- 2. Click *Extract file*, and save it in an empty folder, like `C:\workspace\output\007749C5E756ACF0.PRIM`.
- 3. In *References*, click `00015C2AAD155541.BORG`, the suit's skeleton, then *Extract file* and save it in the same
-    folder.
- 4. Search for `hm_stand_idle_suit_relaxed.xmd` and click
-    `[hm_stand_idle_suit_relaxed.xmdtake](assembly:/geometry/characters/_export_rigs/biped~~.xml).animation`, under
-    `animations > hitman01 > movement > 004_idles_fidgets > stand > disguises`. It's `00908BF8682B6AB3`. Extract it
-    to the same folder.
- 5. In its *References*, click `00E71E841B0C2B05.MRTR`, the rig it was made for, and extract it to the same folder.
-
-:::tip
-Human characters (47, NPCs, guards) from all three games share the same skeleton, so an animation made for one plays
-on any of them. Most use the `biped` rig (`00E71E841B0C2B05`) and have `biped~~.xml` in their path. Crowd animations
-use the smaller `crowdrig` (`00F4856AB12C44F5`), and a few cutscene animations use a character's own rig, like
-`male_reg` or Diana's. Animals and props have rigs of their own.
-:::
+The chair's other references are its collision (`ALOC`), its blueprint (`TBLU`), and two files the game's entity
+system uses to build it (`ASET` and `CPPT`).
