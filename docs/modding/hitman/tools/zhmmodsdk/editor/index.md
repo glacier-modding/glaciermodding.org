@@ -101,8 +101,8 @@ How to keep the change in your mod depends on the part:
    [Save them with GlacierKit](#syncing-with-glacierkit). The mesh stays the same, so other outfits can use it in another
    place.
  * **Parts that bend with the body**, such as jackets, trousers and shoes, are in the outfit's `m_aBodyParts`. The game
-   ignores a position, rotation or scale that is saved on them, so change the mesh. You can move them from Blender while
-   you play: see
+   ignores a position, rotation or scale that is saved on them, so change the mesh. You can move and reshape them from
+   Blender while you play: see
    [Fitting Outfits in the Running Game](/docs/modding/hitman/tools/blender/tutorials/editor_connection).
 
 Textures, colours and the other properties can be saved for both.

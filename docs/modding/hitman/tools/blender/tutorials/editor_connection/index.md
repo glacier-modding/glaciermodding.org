@@ -1,11 +1,12 @@
 ---
 sidebar_position: 11
 title: Fitting Outfits in the Running Game
-description: Moving outfit parts and other entities of the running game from Blender, with ZHMModSDK's Editor mod
+description: Moving and reshaping outfit parts, and moving other entities, of the running game from Blender, with ZHMModSDK's Editor mod
 ---
 
 The add-on can connect to [ZHMModSDK's Editor mod](/docs/modding/hitman/tools/zhmmodsdk/editor). Move a jacket in Blender
-and it moves on the character in the running game, and the other way around. Once it fits, export the mesh.
+and it moves on the character in the running game, and the other way around. Reshape it, and you see that in the game
+right away too. Once it fits, export the mesh.
 
 :::note
 This needs a version of ZHMModSDK newer than v4.2.1.
@@ -30,12 +31,21 @@ GlacierKit can connect to the Editor too. Which one to use depends on the part:
     empty that is linked to the part.
  5. Move, rotate or scale the empty. The part follows in the game. If you move the part with the Editor's gizmo, the empty
     follows in Blender.
- 6. [Export the mesh](/docs/modding/hitman/tools/blender/tutorials/editing_weighted_meshes#4-export-to-prim) and deploy
+ 6. Reshape the meshes in *Edit Mode* or *Sculpt Mode*. The game shows every change while you make it.
+ 7. [Export the mesh](/docs/modding/hitman/tools/blender/tutorials/editing_weighted_meshes#4-export-to-prim) and deploy
     it. The export puts the empty's position, rotation and scale into the mesh.
 
 ![The Editor Connection panel, linked to a guard's jacket](/img/blender/tutorials/editor_connection/panel.png)
 
- * Only the position, rotation and scale are sent. Changes to the vertices show up in the game after you export and deploy.
+![A guard before and after reshaping the jacket in Blender, in the running game](/img/blender/tutorials/editor_connection/reshaped.jpg)
+
+ * Nothing is saved until you export. Restarting the mission puts the original mesh back. Then rebuild the entity tree in
+   the Editor and click *Send to Game* to continue.
+ * The game shows moved vertices only. Added and deleted geometry, weights, UVs, materials, and modifiers that you haven't
+   applied show up after you export and deploy.
+ * Each level of detail is a mesh of its own. Up close, the game shows the most detailed one. The others keep their old
+   shape until you change them too.
+ * Moving things goes both ways, but shapes only go from Blender to the game.
  * If you export with the original's hash, every outfit that uses the mesh changes. To change one outfit only, give the
    mesh a new hash, and use that in the outfit.
 
@@ -53,7 +63,7 @@ These changes are saved with GlacierKit, not with a mesh: see
 | Button | Does |
 | ------ | ---- |
 | *Get from Game* | Moves the object to where its entity is |
-| *Send to Game* | Moves the entity to where the object is |
+| *Send to Game* | Moves the entity to where the object is, and gives an outfit part the shape of its meshes |
 | *Select in Game* | Selects the entity in the Editor |
 | *Unlink* | Ends the link. Both stay where they are. |
 
