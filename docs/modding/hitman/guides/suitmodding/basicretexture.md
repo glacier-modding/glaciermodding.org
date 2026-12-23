@@ -18,6 +18,18 @@ Before continuing, please make sure you have all the tools in the [requirements]
 
 And before we start, you should start Simple Mod Framework and enable the **developer mode**. To do this, open Simple Mod Framework, click **More information**, and then **Enable developer mode**. This will come with a few benefits, such as being able to edit the mod manifest directly in SMF, and access to SMF's internal documentation. You can consult the docs by clicking the book icon on the left in SMF.
 
+## Outfits
+
+First we should cover what an outfit *actually is*.
+
+Character models in Glacier are not one whole model. Instead, characters are built piecemeal in an *outfit entity*. Head, hands, top, bottom, shoes. That goes for NPC actors as well as 47. We can alter these outfits and even make our own.
+
+So the outfit is what actually renders the model pieces onto a skinned skeleton.
+
+There are also character sets (charsets), they host the outfits under them as variations. We will get back to this later, you don't need to worry about it right now.
+
+## Textures
+
 Hitman uses a physically based rendering pipeline, and the models use 3 textures: a **diffuse map**, a **specular map** and a **normal map**.
 
 The diffuse map can basically be said to be the base color of the model. The specular map is how it reflects light, and the normal map is, in essence, how shadows fall on the model. Normal maps are used to fake detail on low-polygon models in video games. In this example, we will be changing the **diffuse map**.
@@ -36,7 +48,7 @@ In the list, you will find two versions of the suit: one called *actor* and one 
 
 :::
 
-In GlacierKit paste the `TEMP` hash into the **Search game files...** box. Wait for a moment, and you will find the `outfit_agent47_bangkok_gloves_heroa_v0.entitytemplate` file. Click it.
+Click `outfit_agent47_bangkok_gloves_heroa_v0.entitytemplate` in the list to open its overview.
 
 The `References` tab on the right side will show information about the file you've selected. You will find everything the template file makes use of, including the texture we're looking for.
 
