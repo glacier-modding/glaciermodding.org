@@ -160,6 +160,12 @@ A convex hull can't have holes or dents. Cut a piece that needs them, like an L-
 with its own bone.
 :::
 
+To see or change the collision of an object the game already has, import its ALOC with *File > Import > Glacier
+Collision Mesh (.aloc)*. Every piece is an empty named after its bone, with the piece's boxes, capsules, spheres and
+convex hulls as its children. The empty's custom properties hold what else the game knows of the piece, such as its share
+of the mass, the pieces it touches and whether it stays in place when the object breaks. Change the shapes, then export
+the collection with *File > Export > Glacier Collision Mesh (.aloc)*.
+
 ### 8. Make the TEMP
 The TEMP of a breakable linked mesh only names its mesh and its collision, so copy the game's and change those two.
 Extract `00EAF87AFFF77180.TEMP`
