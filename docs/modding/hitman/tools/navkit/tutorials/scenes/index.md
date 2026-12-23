@@ -27,7 +27,7 @@ The **View > Scene** submenu shows or hides the bounding box, the axes and the G
 
 The **View > Navmesh** submenu has the options for the scene's pathfinding boxes and seed points: **Show Exclusion Boxes**, **Show Planner Excluded Bridge Boxes** and **Show Seed Points**.
 
-With a GLB loaded, **View > Material Preview** lights the scene mesh with one fixed light, and **View > Rendered** lights it with the scene's own lights, as the game does.
+With a GLB loaded, **View > Material Preview** lights the scene mesh with one fixed light, and **View > Rendered** lights it with the scene's own lights, as the game does. **View > Cast Shadows** turns the shadows of the Rendered view on and off. Glass is see-through in both views.
 
 ## Scene Settings
 
