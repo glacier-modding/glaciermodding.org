@@ -44,6 +44,10 @@ module.exports = {
                             to: "/navkit",
                         },
                         {
+                            label: "ZHMModSDK",
+                            to: "/zhmmodsdk",
+                        },
+                        {
                             label: "RPKG Tool",
                             to: "/rpkg",
                         },

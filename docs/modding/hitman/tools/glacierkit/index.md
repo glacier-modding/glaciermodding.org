@@ -19,7 +19,7 @@ An integrated modding tool for the HITMAN World of Assassination trilogy, by Ata
    format, visually or as JSON,
  * edit repository and unlockables patches,
  * search inside the contents of the game's files,
- * work with [ZHMModSDK](https://github.com/OrfeasZ/ZHMModSDK)'s Editor, to move entities in the running game and sync
+ * work with [ZHMModSDK](/docs/modding/hitman/tools/zhmmodsdk)'s Editor, to move entities in the running game and sync
    the changes back.
 
 It works on mod folders for the [Simple Mod Framework](https://github.com/atampy25/simple-mod-framework).
