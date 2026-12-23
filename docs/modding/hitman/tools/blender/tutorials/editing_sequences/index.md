@@ -324,10 +324,14 @@ talking.
     | Character | Animation | Hash | Length |
     | --------- | --------- | ---- | ------ |
     | Talking, with both hands | `mr_stand_basic`, `angry_gesture_7sec_02` | `003D6A7B163A51D4` | 211 frames |
-    | Listening | `mr_stand_confident`, `base_loop` | `00EA3213AFF25420` | 364 frames |
+    | Listening | `mr_stand_basic`, `angry_listen_01` | `00CE1D9A05EFA049` | 240 frames |
 
     Other takes are named `neutral_gesture`, `angry_gesture` and `neutral_listen`, with their length in seconds. Pick
     animations made for the `biped` rig. The ones under `010_crowd` are made for crowds, which have a smaller skeleton.
+
+    Pick them from a package that your level loads, too. The ones in `chunk0` work in every level. A character whose
+    animation isn't loaded stands with his arms held out, in the pose of the rig. GlacierKit shows the package of each
+    file.
  3. Extract both `.mjba` files, and the biped rig `00E71E841B0C2B05.MRTR`.
  4. Make room for the shot. Set the scene's *End* to 482, and move the third camera's keys and marker to start at frame
     392. The guards get frames 181 to 392.

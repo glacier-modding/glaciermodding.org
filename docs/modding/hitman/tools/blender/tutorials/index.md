@@ -16,3 +16,4 @@ description: Tutorials for the Glacier 2 Blender Add-on
 * ## [Linked Meshes](/docs/modding/hitman/tools/blender/tutorials/linked_meshes/index.md)
 * ## [Vertex Paint](/docs/modding/hitman/tools/blender/tutorials/vertex_paint/index.md)
 * ## [007 First Light](/docs/modding/hitman/tools/blender/tutorials/first_light/index.md)
+* ## [Fitting Outfits in the Running Game](/docs/modding/hitman/tools/blender/tutorials/editor_connection/index.md)

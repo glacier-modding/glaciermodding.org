@@ -95,12 +95,17 @@ such as its textures and colours, or to move, rotate and scale it with the gizmo
  * The gizmo starts at the character you selected the part from. The part keeps moving with their bones.
  * Restarting the mission puts the part back.
 
-:::warning
-Moving, rotating and scaling outfit parts is a preview. The game ignores a part's position, rotation and scale when
-they're in a mod's files, so other players won't see them. Once you know what fits, make the same change to the mesh:
-see [Editing Weighted Meshes](/docs/modding/hitman/tools/blender/tutorials/editing_weighted_meshes). Textures, colours
-and the part's other properties do work in a mod.
-:::
+How to keep the change in your mod depends on the part:
+
+ * **Attached parts**, such as hats, badges, radios and glasses, are under a bone, in an entity like `Head_Attacher`.
+   [Save them with GlacierKit](#syncing-with-glacierkit). The mesh stays the same, so other outfits can use it in another
+   place.
+ * **Parts that bend with the body**, such as jackets, trousers and shoes, are in the outfit's `m_aBodyParts`. The game
+   ignores a position, rotation or scale that is saved on them, so change the mesh. You can move them from Blender while
+   you play: see
+   [Fitting Outfits in the Running Game](/docs/modding/hitman/tools/blender/tutorials/editor_connection).
+
+Textures, colours and the other properties can be saved for both.
 
 :::note
 This needs a version of ZHMModSDK newer than v4.2.1. In older ones, moving an outfit part does nothing.
@@ -121,7 +126,8 @@ or to put it where 47 or the camera is. See
 
 Outfit parts sync too. Open the outfit's entity in GlacierKit, and the part gets an `m_mTransform` with its position and
 rotation, and an `m_PrimitiveScale` with its scale. Change the numbers in GlacierKit and the part changes in the game.
-Delete both before you release the mod, since the game doesn't use them there.
+Save and deploy, and [attached parts](#outfit-parts) are in their new place for everyone who uses the mod. On parts that
+bend with the body, delete both before you release it, since the game doesn't use them there.
 
 ![An outfit part's transform and scale in GlacierKit](/img/zhmmodsdk/glacierkit_outfit_part.jpg)
 
@@ -129,6 +135,9 @@ If they get out of sync, rebuild the entity tree in the game. If that doesn't he
 GlacierKit.
 
 ### Other programs
+Blender can connect to the Editor with the Glacier add-on: see
+[Fitting Outfits in the Running Game](/docs/modding/hitman/tools/blender/tutorials/editor_connection).
+
 Other programs can use the same connection: it's a WebSocket server on port `46735`, which only accepts connections from
 your own computer. The messages are described in
 [`editor.d.ts`](https://github.com/OrfeasZ/ZHMModSDK/blob/master/Mods/Editor/editor.d.ts), and there's an
