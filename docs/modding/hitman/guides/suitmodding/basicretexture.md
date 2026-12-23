@@ -30,9 +30,11 @@ There are also character sets (charsets), they host the outfits under them as va
 
 ## Textures
 
-Hitman uses a physically based rendering pipeline, and the models use 3 textures: a **diffuse map**, a **specular map** and a **normal map**.
+Hitman uses a physically based rendering pipeline, and the models use 3 or more textures: a **diffuse map**, a **specular map** and a **normal map**, and sometimes an **emissive map**.
 
-The diffuse map can basically be said to be the base color of the model. The specular map is how it reflects light, and the normal map is, in essence, how shadows fall on the model. Normal maps are used to fake detail on low-polygon models in video games. In this example, we will be changing the **diffuse map**.
+The diffuse map can basically be said to be the base color of the model. The specular map is how it reflects light, and the normal map is, in essence, how shadows fall on the model. Normal maps are used to fake detail on low-polygon models in video games. And emissive maps make things glow, such as walkie-talkies, and computer screens.
+
+In this example, we will be changing the **diffuse map**.
 
 ## Extract Texture
 
