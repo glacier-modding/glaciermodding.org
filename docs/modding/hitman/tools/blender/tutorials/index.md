@@ -10,6 +10,7 @@ description: Tutorials for the Glacier 2 Blender Add-on
 * ## [Adding Collision](/docs/modding/hitman/tools/blender/tutorials/adding_collision/index.md)
 * ## [Animations](/docs/modding/hitman/tools/blender/tutorials/editing_animations/index.md)
 * ## [Character Meshes](/docs/modding/hitman/tools/blender/tutorials/editing_weighted_meshes/index.md)
+* ## [Importing Outfits](/docs/modding/hitman/tools/blender/tutorials/importing_outfits/index.md)
 * ## [Cloth](/docs/modding/hitman/tools/blender/tutorials/editing_cloth/index.md)
 * ## [Camera Sequences](/docs/modding/hitman/tools/blender/tutorials/editing_sequences/index.md)
 * ## [Making New Rigs](/docs/modding/hitman/tools/blender/tutorials/making_rigs/index.md)
