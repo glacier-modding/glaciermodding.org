@@ -202,7 +202,7 @@ keeps its changes in one place, and works with other mods that patch the same br
  * **External scenes**: the other bricks this one refers to, in references and overrides.
 
 ## The Editor connection
-With [ZHMModSDK](https://github.com/OrfeasZ/ZHMModSDK) and its Editor mod installed, and *Enable editor connection*
+With [ZHMModSDK](/docs/modding/hitman/tools/zhmmodsdk) and its [Editor mod](/docs/modding/hitman/tools/zhmmodsdk/editor) installed, and *Enable editor connection*
 ticked in *Settings*, GlacierKit works with the running game. Right-click an entity in the tree and use the *Editor*
 menu:
 

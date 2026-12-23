@@ -123,7 +123,7 @@ cuts between them, and a field of view that changes during each shot. It uses on
 no new rig, mesh or bone. It goes through the whole workflow, from the level in the game to the sequence playing in it.
 
 You need:
- * [ZHMModSDK](https://github.com/OrfeasZ/ZHMModSDK) with [NavKitSDKMod](https://github.com/glacier-modding/NavKitSDKMod),
+ * [ZHMModSDK](/docs/modding/hitman/tools/zhmmodsdk/overview) with [NavKitSDKMod](https://github.com/glacier-modding/NavKitSDKMod),
    and [NavKit](/docs/modding/hitman/tools/navkit/index.md) set up as in its
    [Setup and Configuration](/docs/modding/hitman/tools/navkit/tutorials/setup_and_config) page,
  * [GlacierKit](/glacierkit),
@@ -399,7 +399,7 @@ groups list their tracks and groups in `m_aTracksAndGroups`.
 ### 3. Play it
 Put the `.prim`, `.borg`, `.mrtr` and `.mjba` files with their `.meta.json` files in `content\chunk0`, deploy the mod,
 and start the sequence by signalling its `Start` input pin. For a test, use the
-[ZHMModSDK](https://github.com/OrfeasZ/ZHMModSDK) Editor. In a mission, connect `Start` to whatever should trigger it,
+[ZHMModSDK Editor](/docs/modding/hitman/tools/zhmmodsdk/editor). In a mission, connect `Start` to whatever should trigger it,
 like an area trigger. The sequence takes over the camera, letterboxes the screen, and plays the dog's walk and the
 camera shot together.
 
