@@ -22,7 +22,7 @@ inside the game, and comes with a set of them. With those you can:
  * start the game straight in the scene you're working on.
 
 Mods made with it are DLL files, and work alongside mods deployed with the
-[Simple Mod Framework](https://github.com/atampy25/simple-mod-framework).
+[Simple Mod Framework](/docs/modding/hitman/tools/simple_mod_framework).
 
 #### Pages:
 
