@@ -84,33 +84,6 @@ GlacierKit does.
 
 If something doesn't move, it may be static. In your mod's file, set its `m_eRoomBehaviour` property to `ROOM_DYNAMIC`.
 
-## Outfit parts
-A character's outfit is made of parts, like a head, a jacket and a pair of shoes. In the tree they're under the
-character, in `CharacterTemplate`, in the entity whose name starts with `OUTFIT_`. Select one to change its properties,
-such as its textures and colours, or to move, rotate and scale it with the gizmo.
-
-![Rotating a guard's jacket](/img/zhmmodsdk/outfit_part.jpg)
-
- * A change applies to **everyone** who wears that outfit.
- * The gizmo starts at the character you selected the part from. The part keeps moving with their bones.
- * Restarting the mission puts the part back.
-
-How to keep the change in your mod depends on the part:
-
- * **Attached parts**, such as hats, badges, radios and glasses, are under a bone, in an entity like `Head_Attacher`.
-   [Save them with GlacierKit](#syncing-with-glacierkit). The mesh stays the same, so other outfits can use it in another
-   place.
- * **Parts that bend with the body**, such as jackets, trousers and shoes, are in the outfit's `m_aBodyParts`. The game
-   ignores a position, rotation or scale that is saved on them, so change the mesh. You can move and reshape them from
-   Blender while you play: see
-   [Fitting Outfits in the Running Game](/docs/modding/hitman/tools/blender/tutorials/editor_connection).
-
-Textures, colours and the other properties can be saved for both.
-
-:::note
-This needs a version of ZHMModSDK newer than v4.2.1. In older ones, moving an outfit part does nothing.
-:::
-
 ## Syncing with GlacierKit
 [GlacierKit](/docs/modding/hitman/tools/glacierkit) can connect to the Editor, so a change in one shows up in the other:
 
@@ -133,6 +106,34 @@ bend with the body, delete both before you release it, since the game doesn't us
 
 If they get out of sync, rebuild the entity tree in the game. If that doesn't help, save your work and restart
 GlacierKit.
+
+## Outfit parts
+A character's outfit is made of parts, like a head, a jacket and a pair of shoes. In the tree they're under the
+character, in `CharacterTemplate`, in the entity whose name starts with `OUTFIT_`. Select one to change its properties,
+such as its textures and colours, or to move, rotate and scale it with the gizmo.
+
+![Rotating a guard's jacket](/img/zhmmodsdk/outfit_part.jpg)
+
+* A change applies to **everyone** who wears that outfit.
+* The gizmo starts at the character you selected the part from. The part keeps moving with their bones.
+* Restarting the mission puts the part back.
+
+How to keep the change in your mod depends on the part:
+
+* **Attached parts**, such as hats, badges, radios and glasses, are under a bone, in an entity like `Head_Attacher`.
+  [Save them with GlacierKit](#syncing-with-glacierkit). The mesh stays the same, so other outfits can use it in another
+  place.
+* **Parts that bend with the body**, such as jackets, trousers and shoes, are in the outfit's `m_aBodyParts`. The game
+  ignores a position, rotation or scale that is saved on them, so change the mesh. You can move and reshape them from
+  Blender while you play: see
+  [Fitting Outfits in the Running Game](/docs/modding/hitman/tools/blender/tutorials/editor_connection).
+
+Textures, colours and the other properties can be saved for both.
+
+:::note
+This needs a version of ZHMModSDK newer than v4.2.1. In older ones, moving an outfit part does nothing.
+:::
+
 
 ### Other programs
 Blender can connect to the Editor with the Glacier add-on: see
