@@ -22,7 +22,7 @@ An integrated modding tool for the HITMAN World of Assassination trilogy, by Ata
  * work with [ZHMModSDK](/docs/modding/hitman/tools/zhmmodsdk)'s Editor, to move entities in the running game and sync
    the changes back.
 
-It works on mod folders for the [Simple Mod Framework](https://github.com/atampy25/simple-mod-framework).
+It works on mod folders for the [Simple Mod Framework](/docs/modding/hitman/tools/simple_mod_framework).
 
 #### Installation:
 Download the latest release from the link above and run the installer. GlacierKit updates itself: when there's a new

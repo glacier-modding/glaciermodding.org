@@ -48,6 +48,10 @@ module.exports = {
                             to: "/zhmmodsdk",
                         },
                         {
+                            label: "Simple Mod Framework",
+                            to: "/simple-mod-framework",
+                        },
+                        {
                             label: "RPKG Tool",
                             to: "/rpkg",
                         },
