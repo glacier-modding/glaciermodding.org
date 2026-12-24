@@ -116,7 +116,7 @@ graph TB
 | dlc 15    |              | Anaconda & KingCobra       | Santa Fortuna & Mumbai   |
 | dlc 16    | Greedy       | Raccoon                    | New York                 |
 | dlc 17    | Caged        | Falcon                     | Prison Sniper Map        |
-| dlc 18    |              | Cottonmouth & GartenSnake  | Miami & Whittleton Creek |
+| dlc 18    |              | Cottonmouth & GarterSnake  | Miami & Whittleton Creek |
 | dlc 19    | Opulent      | Stingray                   | Haven Island             |
 
 ### Hitman 2016
