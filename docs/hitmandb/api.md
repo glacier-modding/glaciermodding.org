@@ -281,12 +281,39 @@ Both export endpoints stream all matching rows in one HTTP response and ignore `
 
 `GET /export` accepts [search filters](#filters). Include `a`, `b` and `mode` to export a [package comparison](#compare-packages).
 
+| Export | Parameters | Contents |
+| --- | --- | --- |
+| JSON · Full resources | `format=json&view=full` | The same objects as in the `results` array from `search` or `compare`, including `markedDynamic`, `packageSetId` and `resourcePackages`. |
+| JSON · Summary | `format=json` | Each object contains `hash`, `type`, `path` and `resourcePackageCount`. This is the default JSON view, equivalent to `view=summary`. |
+| CSV · Summary | `format=csv` | Columns `hash,type,path,packageSetId`. CSV is the default when `format` is omitted. |
+
+Use `view=full` only with `format=json`. A full export with CSV or without an explicit format returns HTTP 400.
+
+#### Resource search
+
+These requests export the same resource in both JSON views.
+
 ```sh
+curl -f 'https://hitmandb.glaciermodding.org/api/export?format=json&view=full&q=003B993A25498AE6' -o resources-full.json
 curl -f 'https://hitmandb.glaciermodding.org/api/export?format=json&q=003B993A25498AE6' -o resources.json
-curl -f 'https://hitmandb.glaciermodding.org/api/export?format=csv&a=539&b=554&mode=add' -o added.csv
 ```
 
-CSV columns are `hash,type,path,packageSetId`. JSON reports the number of packages containing each resource in `resourcePackageCount`. This count includes all packages for the resource, even when a filter selects a single package.
+The full export includes the complete list of package IDs.
+
+```json
+[
+  {
+    "hash": "003B993A25498AE6",
+    "type": "AIBB",
+    "path": "[assembly:/ai/behaviortrees/custom/ambientlookathitman.aibt].pc_entityblueprint",
+    "markedDynamic": false,
+    "packageSetId": 3911,
+    "resourcePackages": [539, 554, 662]
+  }
+]
+```
+
+The summary counts all packages containing the resource, even when a filter selects a single package.
 
 ```json
 [
@@ -295,6 +322,30 @@ CSV columns are `hash,type,path,packageSetId`. JSON reports the number of packag
     "type": "AIBB",
     "path": "[assembly:/ai/behaviortrees/custom/ambientlookathitman.aibt].pc_entityblueprint",
     "resourcePackageCount": 3
+  }
+]
+```
+
+#### Package comparison
+
+These requests export resources present in package 554 and absent from package 539. Both JSON views and CSV support all four [comparison modes](#compare-packages).
+
+```sh
+curl -f 'https://hitmandb.glaciermodding.org/api/export?format=json&view=full&a=539&b=554&mode=add' -o added-full.json
+curl -f 'https://hitmandb.glaciermodding.org/api/export?format=csv&a=539&b=554&mode=add' -o added.csv
+```
+
+The comparison determines which resources appear in the export. The full `resourcePackages` list can include other packages, such as 662 in this example.
+
+```json
+[
+  {
+    "hash": "0049FF7C86D55948",
+    "type": "GFXV",
+    "path": "[assembly:/_pro/video/s2_elusivetargets/skittlebomb/skittlebomb.lvid].pc_gfxv",
+    "markedDynamic": false,
+    "packageSetId": 22452,
+    "resourcePackages": [554, 662]
   }
 ]
 ```
