@@ -26,7 +26,7 @@ new version: they usually come out within a few days.
 :::
 
 ## The menu
-Press the key under <kbd>Escape</kbd> (<kbd>~</kbd>, or <kbd>^</kbd> on QWERTZ keyboards) to open the menu, and again to
+Press the key under <kbd>Escape</kbd> (<kbd>~</kbd>, or <kbd>^</kbd> on QWERTY keyboards) to open the menu, and again to
 go back to the game. While it's open, the mouse and keyboard control the menu instead of 47.
 
 ![The menu, with the list of mods open](/img/zhmmodsdk/mods.jpg)

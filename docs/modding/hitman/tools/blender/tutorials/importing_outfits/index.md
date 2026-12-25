@@ -1,5 +1,5 @@
 ---
-sidebar_position: 12
+sidebar_position: 11
 title: Importing Outfits
 description: Importing all the meshes of an outfit at once into Blender, with their textures, from its entity JSON
 ---

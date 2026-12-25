@@ -186,8 +186,9 @@ Each one names an output pin of one entity and an input pin of another:
 ```
 
 :::tip
-Overrides or a patch? To change one of the game's bricks, a patch (open the brick and save your changes) is usually
-simpler, and it shows exactly what changed. Overrides are for a brick of your own that changes others, so your mod
+Overrides or a patch? To change one of the game's entities, a patch (open the entity and save your changes) is
+simpler, but keep in mind that it affects all instances of the entity, which may cause it to conflict with other mods.
+When using a patch, it shows exactly what changed. Overrides are for a brick of your own that changes others, so your mod
 keeps its changes in one place, and works with other mods that patch the same brick.
 :::
 

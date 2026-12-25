@@ -17,12 +17,8 @@ The Editor changes the running game only. Restarting the mission or closing the 
 ## Setting it up
  1. [Install ZHMModSDK](/docs/modding/hitman/tools/zhmmodsdk/overview) and tick *Editor* in its list of mods. Tick
     *FreeCam* too, to fly around while you edit.
- 2. The Editor has some content of its own that needs the
-    [Simple Mod Framework](https://github.com/atampy25/simple-mod-framework): copy the
-    [`Mods/Editor/Smf`](https://github.com/OrfeasZ/ZHMModSDK/tree/master/Mods/Editor/Smf) folder from the source code
-    into the framework's `Mods` folder, rename it to `Editor`, enable it, and apply your mods.
- 3. Load a level, open the SDK's menu with <kbd>~</kbd>, click **EDITOR**, and tick *Show editor windows*.
- 4. Click the hammer button (*Build entity tree*) at the top of the *Entities* window.
+ 2. Load a level, open the SDK's menu with <kbd>~</kbd>, click **EDITOR**, and tick *Show editor windows*.
+ 3. Click the hammer button (*Build entity tree*) at the top of the *Entities* window.
 
 The **EDITOR** window also sets the size of the Editor's text and buttons, how the selected entity is highlighted, and
 how many changes can be undone. *Reset layout* puts its windows back in their places.
