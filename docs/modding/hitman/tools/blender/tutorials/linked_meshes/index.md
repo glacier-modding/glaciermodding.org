@@ -127,33 +127,27 @@ Choose *File > Export > Glacier RenderPrimitive (.prim)*, pick the meshes' colle
 of the `.pc_linkedprim` path. The add-on sees that the meshes are linked, sorts the triangles by bone, and writes the
 bone table of each piece.
 
-Write its `.meta.json` next to it, with the BORG first and then the material:
+Write its `.metadata.json` next to it (`00203A4E2C4BB6C4.PRIM.metadata.json`), with the BORG first and then the material:
 
 ```json
 {
-    "hash_value": "00203A4E2C4BB6C4",
-    "hash_offset": 0,
-    "hash_size": 0,
-    "hash_resource_type": "PRIM",
-    "hash_reference_table_size": 22,
-    "hash_reference_table_dummy": 0,
-    "hash_size_final": 46176,
-    "hash_size_in_memory": 4294967295,
-    "hash_size_in_video_memory": 4294967295,
-    "hash_reference_data": [
-        { "hash": "0037FD13B66BD9DD", "flag": "1F" },
-        { "hash": "[assembly:/_pro/environment/materials/generic/wood/wood_beam_rough_b.mi].pc_mi", "flag": "5F" }
+    "id": "00203A4E2C4BB6C4",
+    "type": "PRIM",
+    "references": [
+        "0037FD13B66BD9DD",
+        {
+            "id": "[assembly:/_pro/environment/materials/generic/wood/wood_beam_rough_b.mi].pc_mi",
+            "type": "normal"
+        }
     ]
 }
 ```
-
-`hash_reference_table_size` is 4 + 9 for every reference, and `hash_size_final` is the size of the `.prim` file.
 
 ### 7. Export the collision
 Select the armature, and choose *File > Export > Glacier Linked Collision (.aloc)*. Name the file by the hash of the
 `.pc_coll` path. For every bone with vertices, the add-on cooks a convex hull of them with PhysX, and works out which
 pieces touch and each piece's share of the mass. The *Intact Bone* (`main_root`, index 1) gets a box around every
-piece, which is the collision of the whole object until it breaks. The add-on writes the `.meta.json` too.
+piece, which is the collision of the whole object until it breaks. The add-on writes the `.metadata.json` too.
 
 :::note
 A convex hull can't have holes or dents. Cut a piece that needs them, like an L-shaped bracket, into convex parts, each
@@ -170,9 +164,9 @@ the collection with *File > Export > Glacier Collision Mesh (.aloc)*.
 The TEMP of a breakable linked mesh only names its mesh and its collision, so copy the game's and change those two.
 Extract `00EAF87AFFF77180.TEMP`
 (`[assembly:/_pro/environment/geometry/props/furniture/chair_antique_a.wl2?/chair_antique_a_destructible.linkedprim].pc_entitytype`)
-with RPKG Tool, with its meta as JSON. Rename both to the hash of your `.pc_entitytype` path, and in the meta set
-`hash_value` to that hash, the second reference to your PRIM, and the third to your ALOC. Leave the first (the
-destructible aspects) and the fourth (the destruction system) as they are.
+with GlacierKit (*Extract as file*), and save its `.metadata.json` next to it. Rename both to the hash of your
+`.pc_entitytype` path. In the `.metadata.json`, set `id` to that hash or path, the second of the `references` to your PRIM, and
+the third to your ALOC. Leave the first (the destructible aspects) and the fourth (the destruction system) as they are.
 
 ### 9. Put it in the game
 In your mod's brick, add the chair like the game's antique chair
@@ -183,14 +177,7 @@ the properties of the game's chair (its effects, *m_fMass* and so on), and a `zd
 *m_pDestructibleMaterial* points to. The easiest way is to open the antique chair's template in GlacierKit, copy both
 entities into your brick, and change the factory.
 
-Put the PRIM, BORG, ALOC and TEMP with their `.meta.json` files in your mod's `content` folder, and add the antique
-chair's template to the manifest's `dependencies`, so its destruction system and effects come along:
-
-```json
-"dependencies": [
-    { "runtimeID": "0033A0B9F0CF4144", "toChunk": 2 },
-    { "runtimeID": "003527260F10DC07", "toChunk": 2 }
-]
-```
+Put the PRIM, BORG, ALOC and TEMP with their `.metadata.json` files in your mod's `content` folder. Simple Mod Framework makes
+sure that the destruction system and effects of the antique chair come along.
 
 Deploy the mod and shoot the chair: it falls apart into its planks.

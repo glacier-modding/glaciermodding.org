@@ -1,8 +1,8 @@
 {
-	"tempHash": "",
-	"tbluHash": "",
+	"factory": "[assembly:/_pro/scenes/missions/my_campaign/my_mission/scenario_my_mission.brick].pc_entitytype",
+	"blueprint": "[assembly:/_pro/scenes/missions/my_campaign/my_mission/scenario_my_mission.brick].pc_entityblueprint",
 	"rootEntity": "fffffffffffffffe",
-	"entities": {
+	"subEntities": {
 		"fffffffffffffffe": {
 			"parent": null,
 			"name": "Scene",
@@ -466,8 +466,8 @@
 	"pinConnectionOverrideDeletes": [],
 	"externalScenes": [],
 	"subType": "brick",
-	"quickEntityVersion": 3.1,
-	"extraFactoryDependencies": [],
-	"extraBlueprintDependencies": [],
+	"quickEntityVersion": 3.2,
+	"extraFactoryReferences": [],
+	"extraBlueprintReferences": [],
 	"comments": []
 }

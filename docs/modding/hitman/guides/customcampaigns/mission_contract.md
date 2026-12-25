@@ -9,7 +9,7 @@ For this tutorial, we will go over creating a custom mission contract.
 
 ## Creating the `mission_bank.contract.json` file
 
-In GlacierKit, in the `shared/chunk0/` folder, create a new folder named `Mission Contracts`. In that folder create a new file named `mission_bank.contract.json`, click it, and set its contents to:
+In GlacierKit, in the `shared/` folder, create a new folder named `Mission Contracts`. In that folder create a new file named `mission_bank.contract.json`, click it, and set its contents to:
 
 ```json
 {
@@ -65,7 +65,7 @@ In the `blobs/images/campaign_demo` folder, create a new folder named `bank`, an
 > Here is an example you can use for the `tile.jpg` file 
 
 ## Deploying mod
-Let's deploy the mod and see what it looks like.
+Let's deploy the mod and see what it looks like. In Simple Mod Framework, go to the `Mods` page, click `Enable` next to the mod if it isn't enabled yet, and then click `Apply Mods`. The bank mission's scene doesn't exist yet, so you can ignore a warning about that.
 
 Go to the `Campaigns` tab and you will see the new `Hitman Campaign Demo` campaign.
 

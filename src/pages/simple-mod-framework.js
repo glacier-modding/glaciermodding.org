@@ -4,11 +4,11 @@ import IconExternalLink from "@theme/Icon/ExternalLink"
 import useLatestVersion from "../components/useLatestVersion"
 
 export default function SimpleModFramework() {
-    const version = useLatestVersion("simple-mod-framework", "atampy25")
+    const version = useLatestVersion("simple-mod-framework", "hitman-rs")
     return (
         <Layout
             title="Simple Mod Framework"
-            description="Simple Mod Framework installs mods for HITMAN World of Assassination, and builds them from their source files."
+            description="Simple Mod Framework installs mods for HITMAN World of Assassination and 007 First Light, and builds them from their source files."
         >
             <header className="hero hero--primary">
                 <div className="container">
@@ -22,8 +22,9 @@ export default function SimpleModFramework() {
                         Author: Atampy26
                     </p>
                     <p className="hero__subtitle">
-                        Simple Mod Framework (SMF) is the mod manager for HITMAN World of Assassination. It installs mods,
-                        and builds them from their source files so that they work together.
+                        Simple Mod Framework (SMF) is the mod manager for the HITMAN World of Assassination trilogy and 007
+                        First Light. It installs mods, and builds them from their source files so that they work
+                        together.
                     </p>
                     <div className="dropdown dropdown--hoverable">
                         <button className="button button--secondary">
@@ -33,7 +34,7 @@ export default function SimpleModFramework() {
                             <li>
                                 <a
                                     className="dropdown__link"
-                                    href="https://github.com/atampy25/simple-mod-framework/releases/latest/download/Release.zip"
+                                    href="https://github.com/hitman-rs/simple-mod-framework/releases/latest/download/Windows.zip"
                                 >
                                     Windows
                                 </a>
@@ -41,9 +42,9 @@ export default function SimpleModFramework() {
                             <li>
                                 <a
                                     className="dropdown__link"
-                                    href="https://github.com/hitman-rs/simple-mod-framework/releases/latest"
+                                    href="https://github.com/hitman-rs/simple-mod-framework/releases/latest/download/Linux.zip"
                                 >
-                                    Version 3 beta (Windows and Linux)
+                                    Linux
                                 </a>
                             </li>
                         </ul>
@@ -57,7 +58,7 @@ export default function SimpleModFramework() {
                     </a>
                     <div className="margin-vert--sm">
                         <a
-                            href="https://github.com/atampy25/simple-mod-framework"
+                            href="https://github.com/hitman-rs/simple-mod-framework"
                             className="button button--info"
                             target="_blank"
                         >

@@ -17,14 +17,14 @@ The example below uses `SEQ_Fail_SUV` from Hawke's Bay, the shot of a target esc
 target, a dock worker and the SUV), a camera with three shots, and a cut to that camera.
 
 ## 1. Get the sequence and its files
- 1. Get the brick that holds the sequence as a `.entity.json`. For a [Simple Mod Framework](https://github.com/atampy25/simple-mod-framework)
+ 1. Get the brick that holds the sequence as a `.entity.json`. For a [Simple Mod Framework](/docs/modding/hitman/tools/simple_mod_framework)
     mod it's usually already in the mod's `content` folder. For a game brick, open it in
     [GlacierKit](/glacierkit) and save it as a QuickEntity entity.
  2. Make a folder for the sequence's game files, like `C:\workspace\sequence`.
  3. Every animation in the sequence is named in the `.entity.json` by its hash. Its `m_animationResourceID` is in a
     `ZMorphemeBoneSource`, `ZMorphemeTrajectorySource` or `ZMorphemeFovSource` item. In GlacierKit, search for each
     hash and extract the `.mjba` into the folder. Then extract the `.mrtr` (rig) and the `.atmd` (events, if there
-    is one) from its *References*. Keep the names GlacierKit suggests (`HASH.TYPE`) and the `.meta` files. Subfolders
+    is one) from its *References*. Keep the names GlacierKit suggests (`HASH.TYPE`) and the `.metadata.json` files. Subfolders
     are fine: the add-on searches the whole folder.
 
 :::tip
@@ -114,8 +114,8 @@ Editor*). That includes its facial animation and its events. See
     4. Name the file after the animation's hash, like `00AD6FA50F1A0579.MJBA`, and click *Export MJBA Animation*.
     5. Press <kbd>Tab</kbd> again.
 
-To play it in the game, put the `.entity.json` in your Simple Mod Framework mod's `content` folder (in the chunk of the
-brick), and the `.mjba` files with their original `.meta` files in `content\chunk0`. Then deploy the mod.
+To play it in the game, put the `.entity.json` in your Simple Mod Framework mod's `content` folder, and
+the `.mjba` files with the `.metadata.json` files that the add-on wrote next to them. Then deploy the mod.
 
 ## Example: a new camera intro for 47
 This example makes a new intro for The Final Test (the ICA Facility training mission): three shots of 47 with camera
@@ -128,7 +128,7 @@ You need:
    [Setup and Configuration](/docs/modding/hitman/tools/navkit/tutorials/setup_and_config) page,
  * [GlacierKit](/glacierkit),
  * Blender with the add-on,
- * a [Simple Mod Framework](https://github.com/atampy25/simple-mod-framework) mod to put the sequence in.
+ * a [Simple Mod Framework](/docs/modding/hitman/tools/simple_mod_framework) mod to put the sequence in.
 
 ### 1. Load the mission in the game
 Start HITMAN 3 with ZHMModSDK and NavKitSDKMod, and load The Final Test. To skip the menus, set ZHMModSDK's
@@ -161,8 +161,8 @@ Open `thefacility_scene.blend` in Blender, and enable the add-on if it isn't. Th
 point in Blender is the same point in the game, with Z up, so you can frame shots against the real level.
 
 ### 5. Import 47
-In GlacierKit, search for these hashes and extract each into a folder, like `C:\workspace\intro`, with its `.meta`
-file:
+In GlacierKit, search for these hashes and extract each into a folder, like `C:\workspace\intro`, with its
+`.metadata.json`:
 
 | File | Hash | What it is |
 | ---- | ---- | ---------- |
@@ -329,9 +329,7 @@ talking.
     Other takes are named `neutral_gesture`, `angry_gesture` and `neutral_listen`, with their length in seconds. Pick
     animations made for the `biped` rig. The ones under `010_crowd` are made for crowds, which have a smaller skeleton.
 
-    Pick them from a package that your level loads, too. The ones in `chunk0` work in every level. A character whose
-    animation isn't loaded stands with his arms held out, in the pose of the rig. GlacierKit shows the package of each
-    file.
+    Simple Mod Framework makes sure that your level loads them, wherever in the game they come from.
  3. Extract both `.mjba` files, and the biped rig `00E71E841B0C2B05.MRTR`.
  4. Make room for the shot. Set the scene's *End* to 482, and move the third camera's keys and marker to start at frame
     392. The guards get frames 181 to 392.
@@ -401,7 +399,7 @@ Every item has an `m_startTime` and an `m_duration`. Each track lists its items 
 groups list their tracks and groups in `m_aTracksAndGroups`.
 
 ### 3. Play it
-Put the `.prim`, `.borg`, `.mrtr` and `.mjba` files with their `.meta.json` files in `content\chunk0`, deploy the mod,
+Put the `.prim`, `.borg`, `.mrtr` and `.mjba` files with their `.metadata.json` files in `content`, deploy the mod,
 and start the sequence by signalling its `Start` input pin. For a test, use the
 [ZHMModSDK Editor](/docs/modding/hitman/tools/zhmmodsdk/editor). In a mission, connect `Start` to whatever should trigger it,
 like an area trigger. The sequence takes over the camera, letterboxes the screen, and plays the dog's walk and the

@@ -1,8 +1,8 @@
 {
-	"tempHash": "0015231C7819DA9C",
-	"tbluHash": "00811FB71E5ED43A",
+	"factory": "0015231C7819DA9C",
+	"blueprint": "00811FB71E5ED43A",
 	"rootEntity": "c1a0de0000000001",
-	"entities": {
+	"subEntities": {
 		"c1a0de0000000001": {
 			"parent": null,
 			"name": "RobotDogSequence",
@@ -35,8 +35,8 @@
 				"m_ResourceID": {
 					"type": "ZRuntimeResourceID",
 					"value": {
-						"resource": "00EBF335BF89083C",
-						"flag": "5F"
+						"id": "00EBF335BF89083C",
+						"type": "normal"
 					}
 				},
 				"m_mTransform": {
@@ -268,8 +268,8 @@
 				"m_animationResourceID": {
 					"type": "ZRuntimeResourceID",
 					"value": {
-						"resource": "0089CC32BB2FAEF1",
-						"flag": "5F"
+						"id": "0089CC32BB2FAEF1",
+						"type": "normal"
 					}
 				}
 			}
@@ -322,8 +322,8 @@
 				"m_animationResourceID": {
 					"type": "ZRuntimeResourceID",
 					"value": {
-						"resource": "0089CC32BB2FAEF1",
-						"flag": "5F"
+						"id": "0089CC32BB2FAEF1",
+						"type": "normal"
 					}
 				}
 			}
@@ -396,8 +396,8 @@
 				"m_animationResourceID": {
 					"type": "ZRuntimeResourceID",
 					"value": {
-						"resource": "00BEE7A6E3A1E9C8",
-						"flag": "5F"
+						"id": "00BEE7A6E3A1E9C8",
+						"type": "normal"
 					}
 				},
 				"m_bCrop": {
@@ -461,8 +461,8 @@
 				"m_animationResourceID": {
 					"type": "ZRuntimeResourceID",
 					"value": {
-						"resource": "00BEE7A6E3A1E9C8",
-						"flag": "5F"
+						"id": "00BEE7A6E3A1E9C8",
+						"type": "normal"
 					}
 				},
 				"m_bCrop": {
@@ -484,8 +484,8 @@
 	"pinConnectionOverrideDeletes": [],
 	"externalScenes": [],
 	"subType": "template",
-	"quickEntityVersion": 3.1,
-	"extraFactoryDependencies": [],
-	"extraBlueprintDependencies": [],
+	"quickEntityVersion": 3.2,
+	"extraFactoryReferences": [],
+	"extraBlueprintReferences": [],
 	"comments": []
 }

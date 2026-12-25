@@ -6,7 +6,7 @@ description: Exporting a NavKit scene as a Glacier brick for Simple Mod Framewor
 
 # Exporting a Glacier Brick
 
-**File > Export > Scene as Glacier Brick** writes the loaded scene as a QuickEntity brick (`.entity.json`) for [Simple Mod Framework](https://github.com/atampy25/simple-mod-framework), with the navmesh, AIRG, crowd maps and voxel spaces that are loaded. Use it to rebuild a level from its scene in your own mod, or to play a scene on its own in HITMAN 3.
+**File > Export > Scene as Glacier Brick** writes the loaded scene as a QuickEntity brick (`.entity.json`) for [Simple Mod Framework](/docs/modding/hitman/tools/simple_mod_framework), with the navmesh, AIRG, crowd maps and voxel spaces that are loaded. Use it to rebuild a level from its scene in your own mod, or to play a scene on its own in HITMAN 3.
 
 ## What's in the brick
 
@@ -45,18 +45,18 @@ scene_brick.entity.json                 a scene that loads the brick
 0039DBC4306B5649.AIRG.metadata.json
 ```
 
-The navmesh, AIRG, crowd maps and voxel spaces each come with the `.meta.json` and `.metadata.json` files that Simple Mod Framework reads. The brick's entities point at them by their paths, under `[assembly:/_pro/scenes/navkit/<brick>/]`.
+The navmesh, AIRG, crowd maps and voxel spaces each come with the `.metadata.json` that Simple Mod Framework 3 reads. The `.meta.json` files are for version 2 and can be deleted. The brick's entities point at them by their paths, under `[assembly:/_pro/scenes/navkit/<brick>/]`.
 
 ## Using the brick in a mod
 
-Copy the folder's files into a content chunk folder of your Simple Mod Framework mod, then add the brick to a scene, as with any other brick. See [Creating a New Mission](/docs/modding/hitman/guides/customcampaigns/scene_new) for how scenes and bricks fit together.
+Copy the folder's files into the `content` folder of your Simple Mod Framework mod, then add the brick to a scene, as with any other brick. See [Creating a New Mission](/docs/modding/hitman/guides/customcampaigns/scene_new) for how scenes and bricks fit together.
 
 ## Playing the brick on its own
 
 A HITMAN 3 brick can be played without a mission:
 
-1. Copy the folder's files into the content chunk folder of the partition of the mission the scene came from, which has the meshes' templates. For a mission in `super` (`chunk0`), such as The Facility, use `base` (`chunk1`) instead, as the brick's sky is in base.
-2. Add `[assembly:/_pro/scenes/navkit/<brick>/scene_<brick>.entity].entitytemplate` to the mod's `packagedefinition` in that partition.
+1. Copy the folder's files into the `content` folder of your mod.
+2. Add a contract (`.contract.json`) to the mod with the scene, `assembly:/_pro/scenes/navkit/<brick>/scene_<brick>.entity`, as its `ScenePath`. See [Planning a Contract](/docs/modding/hitman/guides/customcampaigns/mission_contract). Simple Mod Framework leaves out a scene that nothing leads to.
 3. Deploy the mod, and load `assembly:/_pro/scenes/navkit/<brick>/scene_<brick>.entity`, for example with ZHMModSDK's `auto_load_scene` setting in `mods.ini`.
 
 The brick has its own 47 and essentials, so use it in place of a scenario, not beside one.

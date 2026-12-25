@@ -43,7 +43,7 @@ This makes a robot dog from cubes, but the steps are the same for any skeleton.
 ### 3. Export the skeletons
 Name every new file after a hash, like `006E93E9FFB7E0F1.MRTR`. Make the hash from a path of your own, like
 `[assembly:/_mymod/robotdog/robotdog.mrtr].pc_rtr`, so it doesn't clash with a game file: it's the first 16 hex digits
-of the MD5 of the lowercase path, with the first two set to `00`. The add-on writes a `.meta.json` next to every file
+of the MD5 of the lowercase path, with the first two set to `00`. The add-on writes a `.metadata.json` next to every file
 that is named after a hash.
 
  1. Select the armature. *File > Export > Glacier Rig (.mrtr)*. *Start From the Rig* is greyed out for a new
@@ -55,37 +55,32 @@ that is named after a hash.
 *File > Export > Glacier RenderPrimitive (.prim)* and choose the collection. The mesh is saved in the rest pose,
 whatever pose the armature is in.
 
-The `.prim` refers to its bone rig and its materials through its `.meta.json`. Each mesh's *Material ID* (in its
+The `.prim` refers to its bone rig and its materials through its `.metadata.json`. Each mesh's *Material ID* (in its
 *Object Data* properties) is its material's place in the list, counting the bone rig first, so the first material is 1.
 For the robot dog, with one game material:
 
 ```json
 {
-    "hash_value": "00EBF335BF89083C",
-    "hash_offset": 0,
-    "hash_size": 0,
-    "hash_resource_type": "PRIM",
-    "hash_reference_table_size": 22,
-    "hash_reference_table_dummy": 0,
-    "hash_size_final": 18544,
-    "hash_size_in_memory": 4294967295,
-    "hash_size_in_video_memory": 4294967295,
-    "hash_reference_data": [
-        { "hash": "00A711DC3DA23A01", "flag": "1F" },
-        { "hash": "[assembly:/_pro/characters/assets/hero/agent47/materials/agent47_accessories_02.mi].pc_mi", "flag": "5F" }
+    "id": "00EBF335BF89083C",
+    "type": "PRIM",
+    "references": [
+        "00A711DC3DA23A01",
+        {
+            "id": "[assembly:/_pro/characters/assets/hero/agent47/materials/agent47_accessories_02.mi].pc_mi",
+            "type": "normal"
+        }
     ]
 }
 ```
 
-The first reference is the dog's `.borg`, the second is the material. `hash_reference_table_size` is 4 plus 9 per
-reference, and `hash_size_final` is the size of the `.prim` file in bytes.
+The first reference is the dog's `.borg`, the second is the material.
 
 ### 5. Animate
  1. Animate the armature as usual, with the bones and with the armature object for root motion.
  2. Select the armature. The *Animation* panel shows *None: a new animation for the rig* under *Original MJBA*,
     because the animation doesn't come from the game.
  3. *File > Export > Glacier Animation (.mjba)*, named after a new hash. The add-on finds the rig the armature was
-    exported as. Its `.meta.json` refers to that rig.
+    exported as. Its `.metadata.json` refers to that rig.
 
 ### 6. Check the files
 Open a new scene and import what you made, the same way as a game character:
@@ -97,8 +92,8 @@ The meshes should move exactly as they did when you animated them.
 ![The robot dog in Blender, walking](/img/blender/tutorials/making_rigs/robot_dog_blender.jpg)
 
 ### 7. Put it in the game
-Put all the files and their `.meta.json` files in the `content\chunk0` folder of a
-[Simple Mod Framework](https://github.com/atampy25/simple-mod-framework) mod. A new creature isn't used by anything in
+Put all the files and their `.metadata.json` files in the `content` folder of a
+[Simple Mod Framework](/docs/modding/hitman/tools/simple_mod_framework) mod. A new creature isn't used by anything in
 the game yet: an entity has to show its mesh and play its animations. A sequence can do both. See [Make a new
 sequence](/docs/modding/hitman/tools/blender/tutorials/editing_sequences/index.md#make-a-new-sequence-with-a-new-rig), which walks the
 robot dog across the floor with a new camera shot.
@@ -118,8 +113,8 @@ For example, to give a character an antenna that a new animation can move:
  5. Export the mesh, and make animations for the new rig like above.
 
 To see it in the game, replace the character's mesh: export it named after the `.prim` the character wears (for the
-example, the outfit `00C32AB85F240E67.PRIM`). Copy that mesh's `.meta.json` and change the `BORG` in its references
-(the first one, flag `1F`) to the hash of the new `.borg`. The animations that the character already plays move the new
+example, the outfit `00C32AB85F240E67.PRIM`). In the `.metadata.json` next to it, change the `BORG` in
+`references` (the first one) to the hash of the new `.borg`. The animations that the character already plays move the new
 bone with its parent, so the antenna follows the head.
 
 ![47 with an antenna in the game](/img/blender/tutorials/making_rigs/antenna_ingame.jpg)

@@ -31,7 +31,8 @@ Click an icon in the strip on the left to show its tool:
 | **Game content** | Every file of the selected game, in a tree sorted by path. See [Finding and Extracting Files](/docs/modding/hitman/tools/glacierkit/tutorials/finding_files). |
 | **Advanced search** | Search inside the game's files, not just their names. |
 | **Text tools** | Calculate the hash of a path or of a localisation key, make UUIDs, and convert hashes between hexadecimal and decimal. |
-| **Settings** | Choose the game, and change GlacierKit's and the project's settings. |
+| **GlacierKit settings** | Choose the game, and change GlacierKit's settings. |
+| **Project settings** | Choose the options of your mod that GlacierKit deploys it with. |
 
 ### Files
 The top of the panel shows the project's path: click it to open another folder. Type in *Filter...* to show only
@@ -46,31 +47,40 @@ Right-click a file or folder for:
  * for an `.entity.json`: *Normalise* (merges property overrides, sorts keys and pads entity IDs to 16 characters) and
    *Convert to Patch*,
  * for an `.entity.patch.json`: *Normalise* and *Convert to Entity*,
- * for repository and unlockables files: convert between them and `JSON.patch.json` files.
+ * for both: *Patch This Entity* (makes a new patch on top of it, such as for an option of your mod),
+ * for repository and unlockables files: convert between them and `JSON.patch.json` files,
+ * for a `.material.json`: *Create Material Entity*.
 
 Press <kbd>Ctrl</kbd> + <kbd>O</kbd> to open a file from outside the project.
 
 ### Advanced search
 Type a query (regular expressions work), pick what to search, and start the search:
 
- * *Search entities*, optionally as QuickEntity JSON (*Use QuickEntity format*),
- * *Search ResourceLib types*,
- * *Search textual files (JSON, REPO, ORES)*,
- * *Search localisation*.
+ * *Search entities*,
+ * *Search BIN1 resources*,
+ * *Search textual resources (JSON, XMLB, REPO, ORES)*,
+ * *Search localisation*,
+ * *Search all other resources*.
 
-The results open in a tab. It reads every file of those kinds, so it takes a while.
+Under *Partitions to search*, untick the partitions you don't need. The results open in a tab. It reads every file of those
+kinds, so it takes a while.
 
 ### Settings
- * **Game**: the copies of HITMAN, HITMAN 2 and HITMAN 3 that GlacierKit found. Click the one to work with. *Game
-   content* and *Advanced search* need one, and so do the previews and the template lists of the entity editor.
- * *Allow extracting modded files*: GlacierKit normally ignores modded copies of files (those past `chunk0patch9`)
-   when it reads the game.
+ * **Game**: the copies of HITMAN, HITMAN 2, HITMAN 3 and 007 First Light that GlacierKit found. Click the one to work
+   with, or click *Select game path* if yours isn't there. *Game content* and *Advanced search* need one, and so do the
+   previews and the template lists of the entity editor.
  * *Use non-colour contrast*: shows the changes of an entity patch with bold, italic and struck-through text instead of
    colours.
  * *Enable editor connection*: connects to ZHMModSDK's Editor mod, so entities can be selected and moved in the
    running game. See [The Editor connection](/docs/modding/hitman/tools/glacierkit/tutorials/entities#the-editor-connection).
- * **Custom paths** (for the project): the paths of your mod's own files. When an entity's factory or blueprint hash
-   is the hash of one of them, the entity editor's *Metadata* view shows the path under it.
+ * *Enable SMF integration*: GlacierKit builds your mod in the background, without changing the game, when its folder has a
+   `manifest.json`. It then knows the files your mod adds, so you can follow references to them, patch them, and get
+   suggestions for them.
+ * **Additional mods**: the folders of other mods that yours needs, which GlacierKit builds before it.
+
+### Project settings
+Shows the options in your mod's manifest. Choose the ones that GlacierKit builds your mod with, so you can work on the
+files of each option.
 
 ## The editor
 Files open in tabs on the right. Drag a tab to reorder it, and press <kbd>Ctrl</kbd> + <kbd>S</kbd> to save the file

@@ -15,7 +15,7 @@ words with spaces to find only files that match all of them: `agent47 default` f
 The dropdown next to the search box narrows the search to one kind of file: *Templates*, *Classes*, *Models*,
 *Textures* or *Sound*. Tick *Separate tree by partition* to group the files by the partition (chunk) they're in.
 
-Right-click a file in the tree to copy its hash (*Copy Hash*) or its path (*Copy Path*). Entities, the repository and
+Right-click a file in the tree to copy its hash (*Copy Hash*) or its path (*Copy Path*), or to extract it (*Extract*). Entities, the repository and
 the unlockables can also be opened in the editor from there (*Open in Editor*).
 
 ![The search results for leather_chair_italian](/img/glacierkit/game_content_search.jpg)
@@ -30,11 +30,16 @@ Click a file to open its *Resource overview* in a tab. It shows:
 
    | File | Buttons |
    | ---- | ------- |
-   | Entities (`TEMP` and `TBLU`) | *Open in editor*, *Extract as QuickEntity JSON*, and each of the two files as a binary file or as ResourceLib JSON |
-   | Textures | *Extract image*, *Extract file* |
-   | Sounds | *Extract as WAV* (or *Extract all as WAVs*), *Extract file* |
-   | Repository, unlockables, localisation and other files that ResourceLib reads | *Extract as JSON* or *Open in editor*, *Extract file* |
-   | Everything else | *Extract file* |
+   | Entities (`TEMP`) | *Open in editor*, *Extract as QuickEntity JSON*, *Extract as GLB*, and each of the two files, the `TEMP` (*Extract as file*) and its `TBLU` (*Extract blueprint as file*), as it is or as JSON |
+   | Textures (`TEXT`) | *Extract as PNG* or *Extract as DDS*, with the `.texture.json` that Simple Mod Framework needs, *Extract as file* |
+   | Images (`GFXI`) | *Extract as PNG*, *JPEG*, *TGA* or *DDS*, *Extract as file* |
+   | Meshes (`PRIM`) | *Extract as OBJ*, *Extract as GLB*, *Extract as file* |
+   | Materials (`MATI` and `MATT`) | *Extract as JSON*, *Extract as file* |
+   | Sounds | *Extract as WAV* or *Extract as OGG* (or *Extract all as WAVs* and *Extract all as OGGs*), *Extract as file* |
+   | Behavior trees (`AIBZ`) | *Extract as TXT*, *Extract as file* |
+   | Repository and unlockables | *Open in editor*, *Extract as file* |
+   | Localisation and some other files | *Extract as JSON*, *Extract as file* |
+   | Everything else | *Extract as file* |
 
  * **References**: the files it uses, in the order the game stores them,
  * **Reverse references**: the files that use it, sorted by name,
@@ -42,10 +47,13 @@ Click a file to open its *Resource overview* in a tab. It shows:
 
 Click a file in either list to open its overview in the same tab, or <kbd>Ctrl</kbd>-click it to open it in a new tab.
 
-*Extract file* saves the file as the game has it, named by its hash and type, like `00908BF8682B6AB3.MJBA`, with a
-`.meta` file next to it. Tools that read game files, like the
-[Blender add-on](/docs/modding/hitman/tools/blender), find a file's references through that `.meta` file, so keep
-both together and keep the suggested names.
+*Extract as file* saves the file as the game has it, named by its hash and type, like `00908BF8682B6AB3.MJBA`. It then
+asks where to save its metadata, `00908BF8682B6AB3.MJBA.metadata.json`: put it next to the file. The
+[Blender add-on](/docs/modding/hitman/tools/blender) and Simple Mod Framework find a file's references through its metadata,
+so keep both together and keep the suggested names.
+
+To extract many files at once, search for them, and use *Extract all* at the bottom of the panel. *Extract to paths* saves
+them in folders by their paths.
 
 ## Follow the references
 Most files point at the files they need, so the quickest way to find what goes with a file is to open it and look at
@@ -72,7 +80,7 @@ mesh, or the scenes that use a template.
 
     ![The chair mesh's resource overview](/img/glacierkit/resource_overview_mesh.jpg)
 
- 4. Click *Extract file*, and save it with the suggested name. Its `.meta` file is saved next to it.
+ 4. Click *Extract as file*, and save it with the suggested name, then save its `.metadata.json` next to it.
 
 The chair's other references are its collision (`ALOC`), its blueprint (`TBLU`), and an aspect that adds an explosion
 blocker to it (`ASET`), and a class it uses (`CPPT`).

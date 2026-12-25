@@ -56,6 +56,7 @@ Open **Settings > NavKit Settings** before doing anything else.
 * **Blender Executable**: the path to `blender.exe`.
 * **Absolution Directory** (optional): your Hitman: Absolution installation, to open its navmeshes and AI grids and build scene meshes of its levels.
 * **First Light Directory** (optional): the 007 First Light folder that holds `RetailFirstLight.exe`. NavKit reads its resource packages instead of HITMAN's while a First Light scene is loaded.
+* **SMF v3 Directory** (optional): the folder of [Simple Mod Framework 3](/docs/modding/hitman/tools/simple_mod_framework) that holds `Simple Mod Framework.exe`, which mods are deployed with. Without it, NavKit looks in the Hitman Directory.
 * **Show Debug logs**: adds more detail to the log.
 * **Maximum Worker Threads**: how many threads NavKit uses for builds.
 

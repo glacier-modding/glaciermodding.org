@@ -13,7 +13,7 @@ export default function GlacierKit() {
     return (
         <Layout
             title="GlacierKit"
-            description="GlacierKit is an integrated modding tool for the HITMAN World of Assassination trilogy."
+            description="GlacierKit is an integrated modding tool for the HITMAN World of Assassination trilogy and 007 First Light."
         >
             <header className="hero hero--primary">
                 <div className="container">
@@ -27,9 +27,9 @@ export default function GlacierKit() {
                         Author: Atampy26
                     </p>
                     <p className="hero__subtitle">
-                        GlacierKit is an integrated modding tool for the HITMAN World of Assassination trilogy: browse
-                        and extract the game's files, and edit entities, patches, repository and unlockables files for
-                        your mods.
+                        GlacierKit is an integrated modding tool for the HITMAN World of Assassination trilogy and
+                        007 First Light: browse and extract the game's files, and edit entities, patches, repository and
+                        unlockables files for your mods.
                     </p>
                     <div className="dropdown dropdown--hoverable">
                         <button className="button button--secondary">

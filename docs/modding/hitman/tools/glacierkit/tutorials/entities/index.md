@@ -14,7 +14,8 @@ format:
 To change one of the game's entities, open it from *Game content* (right-click it and choose *Open in Editor*, or
 click *Open in editor* in its resource overview), change it, and press <kbd>Ctrl</kbd> + <kbd>S</kbd>: GlacierKit
 saves your changes as an entity patch in your project. To make a new entity, right-click a folder in *Files*, choose
-*New File*, and name it `something.entity.json`.
+*New File*, and name it `something.entity.json`. To patch an entity that is already in your project, such as for an option of
+your mod, right-click its file in *Files* and choose *Patch This Entity*.
 
 Both open in the entity editor. Its three views are at the top: **Metadata**, **Overrides** and **Tree**.
 
@@ -98,7 +99,7 @@ The editor pane shows the selected entity as JSON:
  * `properties`: the values it has that differ from its factory's defaults, each with its `type` and `value`.
    References to other entities are their IDs. `postInit` sets a value after the entity is made, which references to
    other entities need.
- * `events`, `inputCopying` and `outputCopying`: its pin connections. `events` sends an output pin of this entity to
+ * `events`, `inputForwardings` and `outputForwardings`: its pin connections. `events` sends an output pin of this entity to
    input pins of others.
  * `propertyAliases`, `exposedEntities` and `exposedInterfaces`: what a template shows to the entities that use it.
 
@@ -195,9 +196,8 @@ keeps its changes in one place, and works with other mods that patch the same br
 ## The Metadata view
 ![The Metadata view](/img/glacierkit/entity_metadata.jpg)
 
- * **Factory hash** and **Blueprint hash**: the hashes of the entity's TEMP and TBLU, the files it becomes. Type a
-   hash, or a path, which GlacierKit turns into its hash. A path in your project's *Custom paths* shows under it.
-   Once an entity patch is saved, they can't be changed.
+ * **Factory** and **Blueprint**: the paths of the entity's TEMP and TBLU, the files it becomes. Type a path, which is kept
+   in the file as you typed it, or a hash. Once an entity patch is saved, they can't be changed.
  * **Root entity**: the entity at the top of the tree.
  * **Entity type**: *Template*, *Brick* or *Scene*.
  * **External scenes**: the other bricks this one refers to, in references and overrides.

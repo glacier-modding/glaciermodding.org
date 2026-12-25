@@ -11,18 +11,20 @@ with the game's textures.
 ![The outfit of a helicopter pilot in Blender](/img/blender/tutorials/importing_outfits/outfit.jpg)
 
 ## What you need
-The add-on gets the meshes and textures from the game with `rpkg-cli` and `HMTextureTools`. If HITMAN is
-installed with Steam, and has [Simple Mod Framework](https://www.nexusmods.com/hitman3/mods/200) in its folder, there is nothing to set up. Otherwise:
+The add-on gets the meshes and textures from the game with two other programs:
 
- 1. In Blender, go to *Edit > Preferences > Add-ons*, and open *Glacier 2 Engine Tools*.
- 2. Set *Runtime Folder* to the `Runtime` folder of the game.
- 3. Set *rpkg-cli* to the `rpkg-cli.exe` of [RPKG Tool](https://github.com/glacier-modding/RPKG-Tool/releases).
- 4. For the textures, set *HMTextureTools* to its `HMTextureTools.exe`, which is in the `Third-Party` folder of Simple Mod
-    Framework.
+ 1. Download `rpkg-cli`, the command line version of [RPKG Tool](https://github.com/glacier-modding/RPKG-Tool/releases/latest)
+    (the file that ends in `-cli.zip`), and [TonyTools](https://github.com/AnthonyFuller/TonyTools/releases/latest), which has
+    `HMTextureTools` for the textures.
+ 2. Extract both to a new folder in the folder of the game, such as `HITMAN 3\Tools`.
+
+If HITMAN is installed with Steam, the add-on finds them there. Otherwise, in Blender, go to *Edit > Preferences > Add-ons*,
+open *Glacier 2 Engine Tools*, and set *Runtime Folder* to the `Runtime` folder of the game. You can also set the paths of
+*rpkg-cli* and *HMTextureTools* there, if you keep them somewhere else.
 
 ## Importing
- 1. In [GlacierKit](/docs/modding/hitman/tools/glacierkit), find the outfit's entity by searching for `outfit_`, and save it
-    as an `entity.json` file.
+ 1. In [GlacierKit](/docs/modding/hitman/tools/glacierkit), find the outfit's entity by searching for `outfit_`, and
+    save it with *Extract as QuickEntity JSON*.
  2. In Blender, go to *File > Import > Glacier Outfit (.entity.json)*, and select the file.
 
 The first import takes about half a minute. After that the files are kept until the game or your deployed mods change.

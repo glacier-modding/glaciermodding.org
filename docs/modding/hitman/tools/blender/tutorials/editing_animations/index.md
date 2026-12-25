@@ -19,7 +19,8 @@ character.
 
 ## 1. Find and extract the files
 Extract the four files in the table above with [GlacierKit](/docs/modding/hitman/tools/glacierkit), into one empty
-folder, keeping the names it suggests (`HASH.TYPE`) and the `.meta` files it saves next to them.
+folder, with *Extract as file*. Keep the names it suggests (`HASH.TYPE`), and save the `.metadata.json` of each file next to
+it.
 [Finding and Extracting Files](/docs/modding/hitman/tools/glacierkit/tutorials/finding_files) shows how to search
 for files and extract them.
 
@@ -46,7 +47,7 @@ That's why the example edits the relaxed one: the change is easy to see in game.
 ## 3. Import the mesh with its skeleton
  1. *File > Import > Glacier RenderPrimitive (.prim)*, and select `007749C5E756ACF0.PRIM`.
  2. In the options on the right of the file browser, *Use BoneRig* is ticked, and it shows
-    *Using 00015C2AAD155541.BORG*: the add-on finds the `.borg` that the prim's `.meta` names, in the same folder. If
+    *Using 00015C2AAD155541.BORG*: the add-on finds the `.borg` that the prim's `.metadata.json` names, in the same folder. If
     the `.borg` is somewhere else, set *BoneRig Path* to its full path. If it says *The selected prim does not support
     a rig*, the prim isn't a weighted (character) prim.
  3. Click *Import PRIM Mesh*. This creates an armature named after the `.borg` (`00015C2AAD155541`), with the mesh
@@ -139,9 +140,9 @@ The export starts from the original game animation: bones that the armature does
 *Original MJBA* in the *Glacier* tab of the sidebar. Turning *Root Motion* off keeps the original's path instead of
 the armature object's movement.
 
-To use the animation in the game, put it in the `content\chunk0` folder of a
-[Simple Mod Framework](https://github.com/atampy25/simple-mod-framework) mod, and deploy the mod. Put the original's
-`.meta` next to it (GlacierKit saves it with the `.mjba`): it links the animation to its rig.
+To use the animation in the game, put it in the `content` folder of a
+[Simple Mod Framework](/docs/modding/hitman/tools/simple_mod_framework) mod, and deploy the mod. Keep
+its `.metadata.json` next to it, which the add-on writes when it exports the animation: it links the animation to its rig.
 
 ![The idle animation on Agent 47's suit](/img/blender/tutorials/editing_animations/mjba_animation.jpg)
 
@@ -156,7 +157,7 @@ scratch:
     timeline. Here: 180 frames at 30 fps. The arm comes up, waves, and goes back down, so the loop starts and ends in
     the idle pose.
  4. *File > Export > Glacier Animation (.mjba)* as `00908BF8682B6AB3.MJBA`. Untick *Root Motion*, since an idle
-    doesn't move 47. A new animation gets a new `.meta.json` that links it to the rig, so no `.meta` needs to be
+    doesn't move 47. A new animation gets a new `.metadata.json` that links it to the rig, so none needs to be
     copied.
 
 Bones the armature doesn't have keep the rig's rest pose. Face weights and bone scale keys are exported too.

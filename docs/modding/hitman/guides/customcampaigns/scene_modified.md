@@ -6,7 +6,7 @@ description: Modifying Existing Mission
 # Modifying Existing Mission
 
 ## Adding the `scenario_raccoon` brick to the bank scenario
-Now that the Factory hash and Blueprint hash are set, lets include the Milton-Fitzpatrick bank scenario in our bank mission, so the game has something to load for our mission. But how do we find the scenario used by the `Golden Handshake` mission? We can use GlacierKit to find it, though it can be a little tricky depending on which mission you are looking for, as the file structure design for missions evolved over time during the development of Hitman: World of Assassination, and wasn't standardized until Hitman 2, and even then, there are still some exceptions.
+Now that the Factory and Blueprint are set, lets include the Milton-Fitzpatrick bank scenario in our bank mission, so the game has something to load for our mission. But how do we find the scenario used by the `Golden Handshake` mission? We can use GlacierKit to find it, though it can be a little tricky depending on which mission you are looking for, as the file structure design for missions evolved over time during the development of Hitman: World of Assassination, and wasn't standardized until Hitman 2, and even then, there are still some exceptions.
 
 In general though, in GlacierKit you can go to the `Game Content` tab, switch the dropdown to `Templates` and type `scenario` in the search field, and press enter. Check the box for `Separate tree by partition` to make it easier to find the scenario in the chunk we want.
 
