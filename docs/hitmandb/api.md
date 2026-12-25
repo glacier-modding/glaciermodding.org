@@ -1,12 +1,12 @@
 ---
 sidebar_position: 2
 title: API
-description: Search HITMAN resources by hash or path, inspect package history, compare archives and export CSV with the HitmanDB API.
+description: Search HITMAN resources by hash or path, inspect package history, browse repository entries, compare archives and export JSON or CSV with the HitmanDB API.
 ---
 
 # API
 
-Use the HitmanDB API to find a resource, look up the archives that contain it, or compare two packages.
+Use the HitmanDB API to find a resource, look up the archives that contain it, browse repository entries or compare two packages.
 The API reports historical archive membership. It does not resolve which patch takes precedence in an installed game.
 
 **Base URL** `https://hitmandb.glaciermodding.org/api`
@@ -24,7 +24,7 @@ Search by hash alone if you don't know the resource type. Add a type to narrow t
 curl 'https://hitmandb.glaciermodding.org/api/search?q=003B993A25498AE6&type=AIBB'
 ```
 
-Example response from one database snapshot:
+One database snapshot returned this response.
 
 ```json
 {
@@ -45,7 +45,7 @@ Example response from one database snapshot:
 ```
 
 Keep hashes as strings to preserve leading zeros. An empty `path` means the path is unknown.
-`markedDynamic` indicates whether the source explicitly marks the resource as dynamic.
+`markedDynamic` indicates whether the resource occurs in a dynamic RPKG.
 `packageSetId` identifies a group of packages. Use the individual IDs in `resourcePackages` for lookups and comparisons.
 
 ### Pagination
@@ -68,7 +68,7 @@ GET /api/search?game=h3&location=Dartmoor&type=TEMP&type=TBLU&known=no
 | `q` | No | Exactly 16 hexadecimal digits match a hash. Other text matches a literal substring of `HASH.TYPE` or the path, ignoring ASCII case. Maximum 2,048 bytes. |
 | `type` | Yes | [Resource type](../glacier2/fileformats.md), such as `TEMP`. Omit to include all types. |
 | `known` | No | `yes` for known paths or `no` for missing paths. |
-| `dynamic` | No | `yes` for explicitly marked resources or `no` for unmarked resources. |
+| `dynamic` | No | `yes` for resources in any dynamic RPKG or `no` for all others. |
 | `game` | Yes | Game key from the catalog, such as `h2` or `h3`. |
 | `version` | Yes | Version label without the leading `v`, such as `3.300.0`. |
 | `release` | Yes | Game key, a space and the version label, such as `h1 1.1.2 (hotfix 2)`. |
@@ -76,7 +76,8 @@ GET /api/search?game=h3&location=Dartmoor&type=TEMP&type=TBLU&known=no
 | `location` | Yes | Archive location name, such as `Miami`. Shared archives may cover several locations. |
 | `location_key` | Yes | The chunk's `locationKey` value. |
 | `archive` | Yes | Archive filename, such as `chunk0.rpkg`. |
-| `kind` | No | Archive category inferred from the filename. Use `base`, `patch`, `dlc` or `language`. |
+| `kind` | No | Use `base`, `patch`, `dlc`, `language` or `dynamic`. |
+| `serverVersion` | Yes | Server version for a dynamic archive, such as `7.3.446`. |
 | `build` | No | Zero-based index into `builds`. |
 | `package` | No | Zero-based index into `packages`. |
 | `exclusive` | No | `one` for resources recorded in one game or `multi` for multiple games across the full index. |
@@ -94,7 +95,7 @@ Keep those filters when opening a folder so its contents match the count shown i
 GET /api/tree?type=AIBB&limit=1
 ```
 
-Example root response from the same snapshot as the search example:
+The same database snapshot returned this root folder.
 
 ```json
 {
@@ -158,7 +159,7 @@ Fetch an individual section to reduce the response size.
 | `/stats` | Resource statistics by type. |
 
 To find the archives for a resource, use each package ID as an index into the same catalog snapshot.
-For example, given the parsed `catalog` and a search `result`:
+This example uses the parsed `catalog` and a search `result`.
 
 ```js
 const archives = result.resourcePackages.map(id => {
@@ -170,6 +171,34 @@ const archives = result.resourcePackages.map(id => {
 To find the builds containing a package, look for its ID in each build's `resourcePackages`.
 Use `catalog.versions[build.versionId]` to identify the game and executable version.
 An archive name can occur in many builds, so use package IDs when comparing revisions.
+
+### Dynamic RPKGs
+
+The catalog appends dynamic builds and packages after regular ones. `dynamicBuildStart` and `dynamicPackageStart` give the first dynamic index in each array. Use the global indexes for API requests, including comparisons. A dynamic build's `dynamicBuildId` is local to the dynamic metadata.
+
+Dynamic builds have `storefront: "dynamic"`, a `serverVersion` and global `resourcePackages` IDs. Check `linked` for associated client releases. A server version may have multiple client releases or no known match.
+
+```text
+GET /api/search?kind=dynamic&serverVersion=7.3.446&type=REPO
+```
+
+Use `kind=dynamic` to require a matching dynamic archive. Use `dynamic=yes` to find resources that occur in any dynamic archive, even when another filter selects a regular archive. A shared resource appears once with its full package list. `dynamicCount` counts resources marked dynamic across the index.
+
+### Repository statistics
+
+`GET /catalog` includes `repositoryStats` keyed by game. For example, one database snapshot returned the following value for `repositoryStats.h3`.
+
+```json
+{
+  "uniqueIds": 17510,
+  "revisions": 22081,
+  "snapshots": 35
+}
+```
+
+The counts include regular and dynamic archives. Each game counts distinct GUIDs, distinct entry revisions and distinct sets of revisions. Multiple archives with identical entries count as one snapshot in these statistics. The same GUID or revision can appear in several games.
+
+`repositoryMediaIndexed` is true when the current image index contains at least one matching URL. It does not guarantee that every image is available.
 
 ## Compare packages
 
@@ -185,25 +214,152 @@ All three parameters are required. The response uses the search format and suppo
 | `same` | Resources present in both packages. This does not compare file contents. |
 | `del` | Explicit deletion records in B, regardless of membership in A. |
 
-## Export CSV
+## Repository browser
 
-`GET /export` streams every match as `hitmandb.csv` with columns `hash,type,path,packageSetId`.
-It accepts search filters and ignores pagination. Include `a`, `b` and `mode` to export a comparison.
+### Choose a snapshot
+
+`GET /repository/snapshots` returns an array of archive records. Filter by `game`, `source` (`regular` or `dynamic`), `archive` or `build`. The first three filters can be repeated.
+
+```text
+GET /api/repository/snapshots?game=h3&source=regular
+```
+
+One record from the array looks like this.
+
+```json
+{
+  "id": 0,
+  "build": 732,
+  "package": 631,
+  "archive": "chunk0.rpkg",
+  "game": "h3",
+  "source": "regular",
+  "content": 0
+}
+```
+
+Pass `id` as `snapshot`. The `build` and `package` values index the catalog. Multiple records can share the same extracted `content`. Fetch the catalog and snapshot list again after a database rebuild because numeric IDs can change.
+
+### Find entries
+
+```text
+GET /api/repository/categories?snapshot=0
+GET /api/repository/entries?snapshot=0&category=NPC&field=name&q=Bob
+```
+
+The categories endpoint maps category names to counts for the whole snapshot. The entries endpoint returns `total`, `offset`, `limit` and `results` ordered by GUID. It uses the same [pagination limits](#pagination) as resource search. Each summary includes `id` (GUID), `name`, `category`, `revision` and `images`. The `images` object maps REPO paths to HITMAPS URLs or `null` when no URL is indexed.
+
+| Parameter | Meaning |
+| --- | --- |
+| `snapshot` | Required snapshot ID from `GET /repository/snapshots`. |
+| `category` | Exact category name. Repeat to include multiple categories. |
+| `q` | Literal search text, up to 512 bytes. ASCII case is ignored. |
+| `field` | `name` searches GUIDs, names and categories. `json` also searches entry JSON. `gfxi` searches for an exact 16-digit hexadecimal GFXI hash. The default `all` combines these searches. |
+| `image` | `any` requires an image path. `none` requires no paths. `available` requires at least one indexed URL. `unavailable` requires paths but no indexed URLs. Omit to include all entries. |
+
+### Inspect an entry
+
+Replace `{guid}` with an entry's `id`. For example, these requests inspect the same entry in two snapshots.
+
+```text
+GET /api/repository/entries/001047b5-d151-44e2-9e94-1b22d3bd50ee?snapshot=0
+GET /api/repository/entries/001047b5-d151-44e2-9e94-1b22d3bd50ee/compare?before=0&after=1
+```
+
+| GET endpoint | Response |
+| --- | --- |
+| `/repository/entries/{guid}?snapshot=0` | Summary plus `snapshot`, original `entry` JSON, ORES image `mappings` and resolved `resources`. Each mapping includes `image`, `hash`, `path` and `archive`. |
+| `/repository/entries/{guid}/references?snapshot=0` | `incoming` and `outgoing` arrays of related entries with ID, name, category and revision. Filter with `q` and repeatable `category`. |
+| `/repository/entries/{guid}/history` | Array of `snapshot` and `revision` pairs ordered by snapshot ID. Filter by `game`, `source` or `archive`. Use catalog dates for chronological order. |
+| `/repository/entries/{guid}/compare?before=0&after=1` | `before` and `after` details plus a JSON Patch array in `changes`. A missing side is `null`. Both missing returns HTTP 404. |
+
+## Export JSON and CSV
+
+Both export endpoints stream all matching rows in one HTTP response and ignore `limit` and `offset`. Set `format=json` for a JSON array or `format=csv` for CSV. CSV is the default. An empty result produces `[]` or just the CSV header.
+
+### Resources and comparisons
+
+`GET /export` accepts [search filters](#filters). Include `a`, `b` and `mode` to export a [package comparison](#compare-packages).
 
 ```sh
-curl 'https://hitmandb.glaciermodding.org/api/export?a=539&b=554&mode=add' -o added.csv
+curl -f 'https://hitmandb.glaciermodding.org/api/export?format=json&q=003B993A25498AE6' -o resources.json
+curl -f 'https://hitmandb.glaciermodding.org/api/export?format=csv&a=539&b=554&mode=add' -o added.csv
 ```
+
+CSV columns are `hash,type,path,packageSetId`. JSON reports the number of packages containing each resource in `resourcePackageCount`. This count includes all packages for the resource, even when a filter selects a single package.
+
+```json
+[
+  {
+    "hash": "003B993A25498AE6",
+    "type": "AIBB",
+    "path": "[assembly:/ai/behaviortrees/custom/ambientlookathitman.aibt].pc_entityblueprint",
+    "resourcePackageCount": 3
+  }
+]
+```
+
+### Repository entries
+
+`GET /repository/export` requires `snapshot` and accepts the same [entry filters](#find-entries). CSV columns are `GUID,Name,Category`. JSON contains the matching summaries. For the full entry JSON, request [entry details](#inspect-an-entry).
+
+```sh
+curl -f 'https://hitmandb.glaciermodding.org/api/repository/export?snapshot=0&format=json&q=001047b5-d151-44e2-9e94-1b22d3bd50ee&field=name' -o entries.json
+curl -f 'https://hitmandb.glaciermodding.org/api/repository/export?snapshot=0&format=csv&category=NPC' -o npcs.csv
+```
+
+The JSON request above returns an array like this.
+
+```json
+[
+  {
+    "id": "001047b5-d151-44e2-9e94-1b22d3bd50ee",
+    "name": "map_areadiscovered_snowcrane_robotsurgerycontrol",
+    "category": "Map Area",
+    "revision": 4,
+    "images": {}
+  }
+]
+```
+
+## Health and image refresh
+
+`GET /health` is served at the HashSearch server root, outside `/api`. A reverse proxy may expose only the API routes. This example uses the default local port.
+
+```sh
+curl -f 'http://127.0.0.1:8000/health'
+```
+
+Before the first successful refresh, the server can already have bundled image URLs.
+
+```json
+{
+  "status": "ok",
+  "schema": 3,
+  "entries": 1776889,
+  "mediaPaths": 6491,
+  "mediaDirectories": 0,
+  "mediaLastRefresh": 0
+}
+```
+
+- `schema` is the database schema version. `entries` counts indexed resource records.
+- `mediaPaths` counts REPO image paths with indexed URLs, including bundled matches.
+- `mediaDirectories` counts nonempty directory listings fetched in the last successful refresh cycle.
+- `mediaLastRefresh` is that cycle's Unix timestamp in seconds, or `0` before the first successful refresh since startup.
+
+By default HashSearch refreshes HITMAPS listings in the background at startup and every six hours. A failed directory lookup preserves its previous listing. Each Repository export uses one image index for the entire download.
 
 ## Errors
 
 An empty search returns HTTP 200 with `total: 0` and `results: []`.
-Invalid parameters such as `limit=251` return HTTP 400 with a JSON error:
+Invalid parameters such as `limit=251` return HTTP 400 with a JSON error.
 
 ```json
 { "error": "Invalid limit" }
 ```
 
-The server rejects queries with more than 300 parameters. A database request failure returns HTTP 500.
+Resource queries reject more than 300 parameters. An invalid snapshot ID or export format returns HTTP 400. An entry missing from the requested snapshot returns HTTP 404. A database request failure returns HTTP 500.
 Check the HTTP status before parsing a response, especially when expecting CSV.
 
 ## Migrating from POST /search
