@@ -301,14 +301,37 @@ CSV columns are `hash,type,path,packageSetId`. JSON reports the number of packag
 
 ### Repository entries
 
-`GET /repository/export` requires `snapshot` and accepts the same [entry filters](#find-entries). CSV columns are `GUID,Name,Category`. JSON contains the matching summaries. For the full entry JSON, request [entry details](#inspect-an-entry).
+`GET /repository/export` requires `snapshot` and accepts the same [entry filters](#find-entries). Choose the export format and view with the following parameters.
+
+| Export | Parameters | Contents |
+| --- | --- | --- |
+| JSON · Full entries | `format=json&view=full` | Original REPO objects with `ID_` and all nested properties. Each object matches the `entry` field returned by [entry details](#inspect-an-entry). |
+| JSON · Summary | `format=json` | Entry summaries with GUID, name, category, revision and image URLs. This is the default JSON view, equivalent to `view=summary`. |
+| CSV · Summary | `format=csv` | Columns `GUID,Name,Category`. CSV is the default when `format` is omitted. |
+
+Use `view=full` only with `format=json`. Specifying `view=full` with CSV or omitting `format` when requesting full entries returns HTTP 400.
+
+The following requests export the same entry in both JSON views and a separate CSV of all NPCs in the snapshot.
 
 ```sh
+curl -f 'https://hitmandb.glaciermodding.org/api/repository/export?snapshot=0&format=json&view=full&q=001047b5-d151-44e2-9e94-1b22d3bd50ee&field=name' -o entries-full.json
 curl -f 'https://hitmandb.glaciermodding.org/api/repository/export?snapshot=0&format=json&q=001047b5-d151-44e2-9e94-1b22d3bd50ee&field=name' -o entries.json
 curl -f 'https://hitmandb.glaciermodding.org/api/repository/export?snapshot=0&format=csv&category=NPC' -o npcs.csv
 ```
 
-The JSON request above returns an array like this.
+The full export preserves the original property names and values.
+
+```json
+[
+  {
+    "Name": "map_areadiscovered_snowcrane_robotsurgerycontrol",
+    "PersistentBoolId": "AD_SNOWCRANE_ROBOTIC_SURGERY_CONTROL",
+    "ID_": "001047b5-d151-44e2-9e94-1b22d3bd50ee"
+  }
+]
+```
+
+The summary export returns the same entry with HitmanDB metadata.
 
 ```json
 [
