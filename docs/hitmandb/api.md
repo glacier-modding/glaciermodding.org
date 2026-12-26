@@ -268,7 +268,7 @@ GET /api/repository/entries/001047b5-d151-44e2-9e94-1b22d3bd50ee/compare?before=
 
 | GET endpoint | Response |
 | --- | --- |
-| `/repository/entries/{guid}?snapshot=0` | Summary plus `snapshot`, original `entry` JSON, ORES image `mappings` and resolved `resources`. Each mapping includes `image`, `hash`, `path` and `archive`, plus `oresHash` when available. See [ORES image mappings](#ores-image-mappings). |
+| `/repository/entries/{guid}?snapshot=0` | Summary plus `snapshot`, original `entry` JSON, ORES image `mappings` and resolved `resources`. Each mapping includes `image`, `hash`, `path` and `archive`, plus `oresHash` and `oresPath` when available. See [ORES image mappings](#ores-image-mappings). |
 | `/repository/entries/{guid}/references?snapshot=0` | `incoming` and `outgoing` arrays of related entries with ID, name, category and revision. Filter with `q` and repeatable `category`. |
 | `/repository/entries/{guid}/history` | Array of `snapshot` and `revision` pairs ordered by snapshot ID. Filter by `game`, `source` or `archive`. Use catalog dates for chronological order. |
 | `/repository/entries/{guid}/compare?before=0&after=1` | `before` and `after` details plus a JSON Patch array in `changes`. A missing side is `null`. Both missing returns HTTP 404. |
@@ -276,6 +276,8 @@ GET /api/repository/entries/001047b5-d151-44e2-9e94-1b22d3bd50ee/compare?before=
 #### ORES image mappings
 
 In each object in `mappings`, `image` is the REPO image path. The `hash` and `path` fields describe the GFXI resource. The optional `oresHash` identifies the ORES resource that maps the image path to that GFXI hash. Both hashes are strings.
+
+The optional `oresPath` field gives the resource path for `oresHash`. HashSearch omits `oresPath` if the source hash is unavailable or its path is unknown. A mapping can therefore include `oresHash` without `oresPath`.
 
 For example, `GET /api/repository/entries/0363dbda-6bf3-4b4d-aa27-499d008dbecc?snapshot=272` returned this mapping in one database snapshot.
 
@@ -285,7 +287,8 @@ For example, `GET /api/repository/entries/0363dbda-6bf3-4b4d-aa27-499d008dbecc?s
   "hash": "005DAFFEEC7600CB",
   "path": "[assembly:/_pro/online/default/cloudstorage/resources/images/entrances/skunk_entrance_outbreak.jpg].pc_gfx",
   "archive": "chunk0.rpkg",
-  "oresHash": "00858D45F5F9E3CA"
+  "oresHash": "00858D45F5F9E3CA",
+  "oresPath": "[assembly:/_pro/online/default/offlineconfig/config.blobs].pc_blobs"
 }
 ```
 
