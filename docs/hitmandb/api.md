@@ -275,11 +275,18 @@ GET /api/repository/entries/001047b5-d151-44e2-9e94-1b22d3bd50ee/compare?before=
 
 #### ORES image mappings
 
-For each REPO image path, the API first looks for ORES mappings in the selected snapshot's RPKG. If that RPKG has no mapping for the path, the API checks other RPKGs in the same build.
+For each REPO image path, the API checks RPKGs in the selected build in this order.
 
-Entry details return each distinct GFXI `hash` and `path` pair once per image. If several fallback RPKGs supply the same pair, `archive` contains the lexicographically first filename. Comparisons apply these rules independently to each snapshot.
+1. The selected snapshot's RPKG.
+2. Earlier patches of the same base RPKG, from highest to lowest patch number.
+3. The base RPKG, if a patch was selected.
+4. RPKGs from other archive families in the same build, in alphabetical filename order.
 
-GFXI searches and [filtered repository exports](#repository-entries) select the mappings before matching the requested hash. For example, if the selected RPKG maps an image to hash A and another RPKG maps it to hash B, searching for B with `field=gfxi` will not match that image.
+The lookup stops at the first archive with a mapping for that image path. Entry details return each distinct GFXI `hash` and `path` pair from that archive once. The `archive` field identifies the RPKG that supplied the ORES mapping. Comparisons resolve each snapshot independently.
+
+For example, selecting `chunk0patch3.rpkg` checks that archive first, then `chunk0patch2.rpkg`, `chunk0patch1.rpkg` and `chunk0.rpkg` before trying other archive families. The API skips newer patches such as `chunk0patch4.rpkg`. Selecting `chunk0.rpkg` directly skips all of its patches.
+
+GFXI searches and [filtered repository exports](#repository-entries) resolve the source archive before matching the requested hash. If patch 2 supplies a mapping, a hash found only in patch 1 will not match that image with `field=gfxi`.
 
 ## Export JSON and CSV
 
