@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react"
 import versionData from "../../tool-versions.json"
 
-// Returns the tag of a glacier-modding repo's latest GitHub release. Starts with the version saved in
-// tool-versions.json at build time, then replaces it with the one GitHub gives when the page loads.
-export default function useLatestVersion(repo) {
+// Returns the tag of a repo's latest GitHub release (a glacier-modding repo unless owner is given). Starts with the
+// version saved in tool-versions.json at build time, then replaces it with the one GitHub gives when the page loads.
+export default function useLatestVersion(repo, owner = "glacier-modding") {
     const [version, setVersion] = useState(versionData[repo])
 
     useEffect(() => {
         let cancelled = false
-        fetch(`https://api.github.com/repos/glacier-modding/${repo}/releases/latest`)
+        fetch(`https://api.github.com/repos/${owner}/${repo}/releases/latest`)
             .then((response) => (response.ok ? response.json() : null))
             .then((data) => {
                 if (!cancelled && data && data.tag_name) {
@@ -19,7 +19,7 @@ export default function useLatestVersion(repo) {
         return () => {
             cancelled = true
         }
-    }, [repo])
+    }, [repo, owner])
 
     return version
 }

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
-title: Editing Character Meshes
-description: Importing, editing and exporting weighted (character) PRIMs
+title: Character Meshes
+description: Importing, editing, adding and exporting weighted (character) PRIMs
 ---
 
 Character meshes, like 47's suits, NPC outfits, heads and hands, are *weighted* prims: every vertex is bound to bones
@@ -23,8 +23,8 @@ Changing it doesn't change the suit in missions.
 :::
 
 ## 1. Extract the files
-Use [GlacierKit](https://github.com/atampy25/glacierkit/releases/latest), with the game selected in its settings
-(see [Editing Animations](/docs/modding/hitman/tools/blender/tutorials/editing_animations/index.md#1-find-and-extract-the-files)
+Use [GlacierKit](/glacierkit), with the game selected in its settings
+(see [Finding and Extracting Files](/docs/modding/hitman/tools/glacierkit/tutorials/finding_files)
 for how to search and extract).
 
  1. Search for `00C32AB85F240E67`, click it, and click *Extract file*. Save it in an empty folder, keeping the name
@@ -61,7 +61,7 @@ Edit the meshes as you would any rigged mesh in Blender:
    an imported mesh that it should look like.
 
 Some meshes of the suit drive or follow cloth (the jacket tails and the tie). See
-[Editing Cloth](/docs/modding/hitman/tools/blender/tutorials/editing_cloth/index.md) for what to keep in mind there.
+[Cloth](/docs/modding/hitman/tools/blender/tutorials/editing_cloth/index.md) for what to keep in mind there.
 
 ## 4. Export to `.prim`
  1. *File > Export > Glacier RenderPrimitive (.prim)*.

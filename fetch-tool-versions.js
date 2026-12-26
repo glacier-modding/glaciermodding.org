@@ -22,6 +22,9 @@ const repos = [
     "glacier-modding/NavKit",
     "glacier-modding/primport",
     "glacier-modding/io_scene_glacier",
+    "atampy25/glacierkit",
+    "OrfeasZ/ZHMModSDK",
+    "atampy25/simple-mod-framework",
 ]
 
 ;(async () => {

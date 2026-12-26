@@ -11,7 +11,7 @@ This tutorial covers installing NavKit and everything it needs, setting it up th
 ## What you need
 
 * **NavKit**: download the latest `.msi` installer from the [NavKit download page](/navkit) and run it. NavKit checks for updates when it starts and offers to install a newer version.
-* **HITMAN 3 (World of Assassination)** with [ZHMModSDK](https://github.com/OrfeasZ/ZHMModSDK) installed in its `Retail` folder. See [Installation](/docs/modding/hitman/tools/navkit#installation) for the steps.
+* **HITMAN 3 (World of Assassination)** with [ZHMModSDK](/docs/modding/hitman/tools/zhmmodsdk/overview) installed in its `Retail` folder. See [Installation](/docs/modding/hitman/tools/navkit#installation) for the steps.
 * **NavKitSDKMod**: the ZHMModSDK mod that sends the loaded scene to NavKit. Copy `NavKitSDKMod.dll` from the [NavKitSDKMod release](https://github.com/glacier-modding/NavKitSDKMod/releases) named in the NavKit release notes to the ZHMModSDK `mods` folder (for example `HITMAN 3\Retail\mods`), and enable `NavKitSDKMod` in the ZHMModSDK menu in game. Each NavKit version works with one NavKitSDKMod version: when an update needs a newer one, the NavKit updater links to its release page, and NavKit tells you when you extract a scene with an older one.
 * **[Blender](https://www.blender.org/download/)**: NavKit runs Blender in the background to build scene meshes and maps.
 * The latest **Visual C++ Redistributable (x64)** from [Microsoft](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-140).
