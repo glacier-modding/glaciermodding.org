@@ -254,7 +254,7 @@ The categories endpoint maps category names to counts for the whole snapshot. Th
 | `snapshot` | Required snapshot ID from `GET /repository/snapshots`. |
 | `category` | Exact category name. Repeat to include multiple categories. |
 | `q` | Literal search text, up to 512 bytes. ASCII case is ignored. |
-| `field` | `name` searches GUIDs, names and categories. `json` also searches entry JSON. `gfxi` searches for an exact 16-digit hexadecimal GFXI hash. The default `all` combines these searches. |
+| `field` | `name` searches GUIDs, names and categories. `json` also searches entry JSON. `gfxi` searches for an exact 16-digit hexadecimal GFXI hash using the [ORES mapping rules](#ores-image-mappings). The default `all` combines these searches. |
 | `image` | `any` requires an image path. `none` requires no paths. `available` requires at least one indexed URL. `unavailable` requires paths but no indexed URLs. Omit to include all entries. |
 
 ### Inspect an entry
@@ -272,6 +272,14 @@ GET /api/repository/entries/001047b5-d151-44e2-9e94-1b22d3bd50ee/compare?before=
 | `/repository/entries/{guid}/references?snapshot=0` | `incoming` and `outgoing` arrays of related entries with ID, name, category and revision. Filter with `q` and repeatable `category`. |
 | `/repository/entries/{guid}/history` | Array of `snapshot` and `revision` pairs ordered by snapshot ID. Filter by `game`, `source` or `archive`. Use catalog dates for chronological order. |
 | `/repository/entries/{guid}/compare?before=0&after=1` | `before` and `after` details plus a JSON Patch array in `changes`. A missing side is `null`. Both missing returns HTTP 404. |
+
+#### ORES image mappings
+
+For each REPO image path, the API first looks for ORES mappings in the selected snapshot's RPKG. If that RPKG has no mapping for the path, the API checks other RPKGs in the same build.
+
+Entry details return each distinct GFXI `hash` and `path` pair once per image. If several fallback RPKGs supply the same pair, `archive` contains the lexicographically first filename. Comparisons apply these rules independently to each snapshot.
+
+GFXI searches and [filtered repository exports](#repository-entries) select the mappings before matching the requested hash. For example, if the selected RPKG maps an image to hash A and another RPKG maps it to hash B, searching for B with `field=gfxi` will not match that image.
 
 ## Export JSON and CSV
 
