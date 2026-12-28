@@ -16,16 +16,16 @@ It can also make a new sequence from cameras and actors you set up in Blender: s
 The example below uses `SEQ_Fail_SUV` from Hawke's Bay, the shot of a target escaping in an SUV. It has three actors (the
 target, a dock worker and the SUV), a camera with three shots, and a cut to that camera.
 
-## 1. Get the sequence and its files
+## 1. Get the sequence
  1. Get the brick that holds the sequence as a `.entity.json`. For a [Simple Mod Framework](/docs/modding/hitman/tools/simple_mod_framework)
     mod it's usually already in the mod's `content` folder. For a game brick, open it in
     [GlacierKit](/glacierkit) and save it as a QuickEntity entity.
- 2. Make a folder for the sequence's game files, like `C:\workspace\sequence`.
- 3. Every animation in the sequence is named in the `.entity.json` by its hash. Its `m_animationResourceID` is in a
-    `ZMorphemeBoneSource`, `ZMorphemeTrajectorySource` or `ZMorphemeFovSource` item. In GlacierKit, search for each
-    hash and extract the `.mjba` into the folder. Then extract the `.mrtr` (rig) and the `.atmd` (events, if there
-    is one) from its *References*. Keep the names GlacierKit suggests (`HASH.TYPE`) and the `.metadata.json` files. Subfolders
-    are fine: the add-on searches the whole folder.
+ 2. Set up `rpkg-cli` and `HMTextureTools` as in [Importing Outfits](/docs/modding/hitman/tools/blender/tutorials/importing_outfits/index.md).
+    The add-on uses them to get the animations, rigs, meshes and textures that the sequence needs from the game.
+
+Animations that your mod adds are taken from the mod's `content` folder. To use other files, such as an animation you are
+still working on, put them in a folder and pick it in the import's options. Name them `HASH.TYPE`, like
+`002CD2916D74F794.MJBA`.
 
 :::tip
 A camera animation is an `.mjba` like any other. Its rig has two bones: `CharacterWorldSpaceTM` and a camera bone
@@ -33,8 +33,8 @@ named `CAM_...`. Its path usually ends in `cam010.xmdtake`, `cam020.xmdtake` and
 :::
 
 ## 2. Load the level with NavKit
-A sequence only has its cameras and actors, not the level around them. Without the level you see skeletons and cameras in
-an empty scene, and can't tell what a shot shows or whether the camera goes through a wall.
+A sequence only has its cameras and actors, not the level around them. Without the level you see them in an
+empty scene without its NPCs, and can't tell what a shot shows or whether the camera goes through a wall.
 [NavKit](/docs/modding/hitman/tools/navkit/index.md) gets the level out of the running game and into a `.blend` file:
 
  1. Set up NavKit and [NavKitSDKMod](https://github.com/glacier-modding/NavKitSDKMod) as in
@@ -63,7 +63,9 @@ If you only change the timing or an actor's animation, you can skip this step an
  2. *File > Import > Glacier Sequence (.entity.json)*, and select the `.entity.json`.
  3. On the right of the file browser:
     * *Sequence*: *All* loads every sequence of the brick. To load only one, pick it by name.
-    * *Resources (MJBA, MRTR)*: the folder from step 1.
+    * *Resources*: a folder with files of your own, or leave it empty. What isn't there is extracted from the game.
+    * *NPCs and Moving Objects*: loads the meshes of what the sequence moves. See
+      [the next step](#4-check-the-actors-and-vehicles).
     * *Keep Bone Lengths*: as for single animations.
  4. Click *Import Glacier Sequence*.
 
@@ -84,19 +86,38 @@ The timeline shows one sequence at a time, with its own frame rate, length, came
 others are hidden. After the import that's the first of the brick. To go to another one, click it in the list in the
 sidebar (<kbd>N</kbd>), *Glacier* tab, *Sequence* panel. What you changed in the others is kept.
 
-If an animation is missing from the folder, the import lists it in a warning and skips that track.
+The first import of a sequence can take a minute or two, as its files are extracted. If an animation can't be found, the
+import lists it in a warning and skips that track.
 
-## 4. Show the actors with their meshes
-Actors are imported as skeletons. To see a character in the shot, add its mesh and make it follow the actor:
+## 4. Check the actors and vehicles
+With *NPCs and Moving Objects* on, the import also loads the meshes of what the sequence moves, and they play it:
+
+ * **NPCs of the level**: NavKit's scene has every NPC as meshes without bones. For each NPC in the sequence, the import
+   finds the same meshes in the game, with their bones, and puts them on an armature that plays the NPC's animations.
+   Where the sequence doesn't move the NPC, it stands where the level has it.
+ * **Vehicles and other objects**: cars, helicopters, barriers and doors get their meshes from the game, with everything
+   that is attached to them. Wheels and doors turn if the animation turns them.
+ * **Characters that are only in the sequence**, like the driver of a forklift, get the meshes of their outfit.
+
+While a sequence is shown, the level's own copies of these are hidden, so nothing is there twice. They come back when you
+show a sequence that doesn't use them. To see an NPC with its meshes, open the level's `.blend` from step 2 before
+you import. Vehicles and characters of the sequence are loaded into an empty scene as well.
+
+An NPC that a sequence moves but doesn't animate stands with its arms out, since what it does then comes from its AI in the
+game.
+
+### Add a mesh yourself
+An actor that is still a skeleton, like 47, or an NPC when the level isn't loaded, can be given any mesh:
 
  1. Import the character's mesh with its skeleton (*File > Import > Glacier RenderPrimitive (.prim)* with *Use BoneRig*),
     as in [Animations](/docs/modding/hitman/tools/blender/tutorials/editing_animations/index.md).
  2. Click the mesh's armature, then <kbd>Shift</kbd>-click the actor's armature, so the actor is active.
  3. In the sidebar (<kbd>N</kbd>), *Glacier* tab, *Sequence* panel, click *Dress Actor*.
 
-Every bone of the mesh's armature that the actor also has now copies the actor's bone. Repeat this for every actor you
-want to see. It's only for viewing, and nothing about it is exported. To undo it, delete the *Glacier Actor*
-constraints, or the mesh's armature.
+Every bone of the mesh's armature that the actor also has now copies the actor's bone. To undo it, delete the
+*Glacier Actor* constraints, or the mesh's armature.
+
+None of these meshes are exported with the sequence.
 
 ## 5. Edit the cameras
 ### Camera animations
@@ -444,6 +465,9 @@ Once the sequence is in the `.entity.json`, it can be imported into Blender and 
    import it again.
  * *Export New Sequence* makes cameras moved by curves, and actors that play an animation on an entity of the scene.
    Other kinds of tracks, like events and sound, are added with GlacierKit.
+ * Tracks that show and hide things aren't imported, so an object that the game only shows for a part of the sequence is
+   there all the time in Blender.
+ * The paint of vehicles is shown without its dirt and wear.
  * Actors placed relative to a character (`CSPACE_CHARACTER_RELATIVE`) are shown relative to the sequence's origin.
  * A few camera animations store their starting orientation differently. They can show up pointing away from the
    actors in Blender. They still export correctly, as long as you change them relative to how they're imported.
