@@ -8,7 +8,7 @@ Sequences are the cutscenes and scripted camera moments of the game: an intro, a
 is an entity (`ZSequenceEntity`) in a brick. It has a track for every entity it moves. Each track holds animations
 (`.mjba`) for characters and cameras, curves, and camera cuts that pick which camera is shown.
 
-The add-on loads a whole sequence from a [QuickEntity](https://github.com/atampy25/quickentity-rs) `.entity.json`. You
+The add-on loads every sequence of a brick from its [QuickEntity](https://github.com/atampy25/quickentity-rs) `.entity.json`. You
 can then change the camera work, the timing and the actors' animations, and write the changes back to the same file.
 It can also make a new sequence from cameras and actors you set up in Blender: see the
 [camera intro example](#example-a-new-camera-intro-for-47).
@@ -32,16 +32,42 @@ A camera animation is an `.mjba` like any other. Its rig has two bones: `Charact
 named `CAM_...`. Its path usually ends in `cam010.xmdtake`, `cam020.xmdtake` and so on, one per shot.
 :::
 
-## 2. Import the sequence
- 1. Open Blender, enable the add-on, and delete the default cube, camera and light.
+## 2. Load the level with NavKit
+A sequence only has its cameras and actors, not the level around them. Without the level you see skeletons and cameras in
+an empty scene, and can't tell what a shot shows or whether the camera goes through a wall.
+[NavKit](/docs/modding/hitman/tools/navkit/index.md) gets the level out of the running game and into a `.blend` file:
+
+ 1. Set up NavKit and [NavKitSDKMod](https://github.com/glacier-modding/NavKitSDKMod) as in
+    [Setup and Configuration](/docs/modding/hitman/tools/navkit/tutorials/setup_and_config).
+ 2. In NavKit, open *Settings > Scene Mesh Settings* and pick how the level should look in Blender:
+    * *Mesh Type for Build: Prim*, with *Extract texture TEXT files from RPKG files* and *Apply textures to scene
+      mesh* ticked, gives the level as it looks in the game, with its textures. It takes the longest.
+    * *Mesh Type for Build: Aloc* gives its collision meshes, without textures. It's quicker, and enough to frame shots.
+ 3. Start the mission that the sequence plays in, and choose *Extract > Extract Scene from game*. See
+    [Extracting a Scene](/docs/modding/hitman/tools/navkit/tutorials/extracting_scenes) for more. You can close the game
+    afterwards.
+ 4. Choose *Build > Build Blend from Scene*, then *File > Save > Blend*. See
+    [Scene Meshes](/docs/modding/hitman/tools/navkit/tutorials/scene_meshes).
+ 5. Open the saved `.blend` file in Blender.
+
+A point in the `.blend` is the same point in the game, so the sequences you import into it play where they do in the
+game, and you can frame shots against the real level.
+
+:::tip
+If you only change the timing or an actor's animation, you can skip this step and import the sequence into an empty scene.
+:::
+
+## 3. Import the sequences
+ 1. In Blender, enable the add-on if it isn't. Open the level's `.blend` file from step 2. In a new scene instead, delete the
+    default cube, camera and light.
  2. *File > Import > Glacier Sequence (.entity.json)*, and select the `.entity.json`.
  3. On the right of the file browser:
-    * *Sequence*: pick the sequence. Every sequence of the file is listed by name.
+    * *Sequence*: *All* loads every sequence of the brick. To load only one, pick it by name.
     * *Resources (MJBA, MRTR)*: the folder from step 1.
     * *Keep Bone Lengths*: as for single animations.
  4. Click *Import Glacier Sequence*.
 
-The import sets the scene's frame rate and frame range to the sequence's, and makes:
+For every sequence, the import makes:
 
  * a collection named after the sequence, with an empty named `... Origin`. That is the place in the level where the
    sequence plays, and everything that plays relative to it is parented to it.
@@ -54,9 +80,13 @@ The import sets the scene's frame rate and frame range to the sequence's, and ma
 Press <kbd>Numpad 0</kbd> in the 3D viewport to look through the active camera, and <kbd>Space</kbd> to play. The
 cut markers switch the camera, as in the game.
 
+The timeline shows one sequence at a time, with its own frame rate, length, camera cuts and events, and the objects of the
+others are hidden. After the import that's the first of the brick. To go to another one, click it in the list in the
+sidebar (<kbd>N</kbd>), *Glacier* tab, *Sequence* panel. What you changed in the others is kept.
+
 If an animation is missing from the folder, the import lists it in a warning and skips that track.
 
-## 3. Show the actors with their meshes
+## 4. Show the actors with their meshes
 Actors are imported as skeletons. To see a character in the shot, add its mesh and make it follow the actor:
 
  1. Import the character's mesh with its skeleton (*File > Import > Glacier RenderPrimitive (.prim)* with *Use BoneRig*),
@@ -68,7 +98,7 @@ Every bone of the mesh's armature that the actor also has now copies the actor's
 want to see. It's only for viewing, and nothing about it is exported. To undo it, delete the *Glacier Actor*
 constraints, or the mesh's armature.
 
-## 4. Edit the cameras
+## 5. Edit the cameras
 ### Camera animations
 The Blender camera is parented to the `CAM_...` bone, so it moves with the camera armature. The armature object follows
 the shot's path, and the bone adds any extra movement.
@@ -89,7 +119,7 @@ Cameras that aren't animated by an `.mjba` are moved by curves in the sequence i
 camera's location and rotation, and their field of view as keys of *Field of View (vertical)*. Edit them in the
 *Graph Editor* like any other keys. Only the curves you change are rewritten when you export.
 
-## 5. Change the timing and the cuts
+## 6. Change the timing and the cuts
  * **Timing.** Move a strip in the *NLA Editor* (<kbd>G</kbd>) to start an animation or curve earlier or later, or
    change *Frame Start* and *Frame End* in the strip's sidebar (<kbd>N</kbd>) to cut it short. The sequence's length is
    the scene's *End* frame.
@@ -98,15 +128,15 @@ camera's location and rotation, and their field of view as keys of *Field of Vie
    <kbd>B</kbd>). Move a cut by moving its marker, and delete it by deleting the marker.
  * **Sequence events** are the markers named `Event ...`. They can be moved too.
 
-## 6. Edit the actors
+## 7. Edit the actors
 Each actor's animation is edited like a single animation, with its strip in tweak mode (<kbd>Tab</kbd> in the *NLA
 Editor*). That includes its facial animation and its events. See
 [Animations](/docs/modding/hitman/tools/blender/tutorials/editing_animations/index.md).
 
-## 7. Export
+## 8. Export
  1. *File > Export > Glacier Sequence (.entity.json)*. The file name is the one that was imported. Click *Export
     Glacier Sequence*. This writes the timing of every strip, the curves you changed, the camera cuts and the event
-    markers back to the `.entity.json`. Everything else in the file stays as it was.
+    markers of every sequence you imported from the file back to it. Everything else in the file stays as it was.
  2. For every animation you changed (a camera shot, its field of view, an actor):
     1. In the *NLA Editor*, click its strip and press <kbd>Tab</kbd>.
     2. Select its armature, and *File > Export > Glacier Animation (.mjba)*.
@@ -187,7 +217,7 @@ In GlacierKit, search for these hashes and extract each into a folder, like `C:\
 
 ### 6. Make the sequence
 Here you make a new sequence. To change an existing one, import it with *File > Import > Glacier Sequence
-(.entity.json)* instead, and go on as in [Import the sequence](#2-import-the-sequence).
+(.entity.json)* instead, and go on as in [Import the sequences](#3-import-the-sequences).
 
  1. Set the length: in the timeline, set *Start* to 1 and *End* to 271 (9 seconds at 30 frames a second, the frame
     rate of the idle).
