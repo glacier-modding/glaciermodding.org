@@ -58,6 +58,15 @@ export default function SimpleModFramework() {
                     </a>
                     <div className="margin-vert--sm">
                         <a
+                            href="https://simple-mod-framework.gitbook.io/docs"
+                            className="button button--info"
+                            target="_blank"
+                        >
+                            Documentation
+                            <IconExternalLink />
+                        </a>
+                        <span className="margin-horiz--sm"></span>
+                        <a
                             href="https://github.com/hitman-rs/simple-mod-framework"
                             className="button button--info"
                             target="_blank"

@@ -13,6 +13,14 @@ Source code can be found at
 [https://github.com/hitman-rs/simple-mod-framework](https://github.com/hitman-rs/simple-mod-framework)
 :::
 
+:::tip Official documentation
+The main source of documentation is [SMF's own documentation](https://simple-mod-framework.gitbook.io/docs). It covers
+the [structure of a mod](https://simple-mod-framework.gitbook.io/docs/structure-of-a-mod), the [manifest](https://simple-mod-framework.gitbook.io/docs/manifest-format), all the
+[file types](https://simple-mod-framework.gitbook.io/docs/special-file-types) and [SDK integration](https://simple-mod-framework.gitbook.io/docs/sdk-integration).
+
+This page is a short introduction. Where the two differ, follow SMF's documentation.
+:::
+
 The mod manager for the HITMAN World of Assassination trilogy and 007 First Light, by Atampy26. Simple Mod Framework (SMF
 for short) puts mods in the game, which is called *deploying* them. A mod is a folder of source files, like the ones
 [GlacierKit](/docs/modding/hitman/tools/glacierkit) saves, and SMF turns them into the game's own format for you.
@@ -22,8 +30,8 @@ a mod is less likely to break when the game updates. See
 [You Shouldn't Make RPKG Mods](/docs/modding/hitman/dont_rpkg) for why that's better than sharing `.rpkg` files.
 
 SMF mostly changes the game's files. For mods that run code inside the game, see
-[ZHMModSDK](/docs/modding/hitman/tools/zhmmodsdk). You can use both at the same time, and SMF can install and update
-ZHMModSDK for you on its *Settings* page.
+[ZHMModSDK](/docs/modding/hitman/tools/zhmmodsdk). You can use both at the same time: SMF can install and update ZHMModSDK
+for you on its *Settings* page, and a mod can include SDK mods. See [SDK integration](https://simple-mod-framework.gitbook.io/docs/sdk-integration).
 
 ## Installation
  1. Download `Windows.zip` or `Linux.zip` from [here](/simple-mod-framework).
@@ -49,6 +57,9 @@ Mods are deployed from top to bottom. If two of them replace the same file, the 
 On the *Profiles* page you can save the list of enabled mods with their options, to switch between lists.
 
 ## Making mods
+These are the basics. For everything else, see [Structure of a mod](https://simple-mod-framework.gitbook.io/docs/structure-of-a-mod) and
+[Manifest format](https://simple-mod-framework.gitbook.io/docs/manifest-format) in SMF's documentation.
+
 A mod is a folder in SMF's `Mods` folder, with a `manifest.json` that describes it and a folder with its files. The folder
 has the same name as the mod's `id`:
 
@@ -103,9 +114,6 @@ These guides make a mod from start to finish:
 * [Custom Campaigns](/docs/modding/hitman/guides/customcampaigns)
 * [Suit Modding](/docs/modding/hitman/guides/suitmodding)
 * [NPC Swap](/docs/modding/hitman/guides/npc_swap_tutorial)
-
-The full reference is in [SMF's documentation](https://simple-mod-framework.gitbook.io/docs), with every setting of the
-[manifest](https://simple-mod-framework.gitbook.io/docs/manifest-format) and all the [file types](https://simple-mod-framework.gitbook.io/docs/special-file-types).
 
 ## Upgrading mods from version 2
 Version 3 can't use mods made for version 2 as they are. *Add a Mod* converts them for you: select the ZIP of the mod, and SMF
