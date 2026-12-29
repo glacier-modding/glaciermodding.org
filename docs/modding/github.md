@@ -14,7 +14,6 @@ In this guide, we will teach you how to contribute specifically to the Unofficia
 
 - A GitHub account. [Register one here](https://github.com/signup).
 - GitHub Desktop. [Download it here](https://desktop.github.com/download/).
-- The latest LTS Node.js release with npm. [Download it here](https://nodejs.org/en/download), click *Windows Installer (.msi)* or otherwise install it for your OS. When you install Node.js make sure all features, especially **Add to PATH** are installed.
 
 ### Prepare our fork
 
@@ -49,12 +48,6 @@ In the cloning dialog, under **Local path**, click **Choose** and select the **G
 Click **Clone**. Wait for GitHub Desktop to finish downloading all the files.
 
 When it's done it will ask how you plan to use this fork. Make sure **To contribute to the parent project** is selected. Click **Continue**.
-
-Now click the **Repository** tab and choose **Open in Command Prompt** (You may have a different shell such as PowerShell or Windows Terminal, the option is still in the same place.)
-
-![Opening the Command Prompt.](/img/github/desktop_open_terminal.png)
-
-In the terminal type the command `npm install` and wait for it to finish. If you are running into trouble make sure you have installed Node.js and try restarting your computer, then try again.
 
 :::caution Updating the mod
 
