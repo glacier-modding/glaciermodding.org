@@ -272,7 +272,7 @@ To deploy the texture we need to set up the content folder. Compare your current
 }
 ```
 
-What you have to do is add the `data` object, and the `contentFolders` array under it. Thanks to the schema, whenever you write a comma and write a double quote, GlacierKit will help you by suggesting the possible valid keys you can create. This is a feature known as **Intellisense**.
+What you have to do is add the `data` object, and the `contentFolders` array under it. Thanks to the schema, whenever you write a comma and write a double quote, GlacierKit will help you by suggesting the possible valid keys you can create. This is a feature known as **IntelliSense**.
 
 Save your manifest after making these changes.
 

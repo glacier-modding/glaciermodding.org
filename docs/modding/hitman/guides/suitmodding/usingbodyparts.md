@@ -71,7 +71,7 @@ It should look something like this when you're done.
 
 ![The MATT Clients and m_eidParent properties finished.](/img/suitmodding/usingbodyparts/matt_properties.png)
 
-With that you can continue to add material properties to this material entity to tweak the look of the mesh as much as you want. Remember to use *Intellisense* with **CTRL + Space** if you feel lost.
+With that you can continue to add material properties to this material entity to tweak the look of the mesh as much as you want. Remember to use *IntelliSense* with **CTRL + Space** if you feel lost.
 
 ## What if my material instance doesn't have a material entity?
 
@@ -91,7 +91,7 @@ You can now use this new material entity in your outfit. Create a new entity in 
 
 :::caution
 
-This material entity is custom, which means *GlacierKit won't be able to give Intellisense support*, because it can only do this for stock game entities.
+This material entity is custom, which means *GlacierKit won't be able to give IntelliSense support*, because it can only do this for stock game entities.
 
 The properties you can use are derived from the material class or `MATE`. Consult the original `MATI` to find the `MATE` which in this instance is `[[assembly:/_pro/characters/materialclasses/basic.materialclass].fx](dx11).pc_mate`.
 

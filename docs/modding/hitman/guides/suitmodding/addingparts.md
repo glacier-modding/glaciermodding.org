@@ -131,7 +131,7 @@ To deploy the mod, we need to set up the content folder. Compare your current ma
 }
 ```
 
-What you have to do is add the `data` object, and the `contentFolders` array under it. Thanks to the schema, whenever you write a comma and write a double quote, GlacierKit will help you by suggesting the possible valid keys you can create. This is a feature known as **Intellisense**.
+What you have to do is add the `data` object, and the `contentFolders` array under it. Thanks to the schema, whenever you write a comma and write a double quote, GlacierKit will help you by suggesting the possible valid keys you can create. This is a feature known as **IntelliSense**.
 
 Save your manifest after making these changes.
 
@@ -142,6 +142,22 @@ Go into pre-planning at any level you like and choose the Absolution Suit with G
 ![Agent 47 in his bespoke Absolution style black suit, with new, modded dark aviator sunglasses.](/img/suitmodding/addingparts/endresult.jpg)
 
 And that is how to patch an outfit to add new body parts. Of course, as you can also remove body parts, the combination of these principles is the foundation for composing entirely new outfits. We will soon go over the best practices for making new and exciting outfits.
+
+## Make a Git Commit
+
+We covered this in the [previous chapter](basicretexture.md), but we will reiterate it here to make sure it sticks.
+
+When you have verified that your mod works, open up GlacierKit again. Open your project.
+
+Click the 2nd tab from the top, **Git**.
+
+If you are not familiar with Git, it is a [version control system](https://en.wikipedia.org/wiki/Version_control). You can think of it like the history of your project. Whenever you make a new feature, improve something or fix something, you should go into the Git tab and **commit your change**.
+
+If you are smart about making commits for your changes, you will have a history of your project over time, and with the power of Git you can **effectively go backwards and forwards in time**.
+
+Another upside is you can easily set up a GitHub repository for your mod and users will be automatically notified when a new update has come out.
+
+For now, since our mod is complete, choose **New feature** as Type, and in **Message** you can type "Initial release". To make our mod ready for primetime, check the **Breaking change** box. Now click **Commit locally**.
 
 ## Addendum
 

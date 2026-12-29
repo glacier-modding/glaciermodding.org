@@ -7,12 +7,12 @@ description: Making a new outfit
 
 For this tutorial, we will create an entirely new outfit. In broad steps, this is what we will do:
 
--   Prepare new character set and outfit entities
--   Brainstorm parts to use, find them in GlacierKit and put them into our outfit
--   Patch globaldata to replace an existing suit
--   Replace that existing suit's inventory image in blobs
--   Replace that existing suit's name and description
--   (Advanced, optional) Patch the repository and unlockables to add the suit to Peacock
+- Prepare new character set and outfit entities
+- Brainstorm parts to use, find them in GlacierKit and put them into our outfit
+- Patch globaldata to replace an existing suit
+- Replace that existing suit's inventory image in blobs
+- Replace that existing suit's name and description
+- (Advanced, optional) Patch the repository and unlockables to add the suit to Peacock
 
 A lot of this won't make sense right now, but don't worry, we will cover each step in detail. Again, before continuing, please make sure you have all the tools in the [requirements](.). While it's exciting to make entirely new outfits we definitely recommend beginners try the first two tutorials to get accustomed to the tools before continuing, as this tutorial will go into more advanced concepts.
 
@@ -28,14 +28,14 @@ Before we start with the foundational work you should understand why we are doin
 
 The way Glacier 2 handles character appearances, "outfits", starts in the heart of the game which is the **repository**. The repository contains basically everything gameplay related, including but not limited to:
 
--   Ammo and magazine configurations
--   Areas on the map in each level
--   Difficulty parameters
--   Throwable items like coins
--   Weapons, explosives, poisons and more
--   Keys and other "quest items"
--   NPCs and their names
--   And most relevant for us right now, outfits and disguises
+- Ammo and magazine configurations
+- Areas on the map in each level
+- Difficulty parameters
+- Throwable items like coins
+- Weapons, explosives, poisons and more
+- Keys and other "quest items"
+- NPCs and their names
+- And most relevant for us right now, outfits and disguises
 
 So every outfit in the game, whether wearable by the player or not, has a repository entry. That includes NPCs appearances as well, that's considered an outfit. The entry dictates the outfit's name, language localized description string, language localized name string, category, image, among other things.
 
@@ -53,23 +53,24 @@ Blobs are online resources cached to disk, for playing offline. This includes a 
 
 The next piece of the puzzle is an **outfit brick**. Because it was built by the Danish, Glacier 2 is designed like Lego, every part segmented into bricks, so the developers can build the game in a segmented way. Every location and mission has its own outfit brick which tells the game how the NPCs should look and what eventual disguises the player can use.
 
-The outfits' entry in the outfit brick also dictates things like: 
--   Footstep sounds
--   Voice modulation for masks
--   Any sound effects that should be used when moving ("foley")
--   Professions, which control enforcers and trespassing areas for the player
--   Voice variations for NPCs
--   Outfit AI Category, which mainly dictates how NPCs address the player
--   Which character set to use
--   Name and description, which is for the disguise bags in the level
+The outfits' entry in the outfit brick also dictates things like:
 
-There is also a brick called `globaldata`. This is a brick that the game always loads, and it includes important basic gameplay elements. This includes 47's starter outfits and any outfit you can go into a level with.
+- Footstep sounds
+- Voice modulation for masks
+- Any sound effects that should be used when moving ("foley")
+- Professions, which control enforcers and trespassing areas for the player
+- Voice variations for NPCs
+- Outfit AI Category, which mainly dictates how NPCs address the player ("smashing red tie, sir!")
+- Which character set to use
+- Name and description, which is for the disguise bags in the level
+
+There is also a brick called `globaldata`. This is a brick that the game always loads, and it includes important basic gameplay elements. This includes 47's starter outfits and any outfit you can start a level with.
 
 ### Character set
 
-As we mentioned the outfit brick references a character set. Often this is shortened to `CHARSET` in the files.
+As we mentioned the outfit brick references a character set. Often this is shortened to `CHARSET` in the files. They host outfits in them, as **variations**.
 
-The character set will decide what **variations** are available for any given outfit. Since we don't want all NPCs on the map with a particular outfit to all look the same, we make slight variations, with different heads, hair, skin tone and so on. When the charset and outfits are set up all the level designers have to do when placing NPCs is place "guard, variation 3", or "waiter, variation 4".
+The character set will decide what variations are available for any given outfit. Since we don't want all NPCs on the map with a particular outfit to all look the same, we make slight variations, with different heads, hair, skin tone and so on. When the charset and outfits are set up all the level designers have to do when placing NPCs is place "guard, variation 3", or "waiter, variation 4".
 
 Every charset has three categories; Actor, HeroA, and Nude.
 
@@ -79,11 +80,13 @@ Note that the charset doesn't necessarily need to have outfits for all categorie
 
 And female NPCs only have Actor entries, because 47 can't wear their clothes and hence they will never be nude either. This applies to most unique male NPCs and targets as well.
 
-Charset variations point to an outfit entity, which leads us to...
+If you have ever found that you cannot take an NPC's clothes, that's why - there are no HeroA or Nude outfits in that charset.
+
+Charset variations point to an outfit. This takes us to...
 
 ### Outfit
 
-This part is what you can actually see with your eyes in the game. It contains the models that the outfit is made of. Head, hairs, top, hands, legs, and feet, as well as any eventual materials to overwrite with new textures, or wet logic for the Chongqing rain. This is the part that we patched in the [Patching suits with new parts](addingparts.md) tutorial.
+This part is what you actually see in-game, the body parts skinned to a skeleton rig. It contains the models that the outfit is made of. Head, hairs, top, hands, legs, and feet, as well as any eventual materials to overwrite with new textures, or wet logic for the Chongqing rain. This is the part that we patched in the [Patching suits with new parts](addingparts.md) tutorial.
 
 As a fun example, the Paris CICADA bodyguards have 8 variations. With Actor, HeroA and Nude, that means a grand total of **24** outfit entities, for **one** charset!
 
@@ -95,23 +98,38 @@ Unlockables, to keep it simple, is a list of things that you can own through DLC
 
 ![Outfit hierarchy diagram](/img/suitmodding/newoutfit/diagram.svg)
 
-This is a diagram of what we've just covered. To start, we only need to concern ourselves with making a charset, outfit, patching an existing suit's entry in globaldata, altering its name and description with a localization override and changing its image.
+This is a diagram of what we've just covered. To start, we only need to concern ourselves with:
 
-The other parts come into play for the extra credit portion of the tutorial which concerns making an addon version for Peacock. But the upside is, that part is not terribly difficult when everything else is already in place!
+- Making a charset
+- Making an outfit
+- Patching an existing suit's entry in globaldata to point to our new charset
+- Altering the existing suit's name and description with a localization override and changing its image
+
+The other parts come into play for the extra credit portion of the tutorial, which concerns making an addon version for Peacock. But the upside is, that part is not very difficult when everything else is already in place.
 
 Everything click so far? If not, don't worry, you should get the hang of things after actually working with it.
 
 ## Foundations
 
-Let's begin by making our mod folder and selecting it with GlacierKit.
+As always we begin by making our mod project.
 
-Go into the `Mods` folder of Simple Mod Framework and create a new folder. Name it `MyName.StreetSmart`. Enter the folder and make two folders: `content` and `blobs`.
+Open **GlacierKit**. The first (top) tab will open automatically. Click **Create a local mod**.
 
-In the `blobs` folder make a subfolder called `images`, and in that folder make a subfolder called `unlockables_override`.
+For **Mod ID** you can enter `MyName.StreetSmart`.
+
+For **Mod name** you can enter `Street Smart`.
+
+For **Author(s)** you can enter your name.
+
+Click **Create** and wait for the project to set up.
+
+When it's finished the project will be open and you can see the root folder MyName.StreetSmart collapsed on the left. Open the folder. Right click the MyName.StreetSmart folder and click **Add folder**. Call it `content` and hit enter.
+
+Right click the MyName.StreetSmart folder again and click **Add folder** again. Call it `blobs` and hit enter. Add a new folder to `blobs` called `images.` And finally add a new folder to `images`, called `unlockables_override`.
 
 This should be the structure of your mod:
 
-```
+```plaintext
 📁MyName.StreetSmart
 ├── 📁blobs
 │   └── 📁images
@@ -119,29 +137,27 @@ This should be the structure of your mod:
 └── 📁content
 ```
 
-Now that the folder hierarchy is set up, select the `MyName.StreetSmart` folder in GlacierKit by clicking **Select a project** and navigating to the `Mods` folder of Simple Mod Framework.
-
-Right click the **MyName.StreetSmart** folder and click **New File**. Call it **manifest.json** and hit enter. Click the file to open it.
-
-Feel free to paste the following into your manifest to get started.
+Open **manifest.json**. Feel free to paste the following into your manifest to get started.
 
 ```json
 {
-    "$schema": "https://raw.githubusercontent.com/hitman-rs/simple-mod-framework/main/docs/.gitbook/assets/manifest-schema.json",
-    "id": "MyName.StreetSmart",
-    "name": "Street Smart",
-    "description": "A Street Smart outfit for 47.",
-    "authors": ["My Name"],
-    "version": "1.0.0",
-    "frameworkVersion": "3.0.2",
-    "url": null,
-    "conditions": { "supportedGames": ["h3"] },
-    "data": {
-        "contentFolders": ["content"],
-        "blobFolders": ["blobs"]
-    }
+  "$schema": "https://raw.githubusercontent.com/hitman-rs/simple-mod-framework/main/docs/.gitbook/assets/manifest-schema.json",
+  "id": "MyName.StreetSmart",
+  "name": "Street Smart",
+  "description": "A Street Smart outfit for 47.",
+  "authors": ["My Name"],
+  "version": "0.1.0",
+  "frameworkVersion": "3.0.0",
+  "url": null,
+  "conditions": { "supportedGames": ["h3"] },
+  "data": {
+    "contentFolders": ["content"],
+    "blobFolders": ["blobs"]
+  }
 }
 ```
+
+You can now close the manifest tab.
 
 ## The charset
 
@@ -149,13 +165,15 @@ We carry on by making the suit's charset. We can use IOI's work as a base for th
 
 ![Searching for the signature suit charset](/img/suitmodding/newoutfit/search_charset.png)
 
-Under the `/_pro/characters/templates/hero/agent47/agent47_outfits.template?/` folders, find and click the charset for the signature suit. Click **Open in editor**.
+Under the `/_pro/characters/templates/hero/agent47/agent47_outfits.template?/` folders, find and click the charset for the signature suit. In the asset overview, click **Open in editor**. You can then close the asset overview tab.
 
-With the entity now open, first go into the **Metadata** tab. We should make up a new factory and blueprint path here before continuing. Let us again borrow IOI's design conventions.
+With the entity now open, first go into the **Metadata** tab. We should make up a new factory and blueprint path here before continuing.
 
-If you go back to the other tab, the resource overview for the signature suit charset's factory, we see its path is `[assembly:/_pro/characters/templates/hero/agent47/agent47_outfits.template?/charset_agent47_signaturesuit.entitytemplate].pc_entitytype`. Let's copy this and use it to derive a path for ourselves by simply changing `signaturesuit` to `street_smart`, which is the name of our suit.
+See the standard values:
 
-When we enter `[assembly:/_pro/characters/templates/hero/agent47/agent47_outfits.template?/charset_agent47_street_smart.entitytemplate].pc_entitytype` into the **Factory** field and press enter, that is the path of our charset. Let's do the same for the **Blueprint** field. The path is the same, but change the ending filetype `.pc_entitytype` to `.pc_entityblueprint`.
+![Standard charset paths in GlacierKit](/img/suitmodding/newoutfit/factory_blueprint_standard.png)
+
+We can simply change `signaturesuit` to `street_smart`, which is the name of our suit.
 
 ![Entering new paths in GlacierKit](/img/suitmodding/newoutfit/charset_paths.png)
 
@@ -165,11 +183,44 @@ If you expand the Actor, HeroA and Nude folders you can see there is one entry i
 
 Go into the HeroA variation and in the `m_Outfit` property, change the path in `id`. As it is now, it points to the signature suit outfit entity, whose factory path is `[assembly:/_pro/characters/templates/hero/agent47/agent47_outfits.template?/outfit_agent47_signaturesuit_heroa_v0.entitytemplate].pc_entitytemplate`.
 
-Let's tweak that path and make it our own - `[assembly:/_pro/characters/templates/hero/agent47/agent47_outfits.template?/outfit_agent47_street_smart_heroa_v0.entitytemplate].pc_entitytemplate`. This is our outfit's factory path. We will be using it again later when making the outfit entity.
+Let's do like we did earlier and just change `signaturesuit` to `street_smart`. The resulting entity:
 
-For now we can save our changes so click the **Save** button on the charset tab we have open. Navigate to the `content` folder in the mod folder and save the file as `charset_street_smart`.
+```json
+{
+  "parent": "ad4dedd3a67d6e3a",
+  "name": "Var0",
+  "factory": "[modules:/zoutfitvariation.class].pc_entitytype",
+  "blueprint": "[modules:/zoutfitvariation.class].pc_entityblueprint",
+  "properties": {
+    "m_Outfit": {
+      "type": "ZRuntimeResourceID",
+      "value": {
+        "id": "[assembly:/_pro/characters/templates/hero/agent47/agent47_outfits.template?/outfit_agent47_street_smart_heroa_v0.entitytemplate].pc_entitytemplate",
+        "type": "weak"
+      }
+    }
+  }
+}
+```
+
+We have now just come up with our outfit's factory path. We will be using it again later when making the outfit entity.
+
+For now we can save our changes so click the **Save** button on the charset tab we have open (or press CTRL-S). Navigate to the `content` folder in the mod folder and save the file as `charset_street_smart`.
 
 You can now close the tab and that's our charset done.
+
+:::info GlacierKit Error Checking
+
+At this point, GlacierKit will likely give a warning pop-up. The `content` folder, and the `charset_street_smart.entity.json` file will be marked yellow. This is normal. GlacierKit actually **deploys your mod internally as you are working on it**, every time you make a change, to give you IntelliSense for custom entities, and live warnings if anything should be wrong. You can mouse over a yellow file to see the warnings.
+
+The reason it is currently flagging for your attention is because:
+
+- The outfit that the charset refers to doesn't currently exist
+- Nothing in the game files uses the charset we made, so SMF won't deploy it
+
+We are going to fix these two things, so these warnings can be ignored.
+
+:::
 
 ## The outfit
 
@@ -181,15 +232,15 @@ In the last step we used the signature suit charset so why not the signature sui
 
 You will notice there is two of these, the second one in the list is for a specific cutscene in Romania so click the first one of the two, then **Open in editor**.
 
-As before we should go to the **Metadata** tab and enter new paths. In configuring our charset we already devised a factory path for the outfit, which is `[assembly:/_pro/characters/templates/hero/agent47/agent47_outfits.template?/outfit_agent47_street_smart_heroa_v0.entitytemplate].pc_entitytemplate`. So let's enter this as the factory path. And as before, the blueprint path is the same but with `.pc_entityblueprint` at the end.
+As before we should go to the **Metadata** tab and enter new paths. As we did previously, just replace `signaturesuit` with `street_smart`.
 
 ![Entering new paths for our outfit in GlacierKit](/img/suitmodding/newoutfit/outfit_paths.png)
 
 Next let's go to the **Tree** view and begin building our outfit. First we can change the root entity name from `OUTFIT_Agent47_SignatureSuit_HeroA_V0` to `OUTFIT_Agent47_Street_Smart_HeroA_V0`.
 
-Let us save here before continuing. Click the **Save** button on the open tab, navigate to the `content` folder in the mod folder and save the file as `outfit_street_smart`.
+Let us save here before continuing. Click the **Save** button on the open tab (or press CTRL-S), navigate to the `content` folder in the mod folder and save the file as `outfit_street_smart`.
 
-At this point, our outfit is just the stock signature suit. So let's clean out all the things we don't need. Right click and delete all parts in the tree aside from 47's head. Your tree ought to look like this.
+At this point, our outfit is just the stock signature suit. So let's clear out all the things we don't need. Right click and delete everything in the tree aside from 47's head. Your tree ought to look like this.
 
 ![Cleaned out outfit tree with just a head.](/img/suitmodding/newoutfit/clean_tree.png)
 
@@ -205,35 +256,35 @@ The `_part_library` folder in particular under `templates` is a great resource f
 
 Click `hat_beanie_cuffed.entitytemplate` under the `male_apparel_headwear_prim.template?` folder to open its resource overview.
 
+The positioning and scaling for *hats* to look good on 47's head can be very specific, so it would be smart to copy it from some other *HeroA* outfit. Click **Reverse references** in the beanie's resource overview and you'll see a list of outfits that uses the beanie. In the Filter box search for **HeroA**. Let's click the first HeroA outfit in the list, which happens to be `outfit_flamingo_worker_journalist_m_heroa_v4`. Open this outfit in the editor.
+
 ![hat_beanie_cuffed resource overview.](/img/suitmodding/newoutfit/beanie_overview.png)
 
-We see the beanie's partition is super (chunk0), which is always loaded. That doesn't matter for our mod though: Simple Mod Framework also makes parts of other partitions available to the outfit, as we mentioned toward the end in the [Patching suits with new parts](addingparts.md) tutorial.
-
-The positioning and scaling for *hats* to look good on 47's head can be very specific, so it would be prudent to copy it from some other *HeroA* outfit. Click **Reverse references** in the beanie's resource overview and you'll see a list of outfits that uses the beanie. Let's click the first HeroA outfit in the list, which happens to be `outfit_flamingo_worker_journalist_m_heroa_v4`. Open this outfit in the editor.
-
-Expand the `Head_Attacher` entity, there's our beanie. We don't want the headphones though, so right click them and delete them.
+With the `Flamingo_Worker_Journalist` outfit open, expand the `Head_Attacher` entity, and there's our beanie. We don't want the headphones though, so right click them and delete them.
 
 Next, right click `Head_Attacher`, select Clipboard and click Copy.
 
 ![Copying an entity.](/img/suitmodding/newoutfit/copy_entity.png)
 
-Tab back to our custom outfit, right click the root outfit entity, select Clipboard and click Paste. Now the `Head_Attacher` is in our outfit as well. But, we need to make sure all the properties are looking as they should. Compare the `Head_Attacher` and `hat_beanie_cuffed` in our outfit with the one in the journalist outfit.
+Go back to our custom outfit tab, right click the root outfit entity, select Clipboard and click Paste. Now the `Head_Attacher` is in our outfit as well. But, we need to make sure all the properties are looking as they should. Compare the `Head_Attacher` and `hat_beanie_cuffed` in our outfit with the one in the journalist outfit.
 
-Compare for yourself first. Do you see it?
+Compare for yourself first. Can you see the difference?
 
 In `Head_Attacher`, the properties `m_linkedEntity` and `m_eidParent`, and in `hat_beanie_cuffed`, the property `m_rLinkedProxyEntity` have all had their values nulled. Why is that?
 
-Well, these values all pointed to the root entity of the journalist outfit, whose ID was `1351129995b8231f`. This entity doesn't exist in our custom outfit, so GlacierKit nulls these values when pasting the entity. These properties are *essential* for the attacher and the hat to work, so we will need to supply the ID of our root entity into these values ourselves. As you copy and paste entities back and forth when making mods, *take great care* that you are hooking up property values correctly after pasting. Always compare with the source to see how it's hooked up.
+Well, these values all pointed to the journalist outfit's root entity, whose ID was `1351129995b8231f`. This entity doesn't exist in our custom outfit, so GlacierKit nulls these values when pasting the entity. These properties are *essential* for the bone attacher and the hat to work, so we will need to supply the ID of our root entity into these values ourselves.
+
+As you copy and paste entities back and forth when making mods, *take great care* that you are hooking up property values correctly after pasting. Always compare with the source to see how it's hooked up.
 
 Right click the root `OUTFIT_Agent47_Street_Smart_HeroA_V0` entity and click **Copy ID**.
 
-Paste the ID into the values of `m_linkedEntity` and `m_eidParent` on `Head_Attacher`, and `m_rLinkedProxyEntity` on `hat_beanie_cuffed`. You will need to enclose the ID in double quotes. It should look something like this now. *(IDs may or may not be different for you.)*
+Paste the ID into the values of `Head_Attacher`'s `m_linkedEntity` and `m_eidParent` properties, and `hat_beanie_cuffed`'s `m_rLinkedProxyEntity` property. You will need to enclose the ID in double quotes. It should look something like this now. *(IDs may be different for you.)*
 
 ![Adjusting the ID values of Head_Attacher.](/img/suitmodding/newoutfit/head_attacher.png)
 
 ![Adjusting the ID values of hat_beanie_cuffed.](/img/suitmodding/newoutfit/beanie.png)
 
-That's all we need to do for the hat. Save your changes and let's look for a jacket then.
+That's all we need to do for the hat. Save your changes, close the journalist outfit tab, and let's look for a jacket.
 
 ### Jacket, shirt and hands
 
@@ -257,6 +308,8 @@ Let's recolor the jacket so it's not a boring beige. Click Jacket_Bomber_Open an
 
 ![Adjusting the jacket color to HTML code #5e69aa.](/img/suitmodding/newoutfit/jacket_color.png)
 
+You can close the bank customer outfit tab now.
+
 ### Jeans
 
 Let's find a pair of jeans and shoes as well. Again in the game content tab with the filter on **Templates** search for `jeans`. Once again you can close the `assets` folder and focus on `male_apparel` under `templates/_part_library`.
@@ -264,6 +317,8 @@ Let's find a pair of jeans and shoes as well. Again in the game content tab with
 `pants_jeans_skinny.entitytemplate` will do.
 
 Let's go into the reverse reference `outfit_fox_worker_tech_m_actor_v1.entitytemplate` and open it in the editor. You know the deal by now. Copy the `Pants_Jeans_Skinny` entity from here, and paste it into our outfit. This outfit has a pair of sneakers as well we can use. So do the same for `Shoes_Sneakers_Skate`.
+
+You can now close the `outfit_fox_worker_tech` tab.
 
 With that, we are basically done.
 
@@ -307,17 +362,17 @@ GlacierKit will render out the line for us at the end. And we can confirm that t
 
 In this entity let's change some properties. Right now, `m_eSoundFootwearType` is set to `EFWT_LEATHER`, meaning leather shoes. `m_eOutfitAICategory` is set to `OAC_47STARTCLASSY` meaning NPCs will address us as if we are wearing a nice suit.
 
-These are both wrong of course, we are wearing casual street clothes with sneakers, not leather loafers. So let's change them.
+These are both wrong of course, we are wearing casual street clothes with sneakers, not a white suit with leather loafers. So let's change them.
 
-Begin by removing the value in `m_eSoundFootwearType`, and with the text pointer inside the double quotes, press **CTRL + Space**. This is an editor feature called *Intellisense* which will show you the possible choices for this property value. Intellisense is incredibly helpful and if you are ever in doubt of what properties or values you can use, remember to use **CTRL + Space** and you can get a helping hand.
+Begin by removing the value in `m_eSoundFootwearType`, and with the text pointer inside the double quotes, press **CTRL + Space**. This is an editor feature called *IntelliSense* which will show you the possible choices for this property value. IntelliSense is incredibly helpful and if you are ever in doubt of what properties or values you can use, remember to use **CTRL + Space** and you can get a helping hand.
 
-![Intellisense in action.](/img/suitmodding/newoutfit/intellisense_efwt.png)
+![IntelliSense in action.](/img/suitmodding/newoutfit/intellisense_efwt.png)
 
 Since we are wearing sneakers, `EFWT_SNEAKERS` is the most fitting option. So choose that with your arrow keys and hit Enter, or scroll in the list and click it.
 
-Let's move on to `m_eOutfitAICategory`. Let's remove the current value and use Intellisense again with **CTRL + Space**. For most casually styled suits, IOI tends to use `OAC_Fallback`, so we can do the same here. Select it with the arrow keys and hit Enter, or just scroll in the list and click it.
+Let's move on to `m_eOutfitAICategory`. Let's remove the current value and use IntelliSense again with **CTRL + Space**. For most casually styled suits, IOI tends to use `OAC_Fallback`, so we can do the same here. Select it with the arrow keys and hit Enter, or just scroll in the list and click it.
 
-![Intellisense for the OAC.](/img/suitmodding/newoutfit/intellisense_oac.png)
+![IntelliSense for the OAC.](/img/suitmodding/newoutfit/intellisense_oac.png)
 
 And now finally, it's time to change what charset the globaldata entry points to. Go into the subentity `CHARSET_Agent47_Global_Hero_BlackSpecialSuit` in the tree. We will need to replace the factory and blueprint paths with our own charset that we made up earlier.
 
@@ -327,7 +382,7 @@ You will need to copy your charset factory path and blueprint path and replace t
 
 ![The factory and blueprint replaced for the charset.](/img/suitmodding/newoutfit/charset_replacement.png)
 
-Our work in globaldata is now finished, so click the **Save** button on the tab we have open. Navigate to the `content` folder in the mod folder and save the file as `street_smart_replace_black_streak`.
+Our work in globaldata is now finished, so click the **Save** button on the tab (or press CTRL-S). Navigate to the `content` folder in the mod folder and save the file as `street_smart_replace_black_streak`. Your GlacierKit warnings and yellow marked folders and entities should now disappear.
 
 Strictly speaking, ***this is all you need for your mod to be functional.*** If you deploy your mod now, go into a level and pick The Black Streak, you will be using the modded outfit we built. These next finalizing steps will be all about tweaking the inventory image, name and description of The Black Streak so it makes it clear to the user that this outfit is modded.
 
@@ -353,7 +408,7 @@ To change text that the game already has, a mod has a **localisation patch**: a 
 
 First we need to know which text list has the texts of The Black Streak. Go to the game content tab and search for `BlackSpecialSuit`. Under the localization folder you can find two `.sweetline` files for BlackSpecialSuit, one for the name and one for the description. Click either of them, doesn't matter.
 
-In the asset overview, click the only reference, the `LOCR` file. Its hash is `004B8C5124A49543`. This is our text list.
+In the asset overview, click the only reference, the `LOCR` file. Its hash is `004B8C5124A49543`, or `[assembly:/localization/hitman6/conversations/ui/pro/online/repository/outfits_hero_s3.sweetmenutext].pc_localized-textlist`. This is our text list.
 
 In the `LOCR` file's overview, click in the Preview textbox and press **CTRL + F** to open the search bar. Search for `BlackSpecialSuit`.
 
@@ -371,23 +426,21 @@ The files of a mod are **JSON**-files, and are structured with **J**ava**S**crip
 
 :::
 
-Right click the `content` folder, click **New File**, and call it `black_streak_name.localisation.patch.json`. Open it and paste this:
+Right click the `content` folder, click **New File**, and call it `black_streak_name.localisation.patch.json`. Open it and feel free to paste this:
 
 ```json
 {
-    "id": "004B8C5124A49543",
-    "lines": {
-        "[KEY OF THE NAME]": {
-            "english": "Street Smart Suit"
-        },
-        "[KEY OF THE DESCRIPTION]": {
-            "english": "A comfortable and savvy suit for when you're out on the town."
-        }
+  "id": "[assembly:/localization/hitman6/conversations/ui/pro/online/repository/outfits_hero_s3.sweetmenutext].pc_localized-textlist",
+  "lines": {
+    "CHAR_GLOBAL_HERO_BLACKSPECIALSUIT_M_PRO183133_NAME_A9374970-9A06-4469-993A-329FCB4DEBB4": {
+      "english": "Street Smart Suit"
+    },
+    "CHAR_GLOBAL_HERO_BLACKSPECIALSUIT_M_PRO183133_DESC_A9374970-9A06-4469-993A-329FCB4DEBB4": {
+      "english": "A comfortable and savvy suit for when you're out on the town."
     }
+  }
 }
 ```
-
-Replace `[KEY OF THE NAME]` with the key of the name you copied, `CHAR_GLOBAL_HERO_BLACKSPECIALSUIT_M_PRO183133_NAME_A9374970-9A06-4469-993A-329FCB4DEBB4`, and `[KEY OF THE DESCRIPTION]` with the key of the description.
 
 Save the file. Why don't we try deploying the mod in SMF and booting up the game? Give it a try, and if you've done everything right so far, your results should speak for themselves!
 
@@ -396,9 +449,11 @@ Save the file. Why don't we try deploying the mod in SMF and booting up the game
 
 For completion's sake, you should probably not stop with just English localization. If you have the means, you should translate to as many languages as you can. Add them next to `english`, for instance `"french": "..."`. SMF's documentation has the [list of languages](https://simple-mod-framework.gitbook.io/docs/manifest-format#uitext). The more translations you provide, the bigger the potential audience of your mod, which is always cool.
 
+You can go into the **Git** tab now and make your first feature commit. Call it "Initial release", check the "Breaking changes" box and click Commit locally.
+
 ## Extra Credit: Peacock Addon
 
-Your mod is finished now, if your goal was just to replace a suit with your own. But we can go the extra mile too, and add our suit to the game without replacing any others. However note that this will only work if the mod user is playing on Peacock, or offline with a special optional patch. Doing this will require modifying the repository and unlockables which won't do anything if we play on IOI's servers, as we mentioned earlier.
+Your mod is finished now, if your goal was just to replace a suit with your own. But we can go the extra mile too, and add our suit to the game without replacing any others. However note that this will only work if the mod user is playing on Peacock, or offline. Doing this will require modifying the repository and unlockables which won't do anything if we play on IOI's servers, as we mentioned earlier.
 
 The worst of the work is already done, the only things we have to do for Peacock support is:
 
@@ -421,19 +476,19 @@ Under **Modified** click the *New item* button. A new Unknown entry has been cre
 
 ```json
 {
-	"CommonName": "CHAR_Global_Hero_Street_Smart_M",
-	"Description": "UI_TOKEN_OUTFIT_HERO_STREET_SMART_DESC",
-	"HeroDisguiseAvailable": true,
-	"Image": "images/unlockables_override/47_Outfits_street_smart.jpg",
-	"IsHitmanSuit": true,
-	"Name": "UI_TOKEN_OUTFIT_HERO_STREET_SMART_NAME",
-	"Category": "",
-	"ImageTransparent": "",
-	"TokenID": "TOKEN_OUTFIT_HERO_STREET_SMART"
+  "CommonName": "CHAR_Global_Hero_Street_Smart_M",
+  "Description": "UI_TOKEN_OUTFIT_HERO_STREET_SMART_DESC",
+  "HeroDisguiseAvailable": true,
+  "Image": "images/unlockables_override/47_Outfits_street_smart.jpg",
+  "IsHitmanSuit": true,
+  "Name": "UI_TOKEN_OUTFIT_HERO_STREET_SMART_NAME",
+  "Category": "",
+  "ImageTransparent": "",
+  "TokenID": "TOKEN_OUTFIT_HERO_STREET_SMART"
 }
 ```
 
-When writing your own just stick to naming the values something that makes sense to you. We will be using the Name and Description in our manifest later to make localized lines. You can save your changes under `content`, name the file `street_smart` and it will be saved as `street_smart.repository.json`.
+When writing your own repository entries, just stick to naming the values something that makes sense to you. We will be using the Name and Description in our manifest later to make localized lines. You can save your changes under `content`, name the file `street_smart` and it will be saved as `street_smart.repository.json`.
 
 You can now go into your blobs folder in your mod and rename the `47_Outfits_BlackSpecialSuit.jpg` file to `47_Outfits_street_smart.jpg`.
 
@@ -453,18 +508,22 @@ The `Subtype` is what category the outfit should be added to. The choices of sub
 
 :::info Custom subtypes
 
-You can even write in your own subtype and the game with handle that just fine. If that's something you want to do, you will have to add localized lines for the subtype or you will have a broken string in the game. If you for example choose to write in a subtype called `groovy` the manifest localization entry might look like this:
+You can even write in your own subtype and the game with handle that just fine. If that's something you want to do, you will have to add localized lines for the subtype or you will have a broken string in the game. If you for example choose to use a subtype called `groovy` the manifest localization entry might look like this:
 
 ```json
-"localisation": {
-	"UI_ITEM_SUBTYPE_GROOVY": { "english": "Groovy suit" },
-	"UI_ITEM_SUBTYPE_IN_PLURAL_GROOVY": { "english": "Groovy suits" }
+"data": {
+  "contentFolders": ["content"],
+  "blobFolders": ["blobs"],
+  "localisation": {
+    "UI_ITEM_SUBTYPE_GROOVY": { "english": "Groovy suit" },
+    "UI_ITEM_SUBTYPE_IN_PLURAL_GROOVY": { "english": "Groovy suits" }
+  }
 }
 ```
 
 :::
 
-Write in `casual` instead of `classic` as a `Subtype`.
+Replace `classic` with `casual` in the `Subtype`.
 
 Finally we will need to specify the [GUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) of our outfit's entry in the repository. Go back to your repository patch and under **Modified**, select and copy the ID that your entry has automatically generated. It is a long string of numbers and letters separated by dashes. Paste this into the `RepositoryId` property under `Properties`.
 
@@ -519,13 +578,11 @@ Fill in these paths in `m_rNameTextResource` and `m_rDescriptionTextResource` re
 
 Save your globaldata changes to `content`. Call it `street_smart_globaldata`.
 
-So we've added the suit to the repository, unlockables, and globaldata. When you run Peacock and the game, you will find the suit in your inventory, under the subtype you specified.
+So we've added the suit to the repository, unlockables, and globaldata. We will not cover it here, but you can also write a TypeScript plugin to drop the outfit as part of a challenge.
 
-We will not cover it here, but you can also write a TypeScript plugin to drop the outfit as part of a challenge. If the suit is tied to a challenge, Peacock will not automatically add it to inventory.
+### Patch unlockables starting package
 
-### Patch unlockables starting package for offline
-
-There is one last thing you can do if you also want to allow people playing the game *offline* to use the outfit. To do this, we add our outfit token to the starting package in unlockables. The starting package includes things like the signature suit, the coin, the ICA19, among other things. Everything the player should have access to while playing without a connection to a server.
+There is one last thing you have to do for players either playing offline or without the Peacock option to unlock all items. To do this, we add our outfit token to the starting package in unlockables. The starting package includes things like the signature suit, the coin, the ICA19, among other things. Everything the player should have access to while playing without a connection to a server.
 
 Once again, in the game content tab search for `config.unlockables`. Open it in the editor. Under **Unmodified** search for `package_starting_package` and choose the entry in the list.
 
@@ -533,21 +590,19 @@ You will notice you have two editors. The one on the left is before your changes
 
 ![The starting package with our new token added to it.](/img/suitmodding/newoutfit/starting_package.png)
 
-Save this patch to your mod folder under `content`. Name it `unlockables_street_smart`.
+Save this patch to your mod folder under `content`. Name it `unlockables_street_smart`. GlacierKit will now give you an error. We have to convert the patch we saved because otherwise we would replace the starting package entirely, rather than amending our line to it, which is not allowed.
 
-Now go into your mod files in GlacierKit. Under `content`, right click the `unlockables_street_smart.unlockables.json` patch we just made, and choose **Convert to JSON.patch.json** in the context menu.
-
-We have to convert this patch because otherwise we would replace the starting package entirely, rather than amending our line to it, and that is definitely not something we want to do.
+Go into your mod files in GlacierKit. Under `content`, right click the `unlockables_street_smart.unlockables.json` patch we just made, and choose **Convert to JSON.patch.json** in the context menu.
 
 With this conversion, our patch will update the starting package to include our new outfit token, so when you deploy and run the game offline you will have the suit in your inventory.
 
 ### Manifest localization
 
-Our new suit needs texts of its own. Those go in the manifest, so open the manifest again.
+Our new suit needs text of its own. Those go in the manifest, so open the manifest again.
 
-:::tip Intellisense
+:::tip IntelliSense
 
-It's our old friend Intellisense! That's right, **CTRL + Space** is available for the manifest as well, thanks to the `"$schema"` key at the top of the file. Use it for assistance if you're unsure what a key is called.
+**CTRL + Space** is available for the manifest as well, thanks to the in-built schema. Use it for assistance if you're unsure what options you have.
 
 :::
 
@@ -566,8 +621,8 @@ Your resulting manifest should look something like this. **Note that your** `loc
     "name": "Street Smart",
     "description": "A Street Smart outfit for 47.",
     "authors": ["My Name"],
-    "version": "1.0.0",
-    "frameworkVersion": "3.0.2",
+    "version": "0.1.0",
+    "frameworkVersion": "3.0.0",
     "url": null,
     "conditions": { "supportedGames": ["h3"] },
     "data": {
@@ -646,7 +701,7 @@ We will be using the same entities as we specified in the albedo lerp for this o
 
 ![Supplying the Lerp bumpmap entity](/img/suitmodding/newoutfit/lerp_bumpmap.png)
 
-Finally we need to hook up the specular and roughness values. You'll notice we have two lerps for this, one for fabrics and one for other. This is because things made of fabric use `ConstantVector1D_14_Value` for minimum specular roughness, and other things, like shoes, use `ConstantVector1D_04_Value`.
+Finally we need to hook up the specular and roughness values. You'll notice we have two lerps for this, one for fabrics and one for other. This is because materials using the `basic_fabric` material class use `ConstantVector1D_14_Value` for minimum specular roughness. Other things using the `basic` material class like shoes, use `ConstantVector1D_04_Value`.
 
 Click `Lerp roughness fabric`. The same deal here, put in `hat_beanie_cuffed`, `Jacket_Bomber_Open`, `Pants_Jeans_Skinny`, and `TShirt_CrewNeck_Cut_Jacket` in the `ConstantVector1D_14_Value` array.
 
@@ -670,7 +725,11 @@ If you find that the effect is *way* too dramatic, you can experiment by tweakin
 
 ### Final Tips
 
-You can use the [Outfit Helper](https://www.nexusmods.com/hitman3/mods/893) mod in conjunction with the [ZHMModSDK](https://github.com/OrfeasZ/ZHMModSDK)'s Editor to tweak material values directly in-engine to see their effects. This will help you determine the best material values for your outfit, including lerp values!
+We recommend using the [ZHMModSDK](https://github.com/OrfeasZ/ZHMModSDK)'s Editor to tweak material values directly in-engine to see their effects. This will help you determine the best material values for your outfit, including lerp values.
+
+With the editor open, click the **hammer and wrench** button to re-build the entity tree. When the tree is built, click on 47 to select him in the tree. Expand 47's entity and find the `OUTFIT` entity therein.
+
+You can now tweak all values in the outfit as you like to see their effects, or even position bone attached models like the beanie. If you have GlacierKit open, with the outfit template opened, any changes you make in the editor is synchronized to GlacierKit.
 
 ## Finished Project Repository
 
