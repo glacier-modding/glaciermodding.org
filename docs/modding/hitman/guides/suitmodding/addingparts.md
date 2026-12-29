@@ -14,7 +14,7 @@ For this tutorial, we will go over patching new parts to an outfit, like a hat o
 
 Before continuing, please make sure you have all the tools in the [requirements](.) section. Ideally, you should get your feet wet with [basic retexturing](basicretexture.md) first to acclimate yourself to these tools.
 
-And make sure you have enabled the **developer mode** in Simple Mod Framework. To do this, open Simple Mod Framework, click **More information**, and then **Enable developer mode**. This will come with a few benefits, such as being able to edit the mod manifest directly in SMF, and access to SMF's internal documentation. You can consult the docs by clicking the book icon on the left in SMF.
+And make sure you have enabled the **developer mode** in Simple Mod Framework. To do this, open Simple Mod Framework, go to the **Settings** page, and turn on **Enable mod developer mode**. This will come with a few benefits, such as being able to edit the mod manifest directly in SMF.
 
 ## Find a Suit to Modify
 
@@ -30,9 +30,9 @@ However, that is a little advanced for your first time, so for this tutorial, we
 
 ## Open the Source Outfit
 
-Firstly let's set up our project. We have already explained how to set up a mod project in the [previous chapter](basicretexture.md), but we will reiterate it here to make sure it sticks. Navigate to your Simple Mod Framework folder and open the `Mods` folder. Create a new folder in here called **MyName.AbsoSuitGlasses**. *(Good convention suggests that you name your mod folders with your username, a period, and the mod's name, no spaces.)* Go into this folder and create a folder called **content**. In the content folder, create a new folder called **chunk0**. All the game's assets are segmented into chunks, it's not important to know right now but if you are curious you can [see this article](/docs/modding/hitman/guides/locating_locations.md).
+Firstly let's set up our project. We have already explained how to set up a mod project in the [previous chapter](basicretexture.md), but we will reiterate it here to make sure it sticks. Navigate to your Simple Mod Framework folder and open the `Mods` folder. Create a new folder in here called **MyName.AbsoSuitGlasses**. *(The folder must have the same name as the mod's ID, which is your username, a period, and the mod's name, no spaces.)* Go into this folder and create a folder called **content**.
 
-To recap, that folder structure is MyName.AbsoSuitGlasses ➡ content ➡ chunk0.
+To recap, that folder structure is MyName.AbsoSuitGlasses ➡ content.
 
 With GlacierKit started, we will need to select this mod folder. Click the big button labeled **Select a project**. Navigate to the **MyName.AbsoSuitGlasses** folder you just made and select it.
 
@@ -50,8 +50,8 @@ In the tree, expand the parent entity named `OUTFIT_Agent47_Sapienza_HeroA_V0`. 
         "m_pMeshResource": {
             "type": "ZRuntimeResourceID",
             "value": {
-                "resource": "[assembly:/_pro/characters/assets/hero/agent47/geometry/male_reg_agent47_sapienza.wl2?/glasses.weightedprim](bodypart).pc_weightedprim",
-                "flag": "5F"
+                "id": "[assembly:/_pro/characters/assets/hero/agent47/geometry/male_reg_agent47_sapienza.wl2?/glasses.weightedprim](bodypart).pc_weightedprim",
+                "type": "normal"
             }
         },
         "m_IsHiddenInVR": {
@@ -64,7 +64,7 @@ In the tree, expand the parent entity named `OUTFIT_Agent47_Sapienza_HeroA_V0`. 
 
 As you can see, this is a very simple and straight-forward entity called a *zbodypartentity*. All it does is make sure a model follows a skeleton rig, the rig being defined in the outfit itself.
 
-It has only two properties. `m_IsHiddenInVR` is self-explanatory; VR users shouldn't see the glasses in front of their face. `m_pMeshResource` dictates what model the bodypart entity should use, which in this case is the Italian Suit's aviator sunglasses. By editing the `resource` parameter, you can use any `PRIM` as a body part as long as it's rigged to a skeleton. We can tell by the ending `.pc_weightedprim` that this is a model rigged to a skeleton, or *weighted*.
+It has only two properties. `m_IsHiddenInVR` is self-explanatory; VR users shouldn't see the glasses in front of their face. `m_pMeshResource` dictates what model the bodypart entity should use, which in this case is the Italian Suit's aviator sunglasses. By editing the `id` parameter, you can use any `PRIM` as a body part as long as it's rigged to a skeleton. We can tell by the ending `.pc_weightedprim` that this is a model rigged to a skeleton, or *weighted*.
 
 Nice, this is what we're looking for.
 
@@ -80,7 +80,7 @@ There is one final step before we're done. The root entity has an array of body 
 
 Right-click Part_Glasses and click **Copy ID**. Now, click the root entity `OUTFIT_Agent47_Absolution_Gloves_HeroA_V0` and scroll down until you find `m_aBodyParts`. Here, you will find all the body part pieces the outfit is made of. 47's head, hands, jacket, pants, shoes, etc. Add a comma to the last body part, press enter to make a new line, and paste in the ID of the Part_Glasses entity that you just copied. Make sure it's enclosed in quotes like all the others. Finally, ensure it says _Valid entity_ just above the editing panel and not _Invalid entity_.
 
-Now that the sunglasses body part is in the array, click the diskette save button on the Absolution suit entity's tab. Navigate to your **content** and then **chunk0** folder. Name the file `absolution_glasses` and save it.
+Now that the sunglasses body part is in the array, click the diskette save button on the Absolution suit entity's tab. Navigate to your **content** folder. Name the file `absolution_glasses` and save it.
 
 ## Make Our SMF Mod
 
@@ -90,14 +90,18 @@ Paste the following info into it. If GlacierKit asks for permission to access yo
 
 ```json
 {
-    "$schema": "https://raw.githubusercontent.com/atampy25/simple-mod-framework/main/Mod%20Manager/src/lib/manifest-schema.json",
+    "$schema": "https://raw.githubusercontent.com/hitman-rs/simple-mod-framework/main/docs/.gitbook/assets/manifest-schema.json",
     "id": "MyName.AbsoSuitGlasses",
     "name": "Absolution Suit with Glasses",
     "description": "Makes the Absolution Suit much cooler.",
     "authors": ["My Name"],
-    "frameworkVersion": "2.33.27",
     "version": "1.0.0",
-    "contentFolders": ["content"]
+    "frameworkVersion": "3.0.2",
+    "url": null,
+    "conditions": { "supportedGames": ["h3"] },
+    "data": {
+        "contentFolders": ["content"]
+    }
 }
 ```
 
@@ -107,7 +111,9 @@ If you edit the manifest with GlacierKit or Visual Studio Code, they will use th
 
 :::
 
-`frameworkVersion` is the version of the framework you are currently using. At the time of writing, the latest version is 2.33.27.
+`frameworkVersion` is the version of the framework you are currently using. At the time of writing, the latest version is 3.0.2. A mod can't be used with an older version than this.
+
+`url` is where the mod can be downloaded, which SMF uses to look for updates. Keep it `null` until you have released the mod.
 
 `contentFolders` in the manifest tells Simple Mod Framework what folders will be used for mod content.
 
@@ -116,13 +122,12 @@ When all is said and done, this should be the tree structure of your mod:
 ```
 📁MyName.AbsoSuitGlasses
 ├── 📁content
-│   └── 📁chunk0
-│       └── absolution_glasses.entity.patch.json
+│   └── absolution_glasses.entity.patch.json
 ├── manifest.json
 └── project.json
 ```
 
-That's all we need. Next, start Simple Mod Framework and click **Enable/disable mods**. From there, you'll want to find your mod in the list under Available mods and click **Enable**, then **Apply**, and watch it work for a minute. When it's done, close Simple Mod Framework and start up the game.
+That's all we need. Next, start Simple Mod Framework and go to the **Mods** page. From there, you'll want to find your mod in the list under Available Mods and click **Enable**, then **Apply Mods**, and watch it work for a moment. When it says **Deployment successful**, start up the game.
 
 Go into pre-planning at any level you like and choose the Absolution Suit with Gloves. Finally, start the level, and if you did everything right, the fruits of your labor should be before your eyes!
 
@@ -140,20 +145,13 @@ In seasons 2 and 3 of Hitman, IO switched to a more templated model of building 
 
 It is also worth mentioning that seasons 2 and 3 have a different skeleton compared to season 1. So, introducing models from season 1 to an outfit built on a season 2 or 3 skeleton, or vice versa, will look completely bizarre and broken. There are ways to get around that by converting the model to a new skeleton with [Rebone](/docs/modding/hitman/tools/rebone.md), but that is for advanced users.
 
-And one final note on models and templates: any body parts that you put into your outfit **must be in chunk0** or the game will experience crashes. You can read more about how partitions work [here](/docs/modding/hitman/guides/locating_locations.md), but the gist of it is that anything you can wear in a starter suit needs to be in chunk0 for the game to be able to use it on all maps. If you find a model that you really, really want to use for an outfit that just isn't in chunk0, there's still hope. You simply need to add a `dependencies` key to your manifest that tells SMF to move that file to chunk0 when you apply the mod. You just need to add all the hashes you want to move, like this:
+And one final note on models and templates: you can use any that the game has, from any level. The game's files are split in [partitions](/docs/modding/hitman/guides/locating_locations.md), and a starter suit normally only has access to those that are always loaded, but Simple Mod Framework makes sure that everything your outfit uses is loaded with it. The one exception are files that IOI have deleted in an update of the game. To use one of those, add it to `restoreResources` in the `data` of your manifest:
 
 ```json
-{
-    "$schema": "https://raw.githubusercontent.com/atampy25/simple-mod-framework/main/Mod%20Manager/src/lib/manifest-schema.json",
-    "id": "MyName.AbsoSuitGlasses",
-    "name": "Absolution Suit with Glasses",
-    "description": "Makes the Absolution Suit much cooler.",
-    "authors": ["My Name"],
-    "frameworkVersion": "2.33.27",
-    "version": "1.0.0",
-    "contentFolders": ["content"],
-    "dependencies": ["0049F083DC18CC1F", "00087BEFE0EFFF66"] // <----- Right here!
-}
+    "data": {
+        "contentFolders": ["content"],
+        "restoreResources": ["0049F083DC18CC1F"]
+    }
 ```
 
-Dependencies is an array, so it can take more than one entry.
+It is an array, so it can take more than one entry, and each can be a hash or a path.

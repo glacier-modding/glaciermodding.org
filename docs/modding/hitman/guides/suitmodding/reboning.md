@@ -21,7 +21,7 @@ First we need 3 things:
 
 ### The mesh
 
-In this example we will be using a Season 1 model, Ezra Berg's shirt. Open GlacierKit and search the game files for `[assembly:/_pro/characters/assets/individuals/colorado/ezraberg/geometry/male_reg_ezraberg.wl2?/shirt.weightedprim](bodypart).pc_weightedprim` to find it. Extract the weightedprim somewhere you can find it, ideally in the same folder as Rebone.
+In this example we will be using a Season 1 model, Ezra Berg's shirt. Open GlacierKit and search the game files for `[assembly:/_pro/characters/assets/individuals/colorado/ezraberg/geometry/male_reg_ezraberg.wl2?/shirt.weightedprim](bodypart).pc_weightedprim` to find it. Extract the weightedprim with **Extract as file** somewhere you can find it, ideally in the same folder as Rebone. GlacierKit also saves a `.metadata.json` file next to it, which we will need later.
 
 ### The original bonerig
 
@@ -47,8 +47,14 @@ Go into GlacierKit's text tools and input `[assembly:/_pro/characters/assets/ind
 
 Back to Rebone, and select output PRIM file. Enter `00C0C7BF8B19456A.PRIM` in the file save dialog. Now click the **Rebone!** button.
 
-In the Rebone folder you have your new `00C0C7BF8B19456A.PRIM` file along with its meta file. You can now copy this over to your mod content folder to use it.
+In the Rebone folder you have your new `00C0C7BF8B19456A.PRIM` file. A mesh also needs a `.metadata.json` file, which tells the game which rig and materials it uses. We can make it from the one of the original shirt:
+
+1. Copy `00B618F2DCD237B2.PRIM.metadata.json` and call the copy `00C0C7BF8B19456A.PRIM.metadata.json`.
+2. Open the copy in a text editor. Change the `id` at the top to our new path, `[assembly:/_pro/characters/assets/individuals/colorado/ezraberg/geometry/male_reg_ezraberg.wl2?/shirt_s3.weightedprim](bodypart).pc_weightedprim`.
+3. Under `references`, find the original bonerig, which ends in `.pc_bonerig`, and replace it with the path of the new bonerig. Keep the order of the references, as the mesh refers to them by number.
+
+Rebone may also make a `.meta` file. That is for older tools, so you can delete it. Now copy `00C0C7BF8B19456A.PRIM` and `00C0C7BF8B19456A.PRIM.metadata.json` over to your mod content folder to use them.
 
 ![47 modeling his beautiful new flannel shirt](/img/suitmodding/reboning/pretty.jpg)
 
-You should go back to GlacierKit and add this new mesh path to your project so you can find it later. Open the **Settings** tab. Under custom paths click **Add an entry**, paste in `[assembly:/_pro/characters/assets/individuals/colorado/ezraberg/geometry/male_reg_ezraberg.wl2?/shirt_s3.weightedprim](bodypart).pc_weightedprim` and click **Continue** to save it.
+In your outfit, use the new path in the `m_pMeshResource` of the shirt.

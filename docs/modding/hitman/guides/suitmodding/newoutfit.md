@@ -105,7 +105,7 @@ Everything click so far? If not, don't worry, you should get the hang of things 
 
 Let's begin by making our mod folder and selecting it with GlacierKit.
 
-Go into `/Simple Mod Framework/mods/` and create a new folder. Name it `MyName.StreetSmart`. Enter the folder and make two folders: `content` and `blobs`. Enter the `content` folder and make a `chunk0` subfolder.
+Go into the `Mods` folder of Simple Mod Framework and create a new folder. Name it `MyName.StreetSmart`. Enter the folder and make two folders: `content` and `blobs`.
 
 In the `blobs` folder make a subfolder called `images`, and in that folder make a subfolder called `unlockables_override`.
 
@@ -117,10 +117,9 @@ This should be the structure of your mod:
 │   └── 📁images
 │       └── 📁unlockables_override
 └── 📁content
-    └── 📁chunk0
 ```
 
-Now that the folder hierarchy is set up, select the `MyName.StreetSmart` folder in GlacierKit by clicking **Select a project** and navigating to the `/Simple Mod Framework/mods/` folder.
+Now that the folder hierarchy is set up, select the `MyName.StreetSmart` folder in GlacierKit by clicking **Select a project** and navigating to the `Mods` folder of Simple Mod Framework.
 
 Right click the **MyName.StreetSmart** folder and click **New File**. Call it **manifest.json** and hit enter. Click the file to open it.
 
@@ -128,15 +127,19 @@ Feel free to paste the following into your manifest to get started.
 
 ```json
 {
-    "$schema": "https://raw.githubusercontent.com/atampy25/simple-mod-framework/main/Mod%20Manager/src/lib/manifest-schema.json",
+    "$schema": "https://raw.githubusercontent.com/hitman-rs/simple-mod-framework/main/docs/.gitbook/assets/manifest-schema.json",
     "id": "MyName.StreetSmart",
     "name": "Street Smart",
     "description": "A Street Smart outfit for 47.",
     "authors": ["My Name"],
-    "frameworkVersion": "2.33.27",
     "version": "1.0.0",
-    "contentFolders": ["content"],
-    "blobsFolders": ["blobs"]
+    "frameworkVersion": "3.0.2",
+    "url": null,
+    "conditions": { "supportedGames": ["h3"] },
+    "data": {
+        "contentFolders": ["content"],
+        "blobFolders": ["blobs"]
+    }
 }
 ```
 
@@ -152,19 +155,19 @@ With the entity now open, first go into the **Metadata** tab. We should make up 
 
 If you go back to the other tab, the resource overview for the signature suit charset's factory, we see its path is `[assembly:/_pro/characters/templates/hero/agent47/agent47_outfits.template?/charset_agent47_signaturesuit.entitytemplate].pc_entitytype`. Let's copy this and use it to derive a path for ourselves by simply changing `signaturesuit` to `street_smart`, which is the name of our suit.
 
-When we enter `[assembly:/_pro/characters/templates/hero/agent47/agent47_outfits.template?/charset_agent47_street_smart.entitytemplate].pc_entitytype` into the factory hash field and press enter, GlacierKit will automatically hash the path, and save the path into our project so we can find it later. Let's do the same for the blueprint hash field. The path is the same, but change the ending filetype `.pc_entitytype` to `.pc_entityblueprint`.
+When we enter `[assembly:/_pro/characters/templates/hero/agent47/agent47_outfits.template?/charset_agent47_street_smart.entitytemplate].pc_entitytype` into the **Factory** field and press enter, that is the path of our charset. Let's do the same for the **Blueprint** field. The path is the same, but change the ending filetype `.pc_entitytype` to `.pc_entityblueprint`.
 
-![Entering new paths hashes them automatically in GlacierKit](/img/suitmodding/newoutfit/charset_paths.png)
+![Entering new paths in GlacierKit](/img/suitmodding/newoutfit/charset_paths.png)
 
 Now we go back to the **Tree** tab. Let's click the root entity, `CHARSET_Agent47_SignatureSuit` and change its name to `CHARSET_Agent47_Street_Smart`.
 
 If you expand the Actor, HeroA and Nude folders you can see there is one entry in each. Computers begin counting at zero, so they're all called variation 0. You may notice from examining that only the HeroA variation has an `m_Outfit` property. As we previously explained, this is because NPCs aren't supposed to ever wear this.
 
-Go into the HeroA variation and in the `m_Outfit` property, change the resource path. As it is now, it points to the signature suit outfit entity, whose factory path is `[assembly:/_pro/characters/templates/hero/agent47/agent47_outfits.template?/outfit_agent47_signaturesuit_heroa_v0.entitytemplate].pc_entitytemplate`.
+Go into the HeroA variation and in the `m_Outfit` property, change the path in `id`. As it is now, it points to the signature suit outfit entity, whose factory path is `[assembly:/_pro/characters/templates/hero/agent47/agent47_outfits.template?/outfit_agent47_signaturesuit_heroa_v0.entitytemplate].pc_entitytemplate`.
 
 Let's tweak that path and make it our own - `[assembly:/_pro/characters/templates/hero/agent47/agent47_outfits.template?/outfit_agent47_street_smart_heroa_v0.entitytemplate].pc_entitytemplate`. This is our outfit's factory path. We will be using it again later when making the outfit entity.
 
-For now we can save our changes so click the **Save** button on the charset tab we have open. Navigate to the `/content/chunk0/` path in the mod folder and save the file as `charset_street_smart`.
+For now we can save our changes so click the **Save** button on the charset tab we have open. Navigate to the `content` folder in the mod folder and save the file as `charset_street_smart`.
 
 You can now close the tab and that's our charset done.
 
@@ -184,7 +187,7 @@ As before we should go to the **Metadata** tab and enter new paths. In configuri
 
 Next let's go to the **Tree** view and begin building our outfit. First we can change the root entity name from `OUTFIT_Agent47_SignatureSuit_HeroA_V0` to `OUTFIT_Agent47_Street_Smart_HeroA_V0`.
 
-Let us save here before continuing. Click the **Save** button on the open tab, navigate to the `/content/chunk0/` path in the mod folder and save the file as `outfit_street_smart`.
+Let us save here before continuing. Click the **Save** button on the open tab, navigate to the `content` folder in the mod folder and save the file as `outfit_street_smart`.
 
 At this point, our outfit is just the stock signature suit. So let's clean out all the things we don't need. Right click and delete all parts in the tree aside from 47's head. Your tree ought to look like this.
 
@@ -204,15 +207,9 @@ Click `hat_beanie_cuffed.entitytemplate` under the `male_apparel_headwear_prim.t
 
 ![hat_beanie_cuffed resource overview.](/img/suitmodding/newoutfit/beanie_overview.png)
 
-We see the beanies partition is super (chunk0) which is perfect, it means we won't have to add it to dependencies in our manifest.
+We see the beanie's partition is super (chunk0), which is always loaded. That doesn't matter for our mod though: Simple Mod Framework also makes parts of other partitions available to the outfit, as we mentioned toward the end in the [Patching suits with new parts](addingparts.md) tutorial.
 
-:::caution Chunks
-
-We briefly mentioned this toward the end in the [Patching suits with new parts](addingparts.md) tutorial, but any parts you want to use in an outfit has to be in **chunk0** if it's a starter suit you can wear on any level. Any part that isn't in chunk0 will need to be added to the `dependencies` array in your manifest. Please see [Chunk data](/docs/modding/hitman/guides/locating_locations.md) for more information.
-
-:::
-
-The positioning and scaling for *hats* to look good on 47's head can be very specific, so it would be prudent to copy it from some other *HeroA* outfit. Click **Reverse dependencies** in the beanie's resource overview and you'll see a list of outfits that uses the beanie. Let's click the first HeroA outfit in the list, which happens to be `outfit_flamingo_worker_journalist_m_heroa_v4`. Open this outfit in the editor.
+The positioning and scaling for *hats* to look good on 47's head can be very specific, so it would be prudent to copy it from some other *HeroA* outfit. Click **Reverse references** in the beanie's resource overview and you'll see a list of outfits that uses the beanie. Let's click the first HeroA outfit in the list, which happens to be `outfit_flamingo_worker_journalist_m_heroa_v4`. Open this outfit in the editor.
 
 Expand the `Head_Attacher` entity, there's our beanie. We don't want the headphones though, so right click them and delete them.
 
@@ -242,7 +239,7 @@ That's all we need to do for the hat. Save your changes and let's look for a jac
 
 Back to the game content tab, again with the filter on **Templates**, search for `jacket_bomber`. You will get quite a few results here, but like before we want to focus on the `assembly:/_pro/characters/templates/_part_library/male_apparel` folders. You can close any other folders you find.
 
-Click `jacket_bomber_open.entitytemplate` under the `male_reg_apparel_torso_l02.template?` folder under `male_apparel`. This one is also in chunk0, great!
+Click `jacket_bomber_open.entitytemplate` under the `male_reg_apparel_torso_l02.template?` folder under `male_apparel`.
 
 Again go into **Reverse references** to see the outfits that make use of the template. Let's click `outfit_raccoon_civilian_bankcustomer_m_actor_v8.entitytemplate` and open that outfit in the editor.
 
@@ -324,15 +321,13 @@ Let's move on to `m_eOutfitAICategory`. Let's remove the current value and use I
 
 And now finally, it's time to change what charset the globaldata entry points to. Go into the subentity `CHARSET_Agent47_Global_Hero_BlackSpecialSuit` in the tree. We will need to replace the factory and blueprint paths with our own charset that we made up earlier.
 
-If you need to find your paths again, click Settings in GlacierKit and you will find them under the header **Custom paths**.
-
-![The project paths in GlacierKit settings.](/img/suitmodding/newoutfit/project_paths.png)
+If you need to find your paths again, open `charset_street_smart.entity.json` in the **Files** tab and look in its **Metadata** tab.
 
 You will need to copy your charset factory path and blueprint path and replace the corresponding factory and blueprint in this entity. It should look like this when you've done it.
 
 ![The factory and blueprint replaced for the charset.](/img/suitmodding/newoutfit/charset_replacement.png)
 
-Our work in globaldata is now finished, so click the **Save** button on the tab we have open. Navigate to the `/content/chunk0/` path in the mod folder and save the file as `street_smart_replace_black_streak`.
+Our work in globaldata is now finished, so click the **Save** button on the tab we have open. Navigate to the `content` folder in the mod folder and save the file as `street_smart_replace_black_streak`.
 
 Strictly speaking, ***this is all you need for your mod to be functional.*** If you deploy your mod now, go into a level and pick The Black Streak, you will be using the modded outfit we built. These next finalizing steps will be all about tweaking the inventory image, name and description of The Black Streak so it makes it clear to the user that this outfit is modded.
 
@@ -346,61 +341,60 @@ Under the **Unmodified** header, search for BlackSpecialSuit. Click it in the li
 
 Here you will see the `Image` path is `"images/unlockables_override/47_Outfits_BlackSpecialSuit.jpg"`. In the game content tab, search for `47_Outfits_BlackSpecialSuit.jpg`. Under the `assembly:/_pro/online/default/cloudstorage/resources/images/unlockables_override/` folders you will find the image, click it to open.
 
-In the overview click **Extract image**. Navigate to `blobs/images/unlockables_override` in your mod folder. Save the file as `47_Outfits_BlackSpecialSuit`. Note that it will be saved as a PNG file, you will have to convert this PNG file to a JPG, and you should edit it in some way to reflect the new outfit you have made. We will not be covering creative editing in this tutorial. A tip from the author though, is take the outfit into the shortcut stairway room in Dubai, because it has neutral lighting, take an angled front-on screenshot with freecam, preferably with NVIDIA Ansel if you can, and painstakingly edit it onto an existing unlockables_override image in Photoshop.
+In the overview click **Extract as JPEG**. Navigate to `blobs/images/unlockables_override` in your mod folder. Save the file as `47_Outfits_BlackSpecialSuit.jpg`. You should edit it in some way to reflect the new outfit you have made. We will not be covering creative editing in this tutorial. A tip from the author though, is take the outfit into the shortcut stairway room in Dubai, because it has neutral lighting, take an angled front-on screenshot with freecam, preferably with NVIDIA Ansel if you can, and painstakingly edit it onto an existing unlockables_override image in Photoshop.
 
-Or if you like, you can right click and save the following prepared image. Just save it into the `blobs/images/unlockables_override` folder in your mod and delete the PNG you extracted. You're welcome.
+Or if you like, you can right click and save the following prepared image. Just save it into the `blobs/images/unlockables_override` folder in your mod in place of the one you extracted. You're welcome.
 
 ![47_Outfits_BlackSpecialSuit.jpg](/img/suitmodding/newoutfit/47_Outfits_BlackSpecialSuit.jpg)
 
 ### Localization strings
 
-Overriding localization strings is done in the manifest. Let's prepare our manifest now.
+To change text that the game already has, a mod has a **localisation patch**: a file that says which text list to change, and the new texts. Let's make one now.
+
+First we need to know which text list has the texts of The Black Streak. Go to the game content tab and search for `BlackSpecialSuit`. Under the localization folder you can find two `.sweetline` files for BlackSpecialSuit, one for the name and one for the description. Click either of them, doesn't matter.
+
+In the asset overview, click the only reference, the `LOCR` file. Its hash is `004B8C5124A49543`. This is our text list.
+
+In the `LOCR` file's overview, click in the Preview textbox and press **CTRL + F** to open the search bar. Search for `BlackSpecialSuit`.
+
+![LOCR file search results.](/img/suitmodding/newoutfit/locr_search.png)
+
+There is the name and the description lines. Copy the whole keys of both.
 
 Go to the project files tab in GlacierKit.
 
 ![The project files tab.](/img/suitmodding/newoutfit/project_files.png)
 
-
 :::info JavaScript Object Notation
 
-The manifest is a **JSON**-file, and is structured with **J**ava**S**cript **O**bject **N**otation. We will be using terms such as `object`, `keys` and `values`. If you are completely unfamiliar, it may be best to read a [crash course](https://www.freecodecamp.org/news/what-is-json-a-json-file-example/) on JSON. JSON is used everywhere in GlacierKit either way so it is good to know.
+The files of a mod are **JSON**-files, and are structured with **J**ava**S**cript **O**bject **N**otation. We will be using terms such as `object`, `keys` and `values`. If you are completely unfamiliar, it may be best to read a [crash course](https://www.freecodecamp.org/news/what-is-json-a-json-file-example/) on JSON. JSON is used everywhere in GlacierKit either way so it is good to know.
 
 :::
 
-Open the manifest.json file, and add a comma after the last property (blobsFolders). Hit enter to make a new line and add a double quote, the editor will automatically it a pair of double quotes.
+Right click the `content` folder, click **New File**, and call it `black_streak_name.localisation.patch.json`. Open it and paste this:
 
-![Intellisense is available for the manifest too!](/img/suitmodding/newoutfit/intellisense_manifest.png)
+```json
+{
+    "id": "004B8C5124A49543",
+    "lines": {
+        "[KEY OF THE NAME]": {
+            "english": "Street Smart Suit"
+        },
+        "[KEY OF THE DESCRIPTION]": {
+            "english": "A comfortable and savvy suit for when you're out on the town."
+        }
+    }
+}
+```
 
-Hey, look at that! It's our old friend Intellisense! That's right, it's available for the manifest as well, thanks to the `"$schema"` key at the top of the file. This will help. Choose the `localisationOverrides` property. Inside this new property, make a new object which you can call `Placeholder` for now. And inside Placeholder, make a new object called `english`.
+Replace `[KEY OF THE NAME]` with the key of the name you copied, `CHAR_GLOBAL_HERO_BLACKSPECIALSUIT_M_PRO183133_NAME_A9374970-9A06-4469-993A-329FCB4DEBB4`, and `[KEY OF THE DESCRIPTION]` with the key of the description.
 
-Inside the `english` object, make two keys, called 1 and 2 respectively. In the value for 1 you can write `"Street Smart Suit"`. In the value for 2 you can write a description of the suit, such as `"A comfortable and savvy suit for when you're out on the town."`
-
-Your manifest should look like this when you've done this.
-
-![The manifest updated with localizationOverrides.](/img/suitmodding/newoutfit/localizationOverrides.png)
-
-If we deploy now this will not work, we need to supply some IDs in the manifest to make these replacements. Go to the game content tab and search for `BlackSpecialSuit`. Under the localization folder you can find two `.sweetline` files for BlackSpecialSuit, one for the name and one for the description. Click either of them, doesn't matter.
-
-In the asset overview, click the only dependency, the `LOCR` file (004B8C5124A49543). Copy this hash, and replace `Placeholder` in your manifest with `004B8C5124A49543`.
-
-Going back to the `LOCR` file's overview, click in the Preview textbox and press **CTRL + F** to open the search bar. Search for `BlackSpecialSuit`.
-
-![LOCR file search results.](/img/suitmodding/newoutfit/locr_search.png)
-
-There is the name and the description lines. But we actually can't use these as-is, we will need to hash them. First copy the whole name key, `CHAR_GLOBAL_HERO_BLACKSPECIALSUIT_M_PRO183133_NAME_A9374970-9A06-4469-993A-329FCB4DEBB4`. Open the GlacierKit text tools on the left, and in the **Localisation hash calculator**, paste the line into the text box. Copy the decimal that you get as a result. Take this to your manifest, and replace `"1"` under `localizationOverrides` with this number.
-
-Now repeat this process for the description line, replacing `"2"` with the localization decimal hash you generate in GlacierKit.
-
-When you are done, your manifest should look like this:
-
-![Manifest prepared for action.](/img/suitmodding/newoutfit/manifest_done.png)
-
-Save your manifest. Why don't we try deploying the mod in SMF and booting up the game? Give it a try, and if you've done everything right so far, your results should speak for themselves!
+Save the file. Why don't we try deploying the mod in SMF and booting up the game? Give it a try, and if you've done everything right so far, your results should speak for themselves!
 
 ![The new inventory image, name and description.](/img/suitmodding/newoutfit/finished_01.jpg)
 ![Wearing the finished outfit.](/img/suitmodding/newoutfit/finished_02.jpg)
 
-For completion's sake, in your manifest, you should probably not stop with just English localization. If you have the means, you should translate to as many languages as you can. Intellisense will tell you which languages are valid. The more translations you provide, the bigger the potential audience of your mod, which is always cool.
+For completion's sake, you should probably not stop with just English localization. If you have the means, you should translate to as many languages as you can. Add them next to `english`, for instance `"french": "..."`. SMF's documentation has the [list of languages](https://simple-mod-framework.gitbook.io/docs/manifest-format#uitext). The more translations you provide, the bigger the potential audience of your mod, which is always cool.
 
 ## Extra Credit: Peacock Addon
 
@@ -413,7 +407,7 @@ The worst of the work is already done, the only things we have to do for Peacock
 3. Add our suit to globaldata with a patch
 4. Add localization lines to the manifest
 
-So let us do this now! First, in your mod files, under `content/chunk0`, delete the `street_smart_replace_black_streak.entity.patch.json` file. We won't need it.
+So let us do this now! First, in your mod files, under `content`, delete the `street_smart_replace_black_streak.entity.patch.json` and `black_streak_name.localisation.patch.json` files. We won't need them.
 
 ### Repository entry
 
@@ -439,7 +433,7 @@ Under **Modified** click the *New item* button. A new Unknown entry has been cre
 }
 ```
 
-When writing your own just stick to naming the values something that makes sense to you. We will be using the Name and Description in our manifest later to make localized lines. You can save your changes under `content/chunk0`, name the file `street_smart` and it will be saved as `street_smart.repository.json`.
+When writing your own just stick to naming the values something that makes sense to you. We will be using the Name and Description in our manifest later to make localized lines. You can save your changes under `content`, name the file `street_smart` and it will be saved as `street_smart.repository.json`.
 
 You can now go into your blobs folder in your mod and rename the `47_Outfits_BlackSpecialSuit.jpg` file to `47_Outfits_street_smart.jpg`.
 
@@ -463,11 +457,8 @@ You can even write in your own subtype and the game with handle that just fine. 
 
 ```json
 "localisation": {
-	"english": {
-		"UI_ITEM_SUBTYPE_GROOVY": "Groovy suit",
-		"UI_ITEM_SUBTYPE_IN_PLURAL_GROOVY": "Groovy suits"
-	},
-	(more languages here...)
+	"UI_ITEM_SUBTYPE_GROOVY": { "english": "Groovy suit" },
+	"UI_ITEM_SUBTYPE_IN_PLURAL_GROOVY": { "english": "Groovy suits" }
 }
 ```
 
@@ -481,7 +472,7 @@ Finally it will look something like this. Note: **do not use the same** `Reposit
 
 ![Unlockables entry.](/img/suitmodding/newoutfit/unlockables_entry.png)
 
-Save the unlockables entry to your `content/chunk0` folder, name the file `street_smart` and it will be saved as `street_smart.unlockables.json`.
+Save the unlockables entry to your `content` folder, name the file `street_smart` and it will be saved as `street_smart.unlockables.json`.
 
 ### Globaldata entry
 
@@ -505,7 +496,7 @@ Change `m_sTitle` to `Street Smart`.
 
 Like last time change `m_eOutfitAICategory` to `OAC_Fallback`.
 
-Now navigate into the charset entity. Change the entity name from `CHARSET_Agent47_SignatureSuit` to `CHARSET_Agent47_Street_Smart`, and change the factory and blueprint paths to your custom charset paths. Remember that you can find your saved custom paths in the Settings screen in GlacierKit!
+Now navigate into the charset entity. Change the entity name from `CHARSET_Agent47_SignatureSuit` to `CHARSET_Agent47_Street_Smart`, and change the factory and blueprint paths to your custom charset paths. Remember that you can find them in the **Metadata** tab of `charset_street_smart.entity.json`!
 
 Go back to the `CHAR_Global_Hero_Street_Smart_M` entity. We still have two properties to change which is `m_rNameTextResource` and `m_rDescriptionTextResource`. As you've probably gathered these are the paths for the name and description `LINE`s. We can use these to make up our own paths again. These are the paths for the name and description of the signature suit:
 
@@ -524,13 +515,9 @@ With that in mind, our paths basically write themselves. In my case they would b
 
 Again, when you are coming up with your own paths you should use the randomly generated GUID you got when you made the repository entry.
 
-You should save these paths in your project in GlacierKit. Click Settings, and under **Custom paths** click *Add an entry*, save both the name and description paths so you can get to them easily later.
+Fill in these paths in `m_rNameTextResource` and `m_rDescriptionTextResource` respectively. We will need them again in the manifest.
 
-Fill in these paths in `m_rNameTextResource` and `m_rDescriptionTextResource` respectively.
-
-Save your globaldata changes to `content/chunk0`. Call it `street_smart_globaldata`.
-
-At this point you can delete the old globaldata patch `street_smart_globaldata.entity.patch.json` from your project.
+Save your globaldata changes to `content`. Call it `street_smart_globaldata`.
 
 So we've added the suit to the repository, unlockables, and globaldata. When you run Peacock and the game, you will find the suit in your inventory, under the subtype you specified.
 
@@ -546,9 +533,9 @@ You will notice you have two editors. The one on the left is before your changes
 
 ![The starting package with our new token added to it.](/img/suitmodding/newoutfit/starting_package.png)
 
-Save this patch to your mod folder under `content/chunk0`. Name it `unlockables_street_smart`.
+Save this patch to your mod folder under `content`. Name it `unlockables_street_smart`.
 
-Now go into your mod files in GlacierKit. Under `content/chunk0`, right click the `unlockables_street_smart.unlockables.json` patch we just made, and choose **Convert to JSON.patch.json** in the context menu.
+Now go into your mod files in GlacierKit. Under `content`, right click the `unlockables_street_smart.unlockables.json` patch we just made, and choose **Convert to JSON.patch.json** in the context menu.
 
 We have to convert this patch because otherwise we would replace the starting package entirely, rather than amending our line to it, and that is definitely not something we want to do.
 
@@ -556,45 +543,49 @@ With this conversion, our patch will update the starting package to include our 
 
 ### Manifest localization
 
-Open the manifest again. You can remove the `localisationOverrides` object, since we're not overriding The Black Streak suit anymore.
+Our new suit needs texts of its own. Those go in the manifest, so open the manifest again.
 
-Make an object called `localisedLines`, and another called `localisation`. Use Intellisense for assistance if you're unsure.
+:::tip Intellisense
 
-Under `localisedLines` make two keys, one called `"0"` and another called `"1"`. The values are `"UI_TOKEN_OUTFIT_HERO_STREET_SMART_NAME"` and `"UI_TOKEN_OUTFIT_HERO_STREET_SMART_DESC"` respectively.
+It's our old friend Intellisense! That's right, **CTRL + Space** is available for the manifest as well, thanks to the `"$schema"` key at the top of the file. Use it for assistance if you're unsure what a key is called.
 
-Under `localisation` make an object called `english`. Under `english` make two keys, one called `"UI_TOKEN_OUTFIT_HERO_STREET_SMART_NAME"` and one called `"UI_TOKEN_OUTFIT_HERO_STREET_SMART_DESC"`. The values are `"Street Smart Suit"` and `"A comfortable and savvy suit for when you're out on the town."` respectively.
+:::
 
-Your manifest should look like this:
+Inside `data`, after `blobFolders`, make an object called `localisedLines`, and another called `localisation`.
 
-![The manifest with localised lines.](/img/suitmodding/newoutfit/manifest_localised.png)
+Under `localisedLines` make two keys: the paths of our name and description `LINE`s that we came up with earlier. The values are `"UI_TOKEN_OUTFIT_HERO_STREET_SMART_NAME"` and `"UI_TOKEN_OUTFIT_HERO_STREET_SMART_DESC"` respectively.
 
-Now we need to replace `"0"` and `"1"` with our `LINE`s we came up with earlier. You saved the paths in the GlacierKit settings, right?
+Under `localisation` make two objects, one called `"UI_TOKEN_OUTFIT_HERO_STREET_SMART_NAME"` and one called `"UI_TOKEN_OUTFIT_HERO_STREET_SMART_DESC"`. Each has a key called `english`, with the text as its value.
 
-Copy the path to your name `.sweetline`. Go into GlacierKit's text tools and paste it into the **hash calculator** - *not* the localisation hash calculator. Copy the resulting *Hex*, and replace the `"0"` in the manifest with the resulting hash.
-
-Do the same with the path to your description `.sweetline`, replacing `"1"` in the manifest. Your resulting manifest should look something like this. **Note that your** `localisedLines` **hashes will be different.**
+Your resulting manifest should look something like this. **Note that your** `localisedLines` **paths will be different.**
 
 ```json
 {
-    "$schema": "https://raw.githubusercontent.com/atampy25/simple-mod-framework/main/Mod%20Manager/src/lib/manifest-schema.json",
+    "$schema": "https://raw.githubusercontent.com/hitman-rs/simple-mod-framework/main/docs/.gitbook/assets/manifest-schema.json",
     "id": "MyName.StreetSmart",
     "name": "Street Smart",
     "description": "A Street Smart outfit for 47.",
     "authors": ["My Name"],
-    "frameworkVersion": "2.33.27",
     "version": "1.0.0",
-    "contentFolders": ["content"],
-    "blobsFolders": ["blobs"],
-    "localisedLines": {
-		"00FA39746422A77A": "UI_TOKEN_OUTFIT_HERO_STREET_SMART_NAME",
-		"0094E475D38D6641": "UI_TOKEN_OUTFIT_HERO_STREET_SMART_DESC"
-	},
-	"localisation": {
-		"english": {
-			"UI_TOKEN_OUTFIT_HERO_STREET_SMART_NAME": "Street Smart Suit",
-			"UI_TOKEN_OUTFIT_HERO_STREET_SMART_DESC": "A comfortable and savvy suit for when you're out on the town."
-		}
-	}
+    "frameworkVersion": "3.0.2",
+    "url": null,
+    "conditions": { "supportedGames": ["h3"] },
+    "data": {
+        "contentFolders": ["content"],
+        "blobFolders": ["blobs"],
+        "localisedLines": {
+            "[assembly:/localization/hitman6/conversations/ui/pro/online/repository/outfits_hero.sweetmenutext?/12450eab-18a1-491c-9ae7-7952c7a4332c_hitman6_hero_street_smart_m_name_.sweetline].pc_sweetline": "UI_TOKEN_OUTFIT_HERO_STREET_SMART_NAME",
+            "[assembly:/localization/hitman6/conversations/ui/pro/online/repository/outfits_hero.sweetmenutext?/12450eab-18a1-491c-9ae7-7952c7a4332c_hitman6_hero_street_smart_m_description_.sweetline].pc_sweetline": "UI_TOKEN_OUTFIT_HERO_STREET_SMART_DESC"
+        },
+        "localisation": {
+            "UI_TOKEN_OUTFIT_HERO_STREET_SMART_NAME": {
+                "english": "Street Smart Suit"
+            },
+            "UI_TOKEN_OUTFIT_HERO_STREET_SMART_DESC": {
+                "english": "A comfortable and savvy suit for when you're out on the town."
+            }
+        }
+    }
 }
 ```
 
@@ -620,7 +611,7 @@ Open your outfit file in GlacierKit.
 Copy the following textbox (it is an entity) and paste it into the root `OUTFIT_Agent47_Street_Smart_HeroA_V0` entity by selecting Clipboard and clicking Paste.
 
 ```json
-{"rootEntity":"cafe704aaa4b21c5","data":{"cafe704aaa4b21c5":{"parent":"22ea5f8267450642","name":"FX_Hitman_Wet_Logic_Character","factory":"[assembly:/_pro/effects/templates/water/fx_water_hitman_wet_logic.template?/fx_hitman_wet_logic_character.entitytemplate].pc_entitytype","blueprint":"[assembly:/_pro/effects/templates/water/fx_water_hitman_wet_logic.template?/fx_hitman_wet_logic_character.entitytemplate].pc_entityblueprint","properties":{"HeadMaterialToOverride":{"type":"ZRuntimeResourceID","value":{"resource":"[assembly:/_pro/characters/assets/_sourcefiles/male_reg_heads_unique/materials/male_reg_head_47_s3.mi].pc_mi","flag":"5F"}},"HeadMaterialOverride":{"type":"TArray<SEntityTemplateReference>","value":[],"postInit":true}},"events":{"HitmanWetness":{"T":["cafe7713b2d0cc7f","cafe12a9bd56da15","cafea848f0bc31e6","cafecc20e8c149df","cafe714de5ad0557"]}}},"cafecc20e8c149df":{"parent":"cafe704aaa4b21c5","name":"Lerp roughness fabric","factory":"[modules:/zmathlerp.class].pc_entitytype","blueprint":"[modules:/zmathlerp.class].pc_entityblueprint","properties":{"m_A":{"type":"float32","value":0.0},"m_fT":{"type":"float32","value":0.0},"m_B":{"type":"float32","value":0.4}},"events":{"Lerp":{"ConstantVector1D_14_Value":[]}}},"cafea848f0bc31e6":{"parent":"cafe704aaa4b21c5","name":"Lerp bumpmap","factory":"[modules:/zmathlerp.class].pc_entitytype","blueprint":"[modules:/zmathlerp.class].pc_entityblueprint","properties":{"m_A":{"type":"float32","value":0},"m_fT":{"type":"float32","value":0.0},"m_B":{"type":"float32","value":0.6}},"events":{"Lerp":{"ConstantVector1D_06_Value":[]}}},"cafe714de5ad0557":{"parent":"cafe704aaa4b21c5","name":"Lerp roughness other","factory":"[modules:/zmathlerp.class].pc_entitytype","blueprint":"[modules:/zmathlerp.class].pc_entityblueprint","properties":{"m_A":{"type":"float32","value":0.0},"m_fT":{"type":"float32","value":0.0},"m_B":{"type":"float32","value":0.4}},"events":{"Lerp":{"ConstantVector1D_04_Value":[]}}},"cafe7713b2d0cc7f":{"parent":"cafe704aaa4b21c5","name":"Lerp albedo","factory":"[modules:/zmathlerp.class].pc_entitytype","blueprint":"[modules:/zmathlerp.class].pc_entityblueprint","properties":{"m_A":{"type":"float32","value":0.5},"m_fT":{"type":"float32","value":0.0},"m_B":{"type":"float32","value":0.2}},"events":{"Lerp":{"ConstantVector1D_01_Value":[]}}},"cafe12a9bd56da15":{"parent":"cafe704aaa4b21c5","name":"Lerp jacket albedo","factory":"[modules:/zmathlerp.class].pc_entitytype","blueprint":"[modules:/zmathlerp.class].pc_entityblueprint","properties":{"m_A":{"type":"float32","value":2},"m_fT":{"type":"float32","value":0.0},"m_B":{"type":"float32","value":1}},"events":{"Lerp":{"ConstantVector1D_01_Value":[]}}}}}
+{"rootEntity":"cafe704aaa4b21c5","data":{"cafe704aaa4b21c5":{"parent":"22ea5f8267450642","name":"FX_Hitman_Wet_Logic_Character","factory":"[assembly:/_pro/effects/templates/water/fx_water_hitman_wet_logic.template?/fx_hitman_wet_logic_character.entitytemplate].pc_entitytype","blueprint":"[assembly:/_pro/effects/templates/water/fx_water_hitman_wet_logic.template?/fx_hitman_wet_logic_character.entitytemplate].pc_entityblueprint","properties":{"HeadMaterialToOverride":{"type":"ZRuntimeResourceID","value":{"id":"[assembly:/_pro/characters/assets/_sourcefiles/male_reg_heads_unique/materials/male_reg_head_47_s3.mi].pc_mi","type":"normal"}},"HeadMaterialOverride":{"type":"TArray<SEntityTemplateReference>","value":[],"postInit":true}},"events":{"HitmanWetness":{"T":["cafe7713b2d0cc7f","cafe12a9bd56da15","cafea848f0bc31e6","cafecc20e8c149df","cafe714de5ad0557"]}}},"cafecc20e8c149df":{"parent":"cafe704aaa4b21c5","name":"Lerp roughness fabric","factory":"[modules:/zmathlerp.class].pc_entitytype","blueprint":"[modules:/zmathlerp.class].pc_entityblueprint","properties":{"m_A":{"type":"float32","value":0.0},"m_fT":{"type":"float32","value":0.0},"m_B":{"type":"float32","value":0.4}},"events":{"Lerp":{"ConstantVector1D_14_Value":[]}}},"cafea848f0bc31e6":{"parent":"cafe704aaa4b21c5","name":"Lerp bumpmap","factory":"[modules:/zmathlerp.class].pc_entitytype","blueprint":"[modules:/zmathlerp.class].pc_entityblueprint","properties":{"m_A":{"type":"float32","value":0},"m_fT":{"type":"float32","value":0.0},"m_B":{"type":"float32","value":0.6}},"events":{"Lerp":{"ConstantVector1D_06_Value":[]}}},"cafe714de5ad0557":{"parent":"cafe704aaa4b21c5","name":"Lerp roughness other","factory":"[modules:/zmathlerp.class].pc_entitytype","blueprint":"[modules:/zmathlerp.class].pc_entityblueprint","properties":{"m_A":{"type":"float32","value":0.0},"m_fT":{"type":"float32","value":0.0},"m_B":{"type":"float32","value":0.4}},"events":{"Lerp":{"ConstantVector1D_04_Value":[]}}},"cafe7713b2d0cc7f":{"parent":"cafe704aaa4b21c5","name":"Lerp albedo","factory":"[modules:/zmathlerp.class].pc_entitytype","blueprint":"[modules:/zmathlerp.class].pc_entityblueprint","properties":{"m_A":{"type":"float32","value":0.5},"m_fT":{"type":"float32","value":0.0},"m_B":{"type":"float32","value":0.2}},"events":{"Lerp":{"ConstantVector1D_01_Value":[]}}},"cafe12a9bd56da15":{"parent":"cafe704aaa4b21c5","name":"Lerp jacket albedo","factory":"[modules:/zmathlerp.class].pc_entitytype","blueprint":"[modules:/zmathlerp.class].pc_entityblueprint","properties":{"m_A":{"type":"float32","value":2},"m_fT":{"type":"float32","value":0.0},"m_B":{"type":"float32","value":1}},"events":{"Lerp":{"ConstantVector1D_01_Value":[]}}}}}
 ```
 
 You should now have an `FX_Hitman_Wet_Logic_Character` entity in the tree.

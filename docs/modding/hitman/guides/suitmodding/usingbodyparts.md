@@ -79,18 +79,13 @@ This can happen sometimes. The material entities are only created if IOI themsel
 
 As an example, the Casual Tourist suit uses a pair of boots that do not have a material entity. Look up its material instance `[assembly:/_pro/characters/assets/_apparel/male/volumes_l01/shoes/materials/boots_derby_captoe_roundtip.mi].pc_mi` in GlacierKit and you will find that in the reverse references only the weightedprim can be found.
 
-Not to worry, we can make this material entity ourselves. First, you have to extract your `MATI` as a JSON file. GlacierKit actually cannot be used for this so open RPKG Tool.
+Not to worry, GlacierKit can make this material entity for us.
 
-**Import RPKGs folder** and point it to your **Runtime** folder in your game installation. Search for the material instance under **Search**.
+In the material instance's overview, click **Extract as JSON** and save the file into your mod content folder as `boots_derby_captoe_roundtip.material.json`.
 
-Right click the `MATI` result in the list and click **EXTRACT 00DEDEE95214D232.MATI TO MATERIAL JSON**.
+Now go to the **Files** tab, right click the file and click **Create Material Entity**. GlacierKit makes a new file next to it, `boots_derby_captoe_roundtip.material.entity.json`. This is the material entity, with all the properties of the material and its stock values.
 
-![Extracting a MATI with RPKG Tool.](/img/suitmodding/usingbodyparts/extract_mati.png)
-
-Put this file somewhere you can easily find it. Now go to our [Material Overrides](/material-overrides) tool. Drag and drop your `.material.json` file that you extracted to this window.
-A new material will be generated with proper overrides, and paths for a `MATT` and `MATB`. The new file will be automatically downloaded in your browser.
-
-Put this new `boots_derby_captoe_roundtip.material.json` file into your mod content folder, under the chunk it belongs to, in this case chunk0.
+You can delete `boots_derby_captoe_roundtip.material.json` after this, as we don't change the material itself.
 
 You can now use this new material entity in your outfit. Create a new entity in your tree just like before. We already have the path for this material which is `[assembly:/_pro/characters/assets/_apparel/male/volumes_l01/shoes/materials/boots_derby_captoe_roundtip.mi]`, put `.pc_entitytype` and `.pc_entityblueprint` onto the end of it and that is your factory and blueprint respectively.
 
@@ -100,6 +95,6 @@ This material entity is custom, which means *GlacierKit won't be able to give In
 
 The properties you can use are derived from the material class or `MATE`. Consult the original `MATI` to find the `MATE` which in this instance is `[[assembly:/_pro/characters/materialclasses/basic.materialclass].fx](dx11).pc_mate`.
 
-Consult the reverse references of the `MATE` to find an existing material entity `TEMP` to find the usable properties. You can also open the `.material.json` file itself and look at the `Overrides` object to find the properties and their stock values.
+Consult the reverse references of the `MATE` to find an existing material entity `TEMP` to find the usable properties. You can also open the material entity that GlacierKit made and look at the `overrides` object to find the properties and their stock values.
 
 :::

@@ -176,19 +176,15 @@ Click `File > Save > Airg` and in your new `Bank` folder, save the file as `bank
 Now we have a new NAVP file and a new AIRG file for our custom scene that uses the new level geometry properly. Let's make the custom scene use these files.
 
 ## Using the NAVP file in your custom scene
-In GlacierKit, go to the `scenario_raccoon.brick` file and click the `Open in editor` button, and in the `Tree` view, search for `navp`. You will see a node named `PathfinderConfiguration`. If you click that node, you will see that the `resource` field is set to:
+In GlacierKit, go to the `scenario_raccoon.brick` file and click the `Open in editor` button, and in the `Tree` view, search for `navp`. You will see a node named `PathfinderConfiguration`. If you click that node, you will see that the `id` field is set to:
 `[assembly:/_pro/scenes/missions/greedy/mission_raccoon/scene_raccoon_basic.navp].pc_navp`
 
 ![navp_original_node.jpg](/img/customcampaigns/navp_original_node.jpg)
 
-Let's use a property override to change the `resource` field. We will need to choose a new IOI string for our NAVP. The naming convention for NAVP files is generally to name it the same string as the scene, but ending in `.navp].pc_navp`, so we'll do the same. Since the IOI string for our scene is:
+Let's use a property override to change the `id` field. We will need to choose a new IOI string for our NAVP. The naming convention for NAVP files is generally to name it the same string as the scene, but ending in `.navp].pc_navp`, so we'll do the same. Since the IOI string for our scene is:
 `[assembly:/_pro/scenes/missions/hitman_campaign_demo/mission_bank/scene_bank.entity].pc_entitytemplate`
 let's use:
 `[assembly:/_pro/scenes/missions/hitman_campaign_demo/mission_bank/scene_bank.navp].pc_navp`
-
-Let's add this to our project's `Custom paths` so we don't lose it. In GlacierKit, go to the `Settings` tab, scroll down to `Custom paths` and click the `Add an entry` button. Paste in:  
-`[assembly:/_pro/scenes/missions/hitman_campaign_demo/mission_bank/scene_bank.navp].pc_navp`  
-and click the `Continue` button. 
 
 For the property override, we will need the entity id of this `PathfinderConfiguration` node. It is shown above the node's text area in the right panel, under the word `Editor`: `3f33852272bbd53f`.
 
@@ -206,8 +202,8 @@ Back in our `scenario_bank.entity.json` file, on the `Overrides` tab, go to the 
     "m_NavpowerResourceID": {
       "type": "ZRuntimeResourceID",
       "value": {
-        "resource": "[assembly:/_pro/scenes/missions/hitman_campaign_demo/mission_bank/scene_bank.navp].pc_navp",
-        "flag": "5F"
+        "id": "[assembly:/_pro/scenes/missions/hitman_campaign_demo/mission_bank/scene_bank.navp].pc_navp",
+        "type": "normal"
       }
     }
   }
@@ -224,26 +220,22 @@ In GlacierKit, go to the `Text tools` tab on the left sidebar and enter:
 `[assembly:/_pro/scenes/missions/hitman_campaign_demo/mission_bank/scene_bank.navp].pc_navp`  
 into the `Hash calculator`. Click the copy icon next to the `Hex` field, to copy the value `00DCA47815BC371B`.
 
-Let's save another copy of our NAVP file, this time to the actual mod. In NavKit, click `File > Save > Navp` and navigate to `[HITMAN DIRECTORY]/Simple Mod Framework/Mods/HitmanCampaignDemo/bank/chunk12/`, and use our hashed value `00DCA47815BC371B` for the name.
+Let's save another copy of our NAVP file, this time to the actual mod. In NavKit, click `File > Save > Navp` and navigate to `[SMF DIRECTORY]/Mods/HitmanModder.HitmanCampaignDemo/bank/`, and name the file `00DCA47815BC371B.NAVP`. Keep the extension in capitals, as Simple Mod Framework ignores the file otherwise.
 
 Now the game will be able to find and load our NAVP file.
 
 ## Using the AIRG file in your custom scene
 Let's do the same thing for the AIRG file.
 
-In GlacierKit, go to the `scenario_raccoon.brick` file and click the `Open in editor` button, and in the `Tree` view, search for `airg`. You will see a node named `AI Reasoning Grid`. If you click that node, you will see that the `resource` field is set to:
+In GlacierKit, go to the `scenario_raccoon.brick` file and click the `Open in editor` button, and in the `Tree` view, search for `airg`. You will see a node named `AI Reasoning Grid`. If you click that node, you will see that the `id` field is set to:
 `[assembly:/_pro/scenes/missions/greedy/mission_raccoon/scene_raccoon_basic_scene.airg].pc_airg`
 
 ![airg_original_node.jpg](/img/customcampaigns/airg_original_node.jpg)
 
-Let's use a property override to change the `resource` field. We will need to choose a new IOI string for our AIRG. The naming convention for AIRG files is generally to name it the same string as the scene, but ending in `.airg].pc_airg`, so we'll do the same. Since the IOI string for our scene is:
+Let's use a property override to change the `id` field. We will need to choose a new IOI string for our AIRG. The naming convention for AIRG files is generally to name it the same string as the scene, but ending in `.airg].pc_airg`, so we'll do the same. Since the IOI string for our scene is:
 `[assembly:/_pro/scenes/missions/hitman_campaign_demo/mission_bank/scene_bank.entity].pc_entitytemplate`
 let's use:
 `[assembly:/_pro/scenes/missions/hitman_campaign_demo/mission_bank/scene_bank.airg].pc_airg`
-
-Let's add this to our project's `Custom paths` so we don't lose it. In GlacierKit, go to the `Settings` tab, scroll down to `Custom paths` and click the `Add an entry` button. Paste in:  
-`[assembly:/_pro/scenes/missions/hitman_campaign_demo/mission_bank/scene_bank.airg].pc_airg`  
-and click the `Continue` button.
 
 For the property override, we will need the entity id of this `AI Reasoning Grid` node. It is shown above the node's text area in the right panel, under the word `Editor`: `4247b786624f801f`.
 
@@ -261,8 +253,8 @@ Back in our `scenario_bank.entity.json` file, on the `Overrides` tab, go to the 
     "m_pGrid": {
       "type": "ZRuntimeResourceID",
       "value": {
-        "resource": "[assembly:/_pro/scenes/missions/hitman_campaign_demo/mission_bank/scene_bank.airg].pc_airg",
-        "flag": "5F"
+        "id": "[assembly:/_pro/scenes/missions/hitman_campaign_demo/mission_bank/scene_bank.airg].pc_airg",
+        "type": "normal"
       }
     }
   }
@@ -279,7 +271,7 @@ In GlacierKit, go to the `Text tools` tab on the left sidebar and enter:
 `[assembly:/_pro/scenes/missions/hitman_campaign_demo/mission_bank/scene_bank.airg].pc_airg`  
 into the `Hash calculator`. Click the copy icon next to the `Hex` field, to copy the value `0065C805E39F128A`.
 
-Let's save another copy of our AIRG file, this time to the actual mod. In NavKit, click `File > Save > Airg` and navigate to `[HITMAN DIRECTORY]/Simple Mod Framework/Mods/HitmanCampaignDemo/bank/chunk12/`, and use our hashed value `0065C805E39F128A` for the name.
+Let's save another copy of our AIRG file, this time to the actual mod. In NavKit, click `File > Save > Airg` and navigate to `[SMF DIRECTORY]/Mods/HitmanModder.HitmanCampaignDemo/bank/`, and name the file `0065C805E39F128A.AIRG`.
 
 Now the game will be able to find and load our AIRG file.
 

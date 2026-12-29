@@ -9,26 +9,25 @@ For this tutorial, we will go over how to create a new NPC that will be used as 
 Building off our Bank mission, let's make a new target named `Target McTargetface`. First we'll need to update the `manifest.json` file to add some `localisation` strings.
 
 ## Updating the Manifest file 
-Our new NPC needs to have a name and description added to the manifest file so that the menus will be able to display them, and we need to add a new entry to the `packagedefinition`.
+Our new NPC needs to have a name and description added to the manifest file so that the menus will be able to display them.
 
-Open up the `manifest.json` file and add the following lines under the `localisation > english` section:
+Open up the `manifest.json` file and add the following lines under the `data > localisation` section:
 ```json
-    "NPC_TARGET_MCTARGETFACE_NAME": "Target McTargetface",
-    "NPC_TARGET_MCTARGETFACE_DESC": "Target McTargetface is the new CEO of the Milton-Fitzpatrick Bank."
+    "NPC_TARGET_MCTARGETFACE_NAME": { "english": "Target McTargetface" },
+    "NPC_TARGET_MCTARGETFACE_DESC": { "english": "Target McTargetface is the new CEO of the Milton-Fitzpatrick Bank." }
 ```
 In full, it should now look like this:
 ```json
-  "localisation": {
-    "english": {
-      "UI_HITMAN_CAMPAIGN_DEMO": "Hitman Campaign Demo",
-      "UI_STORY": "Story",
-      "UI_BANK_DESC": "I need to take out Target McTargetface.",
-      "UI_BANK_TITLE": "Bank mission",
-      "UI_STARTING_LOCATION_BANK_CEO_OFFICE_DEFAULT_NAME": "CEO's Office",
-      "UI_STARTING_LOCATION_BANK_CEO_OFFICE_DESC": "47 has made his way to the CEO's office.",
-      "NPC_TARGET_MCTARGETFACE_NAME": "Target McTargetface",
-      "NPC_TARGET_MCTARGETFACE_DESC": "Target McTargetface is the new CEO of the Milton-Fitzpatrick Bank."
-  },
+    "localisation": {
+      "UI_HITMAN_CAMPAIGN_DEMO": { "english": "Hitman Campaign Demo" },
+      "UI_STORY": { "english": "Story" },
+      "UI_BANK_DESC": { "english": "I need to take out Target McTargetface." },
+      "UI_BANK_TITLE": { "english": "Bank mission" },
+      "UI_STARTING_LOCATION_BANK_CEO_OFFICE_DEFAULT_NAME": { "english": "CEO's Office" },
+      "UI_STARTING_LOCATION_BANK_CEO_OFFICE_DESC": { "english": "47 has made his way to the CEO's office." },
+      "NPC_TARGET_MCTARGETFACE_NAME": { "english": "Target McTargetface" },
+      "NPC_TARGET_MCTARGETFACE_DESC": { "english": "Target McTargetface is the new CEO of the Milton-Fitzpatrick Bank." }
+    }
 ```
 
 Press the save button.
@@ -75,7 +74,7 @@ We will also need this repository entry's id UUID under the `Editor` header text
 Click the save button.
 
 ## Updating the Mission contract
-Open the `shared/chunk0/Mission Contracts/mission_bank.contract.json` file. Under the `Objectives` array, add the following object:
+Open the `shared/Mission Contracts/mission_bank.contract.json` file. Under the `Objectives` array, add the following object:
 ```json
 {
     "Id": "[NEW GENERATED UUID]",
@@ -103,14 +102,14 @@ Click the save button.
 Our new NPC will need a new outfit, and we will need to make a new outfits brick for our NPC's outfit.
 
 ## Creating a new Outfit file
-In GlacierKit, right-click your `bank/chunk12` folder and click `New folder` and name it `Outfits`.
+In GlacierKit, right-click your `bank` folder and click `New folder` and name it `Outfits`.
 
 Right-click that new `Outfits` folder and click `New File` and name it `outfit_target_mctargetface_v0.entity.json`. Click on that new file.
 
 Switch to the `Metadata` tab and change the `Entity type` dropdown to `Template`.
-Let's set the `Factory hash` to:
+Let's set the `Factory` to:
 `[assembly:/_pro/characters/templates/hitman_campaign_demo/outfit_target_mctargetface_actor_v0.entitytemplate].pc_entitytemplate`  
-and set the `Blueprint hash` to:  
+and set the `Blueprint` to:  
 `[assembly:/_pro/characters/templates/hitman_campaign_demo/outfit_target_mctargetface_actor_v0.entitytemplate].pc_entityblueprint`
 
 Switch to the `Tree` view.
@@ -147,9 +146,9 @@ Click through the different outfit piece entities, you will notice several outfi
 
 Let's also switch out his head. Click on the `Head_HeadOfSecurity` node and change the name to `Head_TargetMcTargetface`.
 
-Switch to the `Game content` tab and search for `head_`. Expand the `greedy` node and click on `head_itlazy (006D0B626E560A34.TEMP)` and click on the `Open in editor` button. On the `Metadata` tab, copy the `Factory hash`. Switch back to the `outfit_target_mctargetface_v0.entity.json` file. On the `Head_TargetMcTargetface` node, replace the `factory` field with the copied factory hash.
+Switch to the `Game content` tab and search for `head_`. Expand the `greedy` node and click on `head_itlazy (006D0B626E560A34.TEMP)` and click on the `Open in editor` button. On the `Metadata` tab, copy the `Factory`. Switch back to the `outfit_target_mctargetface_v0.entity.json` file. On the `Head_TargetMcTargetface` node, replace the `factory` field with the copied value.
 
-Switch back to the `head_itlazy` file and copy the `Blueprint hash`. Switch back to the `outfit_target_mctargetface_v0.entity.json` file. On the `Head_TargetMcTargetface` node, replace the `blueprint` field with the copied blueprint hash.
+Switch back to the `head_itlazy` file and copy the `Blueprint`. Switch back to the `outfit_target_mctargetface_v0.entity.json` file. On the `Head_TargetMcTargetface` node, replace the `blueprint` field with the copied value.
 
 Click the save button.
 
@@ -158,13 +157,13 @@ We now have a custom outfit for our new NPC. It has Mateo's suit, but it's all w
 Let's create a Character set for this outfit.
 
 ## Creating a new Character set file
-Back on the `Files` tab, right-click the `conent/chunk12/Outfits` folder and click `New File` and name it `charset_target_mctargetface.entity.json`. Click on that new file.
+Back on the `Files` tab, right-click the `bank/Outfits` folder and click `New File` and name it `charset_target_mctargetface.entity.json`. Click on that new file.
 
 Switch to the `Metadata` tab and change the `Entity type` dropdown to `Template`.
 
-Let's set the `Factory hash` to:  
+Let's set the `Factory` to:  
 `[assembly:/_pro/characters/templates/hitman_campaign_demo/charset_target_mctargetface.entitytemplate].pc_entitytemplate`  
-and set the `Factory blueprint` to:  
+and set the `Blueprint` to:  
 `[assembly:/_pro/characters/templates/hitman_campaign_demo/charset_target_mctargetface.entitytemplate].pc_entityblueprint`
 
 Switch to the `Tree` view.
@@ -192,7 +191,7 @@ Click on the `CHARSET_Raccoon_Unique_HeadOfSecurity_M` node and change the name 
 
 Expand the `CHARSET_TargetMcTargetface` node.
 
-Click on the `Actor > 0` node and change the `m_Outfit > value > resource` field to:  
+Click on the `Actor > 0` node and change the `m_Outfit > value > id` field to:  
 `[assembly:/_pro/characters/templates/hitman_campaign_demo/outfit_target_mctargetface_actor_v0.entitytemplate].pc_entitytemplate`
 
 Click the save button.
@@ -202,13 +201,13 @@ We now have a custom charset for our new NPC with the Actor v0 outfit pointing t
 We need to add an outfits brick that uses this charset.
 
 ## Adding a new Outfits brick
-Back on the `Files` tab, right-click the `bank/chunk12/Outfits` folder and click `New File` and name it `outfits_bank.entity.json`. Click on that new file.
+Back on the `Files` tab, right-click the `bank/Outfits` folder and click `New File` and name it `outfits_bank.entity.json`. Click on that new file.
 
 Switch to the `Metadata` tab and change the Entity type from `Scene` to `Brick`.
 
-Let's set the `Factory hash` to:  
+Let's set the `Factory` to:  
 `[assembly:/_pro/scenes/missions/hitman_campaign_demo/outfits_bank.brick].pc_entitytype`  
-and set the `Factory blueprint` to:  
+and set the `Blueprint` to:  
 `[assembly:/_pro/scenes/missions/hitman_campaign_demo/outfits_bank.brick].pc_entityblueprint`
 
 In the `External scenes` section, click the `Add an entry` button, enter:  
@@ -271,15 +270,15 @@ Right-click on the `Scene` node and click `Create Entity` and name it `Target Mc
     "m_rDescriptionTextResource": {
       "type": "ZRuntimeResourceID",
       "value": {
-        "resource": "[assembly:/localization/hitman6/conversations/ui/pro/online/repository/outfits_npcs_raccoon.sweetmenutext?/outfits_raccoon_target_lieutenant_m_description_33caaba6-7e28-4e9c-ad35-8e1d9a3f58f0.sweetline].pc_sweetline",
-        "flag": "5F"
+        "id": "[assembly:/localization/hitman6/conversations/ui/pro/online/repository/outfits_npcs_raccoon.sweetmenutext?/outfits_raccoon_target_lieutenant_m_description_33caaba6-7e28-4e9c-ad35-8e1d9a3f58f0.sweetline].pc_sweetline",
+        "type": "normal"
       }
     },
     "m_rNameTextResource": {
       "type": "ZRuntimeResourceID",
       "value": {
-        "resource": "[assembly:/localization/hitman6/conversations/ui/pro/online/repository/outfits_npcs_raccoon.sweetmenutext?/outfits_raccoon_target_lieutenant_m_name_33caaba6-7e28-4e9c-ad35-8e1d9a3f58f0.sweetline].pc_sweetline",
-        "flag": "5F"
+        "id": "[assembly:/localization/hitman6/conversations/ui/pro/online/repository/outfits_npcs_raccoon.sweetmenutext?/outfits_raccoon_target_lieutenant_m_name_33caaba6-7e28-4e9c-ad35-8e1d9a3f58f0.sweetline].pc_sweetline",
+        "type": "normal"
       }
     },
     "m_eSoundFootwearType": {

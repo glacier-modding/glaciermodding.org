@@ -68,10 +68,10 @@ On the object panel, select the `Cube` object. On the properties panel, switch t
 
 Now let's extract a texture to use using GlacierKit. This will help us UV map the texture to the model. Let's use the `concrete_bare_weathered_b_light`. In GlacierKit, on the `Game contents` section search for `concrete_bare_weathered_b_light` and click the `concrete_bare_weathered_b_light.mi` resource. On the resource panel on the right, you can see details about that material. What we want is the diffuse colormap `.TEXT` file, which is the top item in the `References` list.  
 ![glacierkit_extract_texture_pc_mi.jpg](/img/customcampaigns/glacierkit_extract_texture_pc_mi.jpg)
-Click on that. You will see the texture that we want to use. Click the `Extract image` button and save it somewhere easy to access, for instance, with your `modtown.blend` file.  
+Click on that. You will see the texture that we want to use. Click the `Extract as PNG` button and save it somewhere easy to access, for instance, with your `modtown.blend` file.  
 ![glacierkit_extract_texture_pc_tex.jpg](/img/customcampaigns/glacierkit_extract_texture_pc_tex.jpg)
 
-In Blender, click the `Open Image` button with the folder icon next to the `Base Color` section and choose the `009D04612645C6E5.jpg` that you extracted.
+In Blender, click the `Open Image` button with the folder icon next to the `Base Color` section and choose the `009D04612645C6E5.texture.png` that you extracted.
 
 ![blender_add_image_texture.jpg](/img/customcampaigns/blender_add_image_texture.jpg)
 
@@ -102,27 +102,27 @@ Now click `File > Export > Glacier RenderPrimitive (prims, materials, textures, 
 You'll wind up with a folder of files like this:  
 ![blender_export_results.jpg](/img/customcampaigns/blender_export_results.jpg)
 
-Create a new folder named `shared/chunk2/Geometry` and copy these files to that folder:  
+Create a new folder named `modland/Geometry` and copy these files to that folder:  
 `00AA77FDDA276A30.entity.json`  
-`0001A27B58E548FD.prim`  
-`0001A27B58E548FD.prim.meta.json`  
-`0069CC5F40614834.aloc`  
+`0001A27B58E548FD.PRIM`  
+`0001A27B58E548FD.PRIM.metadata.json`  
+`0069CC5F40614834.ALOC`  
 
 ## Updating and editing up the geometry files
 
 Rename the `.entity.json` file to `modtown_geomentity.entity.json`.
 
-Open the `0001A27B58E548FD.prim.meta.json` file in a regular text editor like VS Code, or WebStorm, and in the `hash_reference_data` array, replace the `hash` the value of the object with:  
+Open the `0001A27B58E548FD.PRIM.metadata.json` file in a regular text editor like VS Code, or WebStorm, and in the `references` array, replace the `id` value of the object with:  
 `[assembly:/_pro/environment/materials/generic/wall/concrete_bare_weathered_b_light.mi].pc_mi`
 and save the file.
 
-In GlacierKit, open the new `modtown_geomentity.entity.json` file and set the `Factory hash` to:  
+In GlacierKit, open the new `modtown_geomentity.entity.json` file and set the `Factory` to:  
 `[assembly:/_pro/environment/geometry/modtown/modtown.prim].pc_entitytype`  
-It should already have that hash, but this will add it to the GlacierKit project custom hashes.
+It may have the hash of that already, but the path is easier to read.
 
-In the new `Geometry` folder, create a new file named `modtown.entity.json`. In the metadata tab, set the `Factory hash` field to:  
+In the new `Geometry` folder, create a new file named `modtown.entity.json`. In the metadata tab, set the `Factory` field to:  
 `[assembly:/_pro/environment/geometry/modtown/modtown.entitytemplate].pc_entitytype`  
-and the `Blueprint hash` field to:  
+and the `Blueprint` field to:  
 `[assembly:/_pro/environment/geometry/modtown/modtown.entitytemplate].pc_entityblueprint`  
 
 And in the `Tree` view, right-click on the `Scene` node and click `Create Entity` and name it `modtown` and in its contents, replace everything after the `parent` field with:  
@@ -193,8 +193,8 @@ Right-click on the `modland_geomentity` node and click `Create New` and name it 
 		"Texture2D_03": {
 			"type": "ZRuntimeResourceID",
 			"value": {
-				"resource": "[assembly:/_pro/environment/textures/custom/metal/metal_brushed_green_a.texture?/specular_a.tex](ascolormap).pc_tex",
-				"flag": "5F"
+				"id": "[assembly:/_pro/environment/textures/custom/metal/metal_brushed_green_a.texture?/specular_a.tex](ascolormap).pc_tex",
+				"type": "normal"
 			}
 		},
 		"ShaderLOD_Distance_op": {
@@ -303,7 +303,7 @@ Redeploy, relaunch, and start the mission.
 
 > Note: If you later decide to modify the blender geometry, you'll need to:  
 > 1. Recreate the Triangle Mesh in blender the same way as before  
-> 2. Copy the new ALOC file into your `shared/chunk2/Geometry` folder  
+> 2. Copy the new ALOC file into your `modland/Geometry` folder  
 > 3. Delete that ALOC file from the aloc folder in your NavKit output folder  
 
 ## Updating the images

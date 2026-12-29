@@ -15,7 +15,7 @@ In case you weren't aware that Simple Mod Framework could install RPKG mods. If 
 
 ## You're working with raw game files
 
-Another disadvantage is that you have to convert GlacierKit's `entity.json` files to `TEMP` and `TBLU` files, or new textures in `texture.tga` format to `TEXT` and `TEXD` files. If you want to make a quick tweak to one of the converted files, you're going to need to spend time converting them back to game file formats and then compiling them into an `rpkg` archive again.
+Another disadvantage is that you have to convert GlacierKit's `entity.json` files to `TEMP` and `TBLU` files, or new textures in `texture.png` format to `TEXT` and `TEXD` files. If you want to make a quick tweak to one of the converted files, you're going to need to spend time converting them back to game file formats and then compiling them into an `rpkg` archive again.
 
 Besides that, you cannot take advantage of one of Simple Mod Framework and QuickEntity's strengths, the patching system. Since you are replacing a game file wholesale, you cannot make fine changes like an `entity.patch.json` can in an SMF mod. Even worse still, your RPKG mod is far more likely to break other mods and require updating when the game updates. This is especially true if you modify the repository or unlockables.
 
@@ -35,17 +35,21 @@ No, it's really, really not. Yes you have to spend 30 seconds writing a manifest
 
 ```json
 {
-    "$schema": "https://raw.githubusercontent.com/atampy25/simple-mod-framework/main/Mod%20Manager/src/lib/manifest-schema.json",
-    "version": "1.0.0",
+    "$schema": "https://raw.githubusercontent.com/hitman-rs/simple-mod-framework/main/docs/.gitbook/assets/manifest-schema.json",
     "id": "YourName.MyAwesomeMod",
     "name": "My Awesome Mod",
     "description": "A truly amazing mod",
     "authors": ["Your Name"],
-    "frameworkVersion": "2.33.33",
-    "contentFolders": ["content"]
+    "version": "1.0.0",
+    "frameworkVersion": "3.0.2",
+    "url": null,
+    "conditions": { "supportedGames": ["h3"] },
+    "data": {
+        "contentFolders": ["content"]
+    }
 }
 ```
 
-There. Just go to your Simple Mod Framework installation, go into the Mods folder, make a new folder, put a `manifest.json` file in there, paste the above text in there and save. Then make a folder called `content`. And in the content folder make a chunk folder, depending on what your mod does, it's *probably* `chunk0`. And in chunk0 put your `entity.json` or your texture or whatever it is your mod does. You *can* even use raw game files like `TEXT` and `TEXD` if you *really* want to but you shouldn't.
+There. Just go to your Simple Mod Framework installation, go into the Mods folder, make a new folder with the same name as the mod's `id`, put a `manifest.json` file in there, paste the above text in there and save. Then make a folder called `content`. And in the content folder put your `entity.json` or your texture or whatever it is your mod does. You *can* even use raw game files like `TEXT` and `TEXD` if you *really* want to but you shouldn't.
 
 That's all. Just really don't do RPKG mods. They're worse in every way.

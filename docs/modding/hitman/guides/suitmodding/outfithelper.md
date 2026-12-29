@@ -7,11 +7,11 @@ description: Using Outfit Helper to change material values in-engine
 
 **Outfit Helper** is a helper mod developed to be used in tandem with the [ZHMModSDK](https://github.com/OrfeasZ/ZHMModSDK)'s Editor. It will primarily help you tweak material entity values in-engine, but can also be used to position, rotate and scale models that use attachers. Make sure the SDK is installed into your game first.
 
-[Download Outfit Helper](https://github.com/JojjeE/outfithelper/releases/latest/download/mod.framework.zip) here and install it like any other SMF mod.
+[Download Outfit Helper](https://github.com/JojjeE/outfithelper/releases/latest/download/mod.framework.zip) here and install it like any other SMF mod, with **Add a Mod**. It was made for an older version of Simple Mod Framework, which SMF upgrades when you add it.
 
 ## Preparing Outfit Helper
 
-Go into the **Mods** folder in your **Simple Mod Framework** installation. Enter **Jojje.OutfitHelper** and find the **editme** folder. Enter the **chunk0** folder inside and edit the `scenario_gecko.entity.patch.json` file.
+Go into the **Mods** folder in your **Simple Mod Framework** installation. Enter **Jojje.OutfitHelper** and find the **editme** folder. Edit the `scenario_gecko.entity.patch.json` file, which is in a folder inside it.
 
 Focus on these two lines:
 

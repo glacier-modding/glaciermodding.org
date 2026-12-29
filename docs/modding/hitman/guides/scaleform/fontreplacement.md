@@ -9,7 +9,7 @@ description: Font replacement
 
 -   [RPKG Tool](/rpkg)
 -   [JPEXS Free Flash Decompiler](https://github.com/jindrapetrik/jpexs-decompiler)
--   [Simple Mod Framework](https://www.nexusmods.com/hitman3/mods/200)
+-   [Simple Mod Framework](/docs/modding/hitman/tools/simple_mod_framework)
 
 ## Introduction
 
@@ -57,4 +57,6 @@ A GFXF folder should be generated in the output path that you choose. Navigate t
 
 ## Rebuilding the font GFX file
 
-Now you can head back into the RPKG Tool and use the "Rebuild Scaleform GFX/DDS/TGA (GFXF) From Folder" option in the Rebuild menu. Select the GFXF root folder that was generated earlier. You'll now have a "GFXF.rebuilt" folder next to the "00B8A5288E3707E1.GFXF.GFX" file if everything went right. You should be able to find a file named "00B8A5288E3707E1.GFXF" inside of it. You can copy this file into your Simple Mod Framework mod.
+Now you can head back into the RPKG Tool and use the "Rebuild Scaleform GFX/DDS/TGA (GFXF) From Folder" option in the Rebuild menu. Select the GFXF root folder that was generated earlier. You'll now have a "GFXF.rebuilt" folder next to the "00B8A5288E3707E1.GFXF.GFX" file if everything went right. You should be able to find a file named "00B8A5288E3707E1.GFXF" inside of it. You can copy this file into the content folder of your Simple Mod Framework mod.
+
+The file also needs its metadata next to it. In [GlacierKit](/glacierkit), search for `00B8A5288E3707E1`, click **Extract as file**, and copy only the `00B8A5288E3707E1.GFXF.metadata.json` it saves into the same content folder.
