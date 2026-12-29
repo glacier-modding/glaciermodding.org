@@ -39,21 +39,15 @@ Make a note of the original and the new bonerig's hashes to make sure you choose
 
 Now, run `rebone.exe` and choose the input PRIM as the shirt, the from BORG as the shirt's original rig, and to BORG as the new rig.
 
-But what do we choose as the output? Well, we have the original weightedprim's path and hash, which is `[assembly:/_pro/characters/assets/individuals/colorado/ezraberg/geometry/male_reg_ezraberg.wl2?/shirt.weightedprim](bodypart).pc_weightedprim` and `00B618F2DCD237B2` respectively.
+Select output PRIM file. Enter `ezraberg_shirt_s3.PRIM` in the file save dialog. Now click the **Rebone!** button.
 
-Since we're just converting this mesh from one rig to another we can just use this path and tweak it slightly. Let's add `_s3` to `shirt.weightedprim` so we know what we've done.
+In the Rebone folder you have your new `PRIM` file. A mesh also needs a `.metadata.json` file, which tells the game which rig and materials it uses. We can make it from the original shirt:
 
-Go into GlacierKit's text tools and input `[assembly:/_pro/characters/assets/individuals/colorado/ezraberg/geometry/male_reg_ezraberg.wl2?/shirt_s3.weightedprim](bodypart).pc_weightedprim` into the hash calculator. This gives us the hex `00C0C7BF8B19456A`.
-
-Back to Rebone, and select output PRIM file. Enter `00C0C7BF8B19456A.PRIM` in the file save dialog. Now click the **Rebone!** button.
-
-In the Rebone folder you have your new `00C0C7BF8B19456A.PRIM` file. A mesh also needs a `.metadata.json` file, which tells the game which rig and materials it uses. We can make it from the one of the original shirt:
-
-1. Copy `00B618F2DCD237B2.PRIM.metadata.json` and call the copy `00C0C7BF8B19456A.PRIM.metadata.json`.
-2. Open the copy in a text editor. Change the `id` at the top to our new path, `[assembly:/_pro/characters/assets/individuals/colorado/ezraberg/geometry/male_reg_ezraberg.wl2?/shirt_s3.weightedprim](bodypart).pc_weightedprim`.
+1. Copy `00B618F2DCD237B2.PRIM.metadata.json` and call the copy `ezraberg_shirt_s3.PRIM.metadata.json`.
+2. Open the copy in a text editor. Change the `id` at the top to a new path, we will simply add `_s3` to `shirt` to make it distinct: `[assembly:/_pro/characters/assets/individuals/colorado/ezraberg/geometry/male_reg_ezraberg.wl2?/shirt_s3.weightedprim](bodypart).pc_weightedprim`.
 3. Under `references`, find the original bonerig, which ends in `.pc_bonerig`, and replace it with the path of the new bonerig. Keep the order of the references, as the mesh refers to them by number.
 
-Rebone may also make a `.meta` file. That is for older tools, so you can delete it. Now copy `00C0C7BF8B19456A.PRIM` and `00C0C7BF8B19456A.PRIM.metadata.json` over to your mod content folder to use them.
+Rebone may also make a `.meta` file. That is for older tools, so you can delete it. Now copy `ezraberg_shirt_s3.PRIM` and `ezraberg_shirt_s3.PRIM.metadata.json` over to your mod content folder to use them.
 
 ![47 modeling his beautiful new flannel shirt](/img/suitmodding/reboning/pretty.jpg)
 
