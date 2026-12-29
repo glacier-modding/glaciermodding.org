@@ -150,6 +150,10 @@ We can allow mod users to pick their own glove colors by adding a color option t
 
 Open the glove patch with GlacierKit, click the gloves body part and change the `Diffuse_Color_01_Value` value from `"#2e2e2e"` to `"#{option:glove-color}"`.
 
+![The color option in Simple Mod Framework.](/img/suitmodding/options/color_option.png)
+
 Save your change, open Simple Mod Framework, and before deploying the mod go into the mod options and change the color of the gloves with the color picker.
+
+![Gloves colored red.](/img/suitmodding/options/colored_gloves.png)
 
 Different option types will set different values. See the Simple Mod Framework documentation for more.
