@@ -73,6 +73,8 @@ It should look something like this when you're done.
 
 With that you can continue to add material properties to this material entity to tweak the look of the mesh as much as you want. Remember to use *IntelliSense* with **CTRL + Space** if you feel lost.
 
+And keep in mind that for each material property you add you will also need to add a corresponding `_op` parameter set to `eReplace` for the parameter to take effect. For instance `Diffuse_Color_01_Value` will also need a `Diffuse_Color_01_Value_op`.
+
 ## What if my material instance doesn't have a material entity?
 
 This can happen sometimes. The material entities are only created if IOI themselves have ever overwritten the material values in an entity. Sometimes they haven't done that.
