@@ -1,8 +1,8 @@
 {
-	"tempHash": "00D05D08EC1F6257",
-	"tbluHash": "0057B301BF451D94",
+	"factory": "[assembly:/_pro/scenes/missions/hitman_campaign_demo/tod_day_sunny_clear.brick].pc_entitytype",
+	"blueprint": "[assembly:/_pro/scenes/missions/hitman_campaign_demo/tod_day_sunny_clear.brick].pc_entityblueprint",
 	"rootEntity": "fffffffffffffffe",
-	"entities": {
+	"subEntities": {
 		"fffffffffffffffe": {
 			"parent": null,
 			"name": "Scene",
@@ -567,15 +567,15 @@
 				"BillboardTexture": {
 					"type": "ZRuntimeResourceID",
 					"value": {
-						"resource": "[assembly:/_pro/effects/textures/lut/lut_neutral.texture?/diffuse_b_high_contrast_color_boost.tex](ascolormap).pc_tex",
-						"flag": "5F"
+						"id": "[assembly:/_pro/effects/textures/lut/lut_neutral.texture?/diffuse_b_high_contrast_color_boost.tex](ascolormap).pc_tex",
+						"type": "normal"
 					}
 				},
 				"ColorCorrectionTextureHDR": {
 					"type": "ZRuntimeResourceID",
 					"value": {
-						"resource": "[assembly:/_pro/effects/textures/lut/cubelut/defaultlighting.cube](ascolormap).pc_tex",
-						"flag": "5F"
+						"id": "[assembly:/_pro/effects/textures/lut/cubelut/defaultlighting.cube](ascolormap).pc_tex",
+						"type": "normal"
 					}
 				},
 				"m_vASSAOFadeInRange": {
@@ -619,8 +619,8 @@
 	"pinConnectionOverrideDeletes": [],
 	"externalScenes": [],
 	"subType": "brick",
-	"quickEntityVersion": 3.1,
-	"extraFactoryDependencies": [],
-	"extraBlueprintDependencies": [],
+	"quickEntityVersion": 3.2,
+	"extraFactoryReferences": [],
+	"extraBlueprintReferences": [],
 	"comments": []
 }

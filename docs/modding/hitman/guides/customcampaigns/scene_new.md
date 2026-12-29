@@ -14,37 +14,26 @@ And the name of the mission will be `Modtown Throwdown`.
 
 For this new mission we'll start it off relatively simple, just a flat floor with a small buildings and one NPCs. Since we've already covered creating and editing a mission in detail before, this time around will be a little more abbreviated. There are a lot of new things to cover since this will be a new location / destination as well, so this page will be a bit of a doozy!
 
-> Remember to make small, incremental changes, and to save, deploy, launch the mission, and commit your changes if they are successful. Keep in mind that sometimes the mod will crash on deployment or mission launching if there is a resource that is being referenced but has not been created yet. If you have created all the required resources, double check all the factory and blueprint hashes, and be wary of whether it includes the square brackets (`[` and `]`) and subsequent extension, and whether that extension includes the `pc_` or not. Also make sure everything is in the correct chunk folder.   
+> Remember to make small, incremental changes, and to save, deploy, launch the mission, and commit your changes if they are successful. Keep in mind that sometimes the mod will crash on deployment or mission launching if there is a resource that is being referenced but has not been created yet. If you have created all the required resources, double check all the factories and blueprints, and be wary of whether it includes the square brackets (`[` and `]`) and subsequent extension, and whether that extension includes the `pc_` or not.   
 
 ## Adding a new Location and Parent Location
 Since we are making a new mission from scratch, not based on any existing mission, let's also make a new Location and Parent Location for it, so that it will show up in the Destinations tab. This mainly involves updating the manifest and unlockables, and adding some new images.
 
 ## Updating the Manifest
-Let's open the `manifest.json` file and add some new entries to the end of the `localisation > english` object:
+Let's open the `manifest.json` file and add some new entries to the end of the `data > localisation` object:
 ```json
-      "UI_LOCATION_PARENT_MODLANDIA_COUNTRY": "Modlandia",
-      "UI_LOCATION_MODTOWN_COUNTRY": "Modlandia",
-      "UI_LOCATION_PARENT_MODLANDIA_CITY": "Modtown",
-      "UI_LOCATION_MODTOWN_CITY": "Modtown",
-      "UI_LOCATION_MODTOWN_TITLE": "Modtown Throwdown",
-      "UI_MODTOWN_DESC": "I need to take out Super Targetman.",
-      "UI_MODTOWN_TITLE": "Modtown Throwdown mission",
-      "UI_STARTING_LOCATION_MODTOWN_OUTSIDE_DEFAULT_NAME": "Outside",
-      "UI_STARTING_LOCATION_MODTOWN_OUTSIDE_DESC": "47 has made his way outside in Modtown.",
-      "NPC_SUPER_TARGETMAN_NAME": "Super Targetman",
-      "NPC_SUPER_TARGETMAN_DESC": "Super Targetman is the villian of Modlandia."
+      "UI_LOCATION_PARENT_MODLANDIA_COUNTRY": { "english": "Modlandia" },
+      "UI_LOCATION_MODTOWN_COUNTRY": { "english": "Modlandia" },
+      "UI_LOCATION_PARENT_MODLANDIA_CITY": { "english": "Modtown" },
+      "UI_LOCATION_MODTOWN_CITY": { "english": "Modtown" },
+      "UI_LOCATION_MODTOWN_TITLE": { "english": "Modtown Throwdown" },
+      "UI_MODTOWN_DESC": { "english": "I need to take out Super Targetman." },
+      "UI_MODTOWN_TITLE": { "english": "Modtown Throwdown mission" },
+      "UI_STARTING_LOCATION_MODTOWN_OUTSIDE_DEFAULT_NAME": { "english": "Outside" },
+      "UI_STARTING_LOCATION_MODTOWN_OUTSIDE_DESC": { "english": "47 has made his way outside in Modtown." },
+      "NPC_SUPER_TARGETMAN_NAME": { "english": "Super Targetman" },
+      "NPC_SUPER_TARGETMAN_DESC": { "english": "Super Targetman is the villian of Modlandia." }
 ```
-
-Let's create a new packagedefinition entry:
-```json
-    {
-      "type": "entity",
-      "partition": "season3",
-      "path": "[assembly:/_pro/scenes/missions/hitman_campaign_demo/mission_modtown/scene_modtown.entity].entitytemplate"
-    }
-```
-
-Note that we set the partition to `season3`. This is because we won't need anything from any chunks other than `chunk0`, `chunk1`, and `chunk2`. For a refresher on chunks, see [Chunk Data](/docs/modding/hitman/guides/locating_locations.md).
 
 ## Updating the repository file
 In GlacierKit, open the `hitman_campaign_demo.repository.json` file and click on the `New item` button.
@@ -251,22 +240,22 @@ In GlacierKit, open the `menumapsetup_hitman_campaign_demo.entity.json` file. On
 		"m_pMetaDataResource": {
 			"type": "ZRuntimeResourceID",
 			"value": {
-				"resource": "",
-				"flag": "5F"
+				"id": "",
+				"type": "normal"
 			}
 		}
 	}
 }
 ```
 
-The `m_pMetaDataResource > value > resource` field is where we will set the planning contract's IOI string for our new mission. Let's use `(planning contract) modlandia modtown`. Add this to the `Custom paths` in the GlacierKit Settings.   
+The `m_pMetaDataResource > value > id` field is where we will set the planning contract's IOI string for our new mission. Let's use `(planning contract) modlandia modtown`.
 
-In the `Text tools`, convert `(planning contract) modlandia modtown` to a Hex hash: `001421449C722898`, and enter that in the resource field of the `Scene_Modtown` entity.
+In the `Text tools`, convert `(planning contract) modlandia modtown` to a Hex hash: `001421449C722898`, and enter that in the `id` field of the `Scene_Modtown` entity.
 
 Press the save button.
 
 ## Creating a new Planning Contract file
-In the `shared/chunk0/Planning Contracts` folder, create a new folder named `modtown`. Right-click on the new `modtown` folder and click `New file` and set the filename to our new planning contract's hex hash with `.JSON` at the end: `001421449C722898.JSON`.
+In the `shared/Planning Contracts` folder, create a new folder named `modtown`. Right-click on the new `modtown` folder and click `New file` and set the filename to our new planning contract's hex hash with `.JSON` at the end: `001421449C722898.JSON`.
 
 Open that file and set the contents to:
 ```json
@@ -299,7 +288,7 @@ Replace `[NEW GENERATED EXIT UUID]` with a new UUID generated using GlacierKit.
 Press the save button.
 
 ## Creating a new Mission Contract file
-Right-click on the `shared/chunk0/Mission Contracts` folder, click `New file`, and set the filename to `mission_modtown.contract.json`. Open that file and set the contents to:
+Right-click on the `shared/Mission Contracts` folder, click `New file`, and set the filename to `mission_modtown.contract.json`. Open that file and set the contents to:
 ```json
 {
     "Data": {
@@ -379,17 +368,17 @@ Replace `[ENTRANCE UUID]` with the new starting location's repository entry UUID
 Click the save button.
 
 ## Creating a new Scene and Scenario
-In the the root mod folder make a folder called `modland`. In that folder, create a new folder named `chunk2`.
+In the the root mod folder make a folder called `modland`.
 
 In GlacierKit, open the `manifest.json` file and update the `contentFolders` array to add `"modland"`. It should now look like this:
 
 `"contentFolders": ["shared", "bank", "modland"]`
 
-In GlacierKit, right-click on the new `chunk2` folder, and click `Create file` and name it `scene_modtown.entity.json` and click on it.
+In GlacierKit, right-click on the new `modland` folder, and click `New File` and name it `scene_modtown.entity.json` and click on it.
 
-In the `Metadata` tab, in the `Factory hash` field, enter:  
+In the `Metadata` tab, in the `Factory` field, enter:  
 `[assembly:/_pro/scenes/missions/hitman_campaign_demo/mission_modtown/scene_modtown.entity].pc_entitytemplate`  
-In the `Blueprint hash`, enter:
+In the `Blueprint`, enter:
 `[assembly:/_pro/scenes/missions/hitman_campaign_demo/mission_modtown/scene_modtown.entity].pc_entityblueprint`  
 In the `External Scenes` section, click the `Add an entry` button, enter:  
 `[assembly:/_pro/scenes/missions/hitman_campaign_demo/mission_modtown/scenario_modtown.brick].pc_entitytype`  
@@ -397,10 +386,10 @@ and press the `Continue` button.
 
 Press the save button.
 
-Download the [empty_scenario_brick.entity.json](/files/customcampaigns/empty_scenario_brick.entity.json) template again and save it as `shared/chunk2/scenario_modtown.entity.json` and click it.
-In the `Metadata` tab, in the `Factory hash` field, enter:  
+Download the [empty_scenario_brick.entity.json](/files/customcampaigns/empty_scenario_brick.entity.json) template again and save it as `modland/scenario_modtown.entity.json` and click it.
+In the `Metadata` tab, in the `Factory` field, enter:  
 `[assembly:/_pro/scenes/missions/hitman_campaign_demo/mission_modtown/scenario_modtown.brick].pc_entitytype`  
-In the `Blueprint hash`, enter:
+In the `Blueprint`, enter:
 `[assembly:/_pro/scenes/missions/hitman_campaign_demo/mission_modtown/scenario_modtown.brick].pc_entityblueprint`  
 In the `External scenes` section, click `Add an entry`, enter:  
 `[assembly:/_pro/scenes/missions/hitman_campaign_demo/outfits_modtown.brick].pc_entitytype`  
@@ -781,8 +770,8 @@ Right-click on the `Gameplay` node and click `Create Entity` and name it `Map`. 
 		"m_pMetaDataResource": {
 			"type": "ZRuntimeResourceID",
 			"value": {
-				"resource": "001421449C722898",
-				"flag": "5F"
+				"id": "001421449C722898",
+				"type": "normal"
 			}
 		}
 	}
@@ -795,13 +784,9 @@ Press the save button.
 ## Adding lighting and a sky
 Our scenario will also need lighting, a sky, and physics, otherwise everything will be dark and grey.
 
-Download the [tod_day_sunny_clear.entity.json](/files/customcampaigns/tod_day_sunny_clear.entity.json) file and save it to your `shared/chunk2` folder as `tod_day_sunny_clear.entity.json`. This is a basic "time of day" brick that we can drop into any custom scene, that sets up a sunny clear day and blue sky.
+Download the [tod_day_sunny_clear.entity.json](/files/customcampaigns/tod_day_sunny_clear.entity.json) file and save it to your `modland` folder as `tod_day_sunny_clear.entity.json`. This is a basic "time of day" brick that we can drop into any custom scene, that sets up a sunny clear day and blue sky.
 
-Let's add some IOI strings for the time of day brick as well. In GlacierKit, on the `Settings` tab, in the `Custom paths` section, click the `Add an entry` button and enter:    
-`[assembly:/_pro/scenes/missions/hitman_campaign_demo/tod_day_sunny_clear.brick].pc_entitytype`  
-and press `Continue`. Click the `Add an entry` button again and enter:  
-`[assembly:/_pro/scenes/missions/hitman_campaign_demo/tod_day_sunny_clear.brick].pc_entityblueprint`  
-and press `Continue`.
+Its `Factory` is already set to `[assembly:/_pro/scenes/missions/hitman_campaign_demo/tod_day_sunny_clear.brick].pc_entitytype`, so we can use it as it is.
 
 In GlacierKit, go to the `scenario_modtown.entity.json` file and in the `External scenes` section click the `Add an entry` button, enter `[assembly:/_pro/scenes/missions/hitman_campaign_demo/tod_day_sunny_clear.brick].pc_entitytype`, and press `Continue`.
 
@@ -882,50 +867,48 @@ Replace the `null` value for the `m_WorldBounds` property with the entity id of 
 Press the save button.
 
 ## Updating the Charset
-For simplicity, let's copy our entire outfit folder from `bank/chunk12/Outfits` to `shared/chunk2`. This cannot be done from GlacierKit, so in GlacierKit right-click on the `chunk12` folder and click `Show in Explorer`. Copy the outfit folder, then go to the `shared/chunk2` folder and paste it.
+For simplicity, let's copy our entire outfit folder from `bank/Outfits` to `modland`. This cannot be done from GlacierKit, so right-click on the `bank` folder and click `Show in Explorer`. Copy the outfit folder, then go to the `modland` folder and paste it.
 
 In GlacierKit, the new folder should have appeared. Let's modify the files to fit our new mission and NPCs.
 
-First rename the `chunk2/Outfits/charset_target_mctargetface.entity.json` file to `charset_super_targetman.entity.json`, then click on that file.
+First rename the `modland/Outfits/charset_target_mctargetface.entity.json` file to `charset_super_targetman.entity.json`, then click on that file.
 
-Rename the `CHARSET_TargetMcTargetface` to `CHARSET_SuperTargetman`. Expand the `CHARSET_SuperTargetman > Actor > 0` node and click on the `0` node. Replace the `properties > m_Outfit > value > resource` value with:  
+Rename the `CHARSET_TargetMcTargetface` to `CHARSET_SuperTargetman`. Expand the `CHARSET_SuperTargetman > Actor > 0` node and click on the `0` node. Replace the `properties > m_Outfit > value > id` value with:  
 `[assembly:/_pro/characters/templates/hitman_campaign_demo/outfit_super_targetman_actor_v0.entitytemplate].pc_entitytemplate`  
 
-Next expand the `HeroA` node and click on `Var0`. Replace the `properties > m_Outfit > value > resource` value with:  
+Next expand the `HeroA` node and click on `Var0`. Replace the `properties > m_Outfit > value > id` value with:  
 `[assembly:/_pro/characters/templates/hitman_campaign_demo/outfit_super_targetman_actor_v0.entitytemplate].pc_entitytemplate`  
 
-Next expand the `Nude` node and click on `Var0`. Replace the `properties > m_Outfit > value > resource` value with:  
+Next expand the `Nude` node and click on `Var0`. Replace the `properties > m_Outfit > value > id` value with:  
 `[assembly:/_pro/characters/templates/hitman_campaign_demo/outfit_super_targetman_actor_v0.entitytemplate].pc_entitytemplate`
 
-Next, switch to the `Metadata` tab. In the `Factory hash` text field enter:  
+Next, switch to the `Metadata` tab. In the `Factory` text field enter:  
 `[assembly:/_pro/characters/templates/hitman_campaign_demo/charset_super_targetman.entitytemplate].pc_entitytemplate`  
-In the `Blueprint hash` text field enter:  
+In the `Blueprint` text field enter:  
 `[assembly:/_pro/characters/templates/hitman_campaign_demo/charset_super_targetman.entitytemplate].pc_entityblueprint`  
 Press the save button.
 
 ## Updating the Outfit
-Next, rename the `chunk2/Outfits/outfit_target_mctargetface_v0.entity.json` file to `outfit_super_targetman_v0.entity.json` and click on it. Rename the `OUTFIT_TargetMcTargetface_Actor_v0` node to `OUTFIT_SuperTargetman_Actor_v0` and expand it.
+Next, rename the `modland/Outfits/outfit_target_mctargetface_v0.entity.json` file to `outfit_super_targetman_v0.entity.json` and click on it. Rename the `OUTFIT_TargetMcTargetface_Actor_v0` node to `OUTFIT_SuperTargetman_Actor_v0` and expand it.
 
-Since our outfit for the other mission took place on the New York brick, we might not have access to some of the outfit parts. For each part, we can check using GlacierKit. Click on the `Belt_StrapBuckle` node, copy the factory hash `0017355DDB3D75A3`, switch to the `Game content` tab and search for that hash. Check the `Separate tree by partition` checkbox.  
-![outfit_checking_chunk_of_part.jpg](/img/customcampaigns/outfit_checking_chunk_of_part.jpg)  
-We can see that the `Belt_StrapBuckle` resource is in the `super` / `chunk0` partition. Consulting our handy [Chunk Data](/docs/modding/hitman/guides/locating_locations.md) guide, we can see that every chunk has access to the content in `chunk0` including the `season3` / `chunk2` partition that our new mission is in. So we are free to use this outfit part. Continuing with the rest of the outfit parts, we can see that every outfit part is in chunk0, except for the resource used by the `Head_TargetMcTargetface` node. We will need to swap that out. First let's rename the `Head_TargetMcTargetface` node to `Head_SuperTargetman`.  
+Rename the `Head_TargetMcTargetface` node to `Head_SuperTargetman`.
 
-Let's find Super Targetman a new head! In the `Game content` tab search for `head_` and set the dropdown to `Templates`, and make sure the `Separate tree by partition` checkbox is checked. Expand the `super (chunk0)` node and scroll down until you see the nodes with the icons of stacks of boxes in a triangle shape, and that end in `.TEMP`. Choose whichever head you'd like. In this example, `head_hippowhisperer` is used.
+Let's find Super Targetman a new head! In the `Game content` tab search for `head_` and set the dropdown to `Templates`, and check the `Separate tree by partition` checkbox to sort them by the part of the game they are from. Expand a node, such as `super (chunk0)`, and scroll down until you see the nodes with the icons of stacks of boxes in a triangle shape, and that end in `.TEMP`. Choose whichever head you'd like. In this example, `head_hippowhisperer` is used.
 ![hippo_whisperer.jpg](/img/customcampaigns/hippo_whisperer.jpg)  
-Click on the head you'd like and click `Open in editor`, and switch to the `Metadata` tab. Copy the `Factory hash` value and switch back to the `outfit_super_targetman_v0.entity.json` file and paste it into the `Head_SuperTargetman` node's `factory` field. Switch back to the `head_hippowhisperer` resource and copy the `Blueprint hash` value and switch back to the `outfit_super_targetman_v0.entity.json` file and paste it into the `Head_SuperTargetman` node's `blueprint` field.  
+Click on the head you'd like and click `Open in editor`, and switch to the `Metadata` tab. Copy the `Factory` value and switch back to the `outfit_super_targetman_v0.entity.json` file and paste it into the `Head_SuperTargetman` node's `factory` field. Switch back to the `head_hippowhisperer` resource and copy the `Blueprint` value and switch back to the `outfit_super_targetman_v0.entity.json` file and paste it into the `Head_SuperTargetman` node's `blueprint` field.  
 
-Next, switch to the `Metadata` tab. In the `Factory hash` text field enter:  
+Next, switch to the `Metadata` tab. In the `Factory` text field enter:  
 `[assembly:/_pro/characters/templates/hitman_campaign_demo/outfit_super_targetman_actor_v0.entitytemplate].pc_entitytemplate
 `  
-In the `Blueprint hash` text field enter:  
+In the `Blueprint` text field enter:  
 `[assembly:/_pro/characters/templates/hitman_campaign_demo/outfit_super_targetman_actor_v0.entitytemplate].pc_entityblueprint`  
 
 Press the save button.
 
 ## Updating the outfits brick
-Rename the `chunk2/Outfits/outfits_bank.entity.json` file to `outfits_modtown.entity.json`, click on it, and switch to the `Metadata` tab. In the `Factory hash` field, enter:  
+Rename the `modland/Outfits/outfits_bank.entity.json` file to `outfits_modtown.entity.json`, click on it, and switch to the `Metadata` tab. In the `Factory` field, enter:  
 `[assembly:/_pro/scenes/missions/hitman_campaign_demo/outfits_modtown.brick].pc_entitytype`  
-In the `Blueprint hash` field, enter:  
+In the `Blueprint` field, enter:  
 `[assembly:/_pro/scenes/missions/hitman_campaign_demo/outfits_modtown.brick].pc_entityblueprint`  
 Switch to the `Tree` tab, and rename the `Target McTargetface` node to `Super Targetman` and click on that node. 
 
@@ -947,22 +930,17 @@ Press the save button.
 ## Fixing game crashes
 If all went well, we should be able to deploy the mod now and see our new mission.
 
-If the game crashes when you start a mission, there may be an issue with the IOI strings. One useful trick to find these issues is to check the `project.json` file. Open it in WebStorm, format the file by going to the `Code` menu and pressing `Reformat Code`. Then select all the lines in the custom paths section, go to the `Edit` menu and press `Sort Lines`. After sorting, make sure to adjust the commas at the end of the lines to make the json valid.  
+If the game crashes when you start a mission, there may be an issue with the IOI strings. The first place to look is Simple Mod Framework: after it deploys the mod, it lists the references to files that don't exist, with the file that has them. Don't ignore these warnings, as a missing file is a common reason for a crash.
 
-Double check that all the IOI strings are present and are what you expect, for instance, that there is a blueprint for each entity that needs one, and that there were no copy-paste errors. If you see anything amiss, fix the IOI string in the file that references it.  
+For instance, if the `scenario_modtown.entity.json` file has `scenario_modtown.entity` in its `Factory` instead of `scenario_modtown.brick`, the scene refers to a brick that doesn't exist. In this instance, the fix would be to open the `scenario_modtown.entity.json` file and in the Metadata tab, correct the IOI string.
 
-For instance, if you don't see the `[assembly:/_pro/characters/templates/hitman_campaign_demo/charset_super_targetman.entitytemplate].pc_entityblueprint` IOI string, then open the `charset_super_targetman.entity.json` file, go to the Metadata tab, and set the `Blueprint hash` to that IOI string.  
-![webstorm_sort_lines.jpg](/img/customcampaigns/webstorm_sort_lines.jpg)  
+Double check that all the IOI strings are what you expect, for instance, that each entity has both a factory and a blueprint, and that there were no copy-paste errors. To see every IOI string of the mod, search the whole folder for `hitman_campaign_demo` in WebStorm (`Edit > Find > Find in Files`).
 
-In this screenshot, we can see that there is a typo for the `scenario_modtown` IOI string. It should be `scenario_modtown.brick`, but it says `scenario_modtown.entity`. In this instance, the fix would be to open the `scenario_modtown.entity.json` file and in the Metadata tab, replace the hash with the correct IOI string.  
-
-Also be sure that any Hex hashes you use match the IOI string that you are expecting.  
-
-Also make sure that you are not referencing anything that is not in an accessible chunk. For instance, if you left the `Prof_Greedy_Unique_CEO` profession in the `Super Targetman` outfit in the `outfits_modtown.entity.json` file, the game will crash because the `[assembly:/_pro/design/actor/profession.template?/prof_greedy_unique_ceo.entitytemplate].pc_entitytype` resource is not accessible in `chunk2`, since it is in `chunk12`. In this instance, the fix would be to delete the `Prof_Greedy_Unique_CEO` node from the `Super Targetman` outfit node.
+Also be sure that any Hex hashes you use match the IOI string that you are expecting.
 
 Also make sure to check each entry in your Unlockables and Repository files to make sure all the IOI strings and hashes are correct.  
 
-Sometimes (usually) if it crashes, there's more than one issue, so don't get discouraged, and just keep going through every file, double-checking all the hashes and paths on the `Metadata` tabs and in entity properties on the `Tree` tab, and making sure the files are in the correct chunk folder.
+Sometimes (usually) if it crashes, there's more than one issue, so don't get discouraged, and just keep going through every file, double-checking all the hashes and paths on the `Metadata` tabs and in entity properties on the `Tree` tab.
 
 ## Deploying and generating the NAVP and AIRG
 
@@ -975,20 +953,16 @@ Open NavKit and click `Extract > Extract Scene, build navp and airg`. NavKit ext
 ![navkit_modtown.jpg](/img/customcampaigns/navkit_modtown.jpg)
 Let's make some new IOI strings for the NAVP and AIRG. For the NAVP, let's use:  
 `[assembly:/_pro/scenes/missions/hitman_campaign_demo/mission_modtown/scene_modtown.navp].pc_navp`  
-In GlacierKit, go to the `Settings` tab and on the `Custom paths` section, scroll down and press the `Add an entry` button. Paste in that IOI string and press `Continue`.
+In GlacierKit, on the `Text tools` tab, paste that IOI string into the `Hash calculator` field and copy the value in the `Hex` text field.
 
-On the `Text tools` tab, paste that IOI string into the `Hash calculator` field and copy the value in the `Hex` text field.
-
-Back in NavKit, click `File > Save > Navp`, and navigate to the `shared/chunk2` folder and name it the hex value you copied.
+Back in NavKit, click `File > Save > Navp`, and navigate to the `modland` folder and name it the hex value you copied, with `.NAVP` in capitals at the end.
 
 For the AIRG, let's use:  
 `[assembly:/_pro/scenes/missions/hitman_campaign_demo/mission_modtown/scene_modtown.airg].pc_airg`  
 
-In GlacierKit, go to the `Settings` tab and on the `Custom paths` section, scroll down and press the `Add an entry` button. Paste in that IOI string and press `Continue`.
+In GlacierKit, on the `Text tools` tab, paste that IOI string into the `Hash calculator` field and copy the value in the `Hex` text field.
 
-On the `Text tools` tab, paste that IOI string into the `Hash calculator` field and copy the value in the `Hex` text field.
-
-Back in NavKit, click `File > Save > Airg`, and navigate to the `shared/chunk2` folder and name it the hex value you copied.
+Back in NavKit, click `File > Save > Airg`, and navigate to the `modland` folder and name it the hex value you copied, with `.AIRG` in capitals at the end.
 
 Now that we have our NAVP and AIRG files, we need to tell the scenario to use them. In GlacierKit, go to the `scenario_modtown.entity.json` file on the `Tree` view, expand the `Scenario_Modtown > AI` node. Right-click on the `Pathfinding` node and click `Create Entity`, name it `Pathfinder_Configuration`, click on the new node and in the contents, replace everything after the `parent` field with:
 ```json
@@ -999,8 +973,8 @@ Now that we have our NAVP and AIRG files, we need to tell the scenario to use th
         "m_NavpowerResourceID": {
             "type": "ZRuntimeResourceID",
             "value": {
-                "resource": "[assembly:/_pro/scenes/missions/hitman_campaign_demo/mission_modtown/scene_modtown.navp].pc_navp",
-                "flag": "5F"
+                "id": "[assembly:/_pro/scenes/missions/hitman_campaign_demo/mission_modtown/scene_modtown.navp].pc_navp",
+                "type": "normal"
             }
         }
     }
@@ -1015,8 +989,8 @@ Right-click on the `AI Reasoning Grid` node and click `Create Entity`, name it `
 		"m_pGrid": {
 			"type": "ZRuntimeResourceID",
 			"value": {
-				"resource": "[assembly:/_pro/scenes/missions/hitman_campaign_demo/mission_modtown/scene_modtown.airg].pc_airg",
-				"flag": "5F"
+				"id": "[assembly:/_pro/scenes/missions/hitman_campaign_demo/mission_modtown/scene_modtown.airg].pc_airg",
+				"type": "normal"
 			}
 		}
 	}
@@ -1064,7 +1038,7 @@ First, to make things a little easier, let's make a new composite entity for thi
 ```
 Set the `m_eidParent` value to the entity id of the `000_Outside` entity.
 
-Since we're in chunk2, we can use anything from chunk0, chunk1, or chunk2. Dubai is in chunk0 and conveniently has plenty of examples of walls and doors.  
+We can use anything from the whole game. Dubai conveniently has plenty of examples of walls and doors.  
 Let's use these entities:  
 `penthouse_wall_interior_6x4_a`  
 `penthouse_wall_door_interior_6x2_a`  
@@ -1154,9 +1128,9 @@ Now that we've modified the geometry, the old NAVP and AIRG don't accurately rep
 Let's open NavKit up, and follow the same steps as before:  
 1. Click `Extract > Extract Scene from game and build GLB`
 2. Click `Build > Build Navmesh from GLB and Scene`
-3. Save the NAVP file with `File > Save > Navp` to `shared/chunk2/0051279576303266.navp`
+3. Save the NAVP file with `File > Save > Navp` to `modland/0051279576303266.NAVP`
 4. Click `Build > Build Airg from Navmesh and GLB`
-5. Save the AIRG file with `File > Save > Airg` to `shared/chunk2/00D89D1CB094AD54.airg`  
+5. Save the AIRG file with `File > Save > Airg` to `modland/00D89D1CB094AD54.AIRG`  
 
 ![modtown_new_navp_and_airg.jpg](/img/customcampaigns/modtown_new_navp_and_airg.jpg)  
 Redeploy, relaunch, and start the mission, and now Super Targetman will walk around the house if you throw a coin behind the house, or walk through the door if you lure him into the house.

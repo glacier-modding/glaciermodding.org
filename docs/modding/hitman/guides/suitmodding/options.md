@@ -11,80 +11,62 @@ Options are a way to let the user of your mod tweak their experience. For an out
 
 Let us take our [Street Smart](./newoutfit.md) outfit and introduce a pair of gloves to it, with an option.
 
-## Requirements
-
-First off you actually *cannot* use GlacierKit for this as it does not presently have the ability to patch custom entities, only stock game entities. You will need to download the legacy [QuickEntity Editor](https://github.com/atampy25/quickentity-editor-next/releases/latest/) to make options for your custom entities. So download it now and install it.
-
-Due to a potential bug you may need to manually create the QuickEntity working directory. Hit Win + R, type `%APPDATA%` and hit Enter. In this folder create the folder `app.quickentity.editor`.
-
 ## Preparing
 
-In your mod folder `MyName.StreetSmart`, create a new folder called `patches`. In that folder, make a folder called `gloves`. In that folder, make a folder called `leather`. In that folder, make a folder called `chunk0`.
+In your mod folder `MyName.StreetSmart`, create a new folder called `patches`. In that folder, make a folder called `gloves`. In that folder, make a folder called `leather`.
 
-That's `patches` ➡ `gloves` ➡ `leather` ➡ `chunk0`.
+That's `patches` ➡ `gloves` ➡ `leather`.
 
-:::caution Alphabetical order
+:::info The order of folders
 
-Simple Mod Framework will apply all content folders, even those by way of options, in **alphabetical order**. This means that any patches you make to custom entities will need to be in a folder that is alphabetically *after* the base content folder. This is also good to know for patches that depend on other patches. In our case `content` comes before `patches`, if we don't take care to order the content folders properly Simple Mod Framework will error out as it cannot patch an entity that doesn't yet exist according to it.
+Simple Mod Framework first applies the content folders in the `data` of the manifest itself, and then those of the options, in the order that the options have in the manifest. So an option can patch the entities in your base `content` folder. If a patch depends on another patch, put its option after the other one.
 
 :::
 
-Next, we can prepare our manifest. Open your `manifest.json`, and make a new array called `options`.
-
-![A new options array in our manifest](/img/suitmodding/options/new_options_array.png)
-
-`options` is an array of objects, and our first option will look like this:
+Next, we can prepare our manifest. Open your `manifest.json`, and after `data`, make a new array called `options`. `options` is an array of objects, and our option will look like this:
 
 ```json
-    {
-      "group": "Gloves",
-      "name": "No gloves",
-      "type": "select",
-      "enabledByDefault": true,
-      "tooltip": "Don't use gloves."
-    }
+    "options": [
+        {
+            "id": "gloves",
+            "type": "selection",
+            "name": "Gloves",
+            "defaultValue": "no-gloves",
+            "options": [
+                {
+                    "id": "no-gloves",
+                    "name": "No gloves"
+                },
+                {
+                    "id": "leather-gloves",
+                    "name": "Leather gloves",
+                    "data": {
+                        "contentFolders": ["patches/gloves/leather"]
+                    }
+                }
+            ]
+        }
+    ]
 ```
 
 Let's break it down.
-- `group` - This option is part of the "Gloves" group.
-- `name` - This option is named "No gloves".
-- `type` - This is a radio button "select" type of option. Only one **select** type of option can be active at a time in an options group. Other options are `checkbox` and `conditional`, conditionals are a little complicated but makes an option apply, as an example, if a particular mod is in the load order.
-- `enabledByDefault` - If true, the option will, you guessed it, be enabled by default.
-- `tooltip` - Some text that will display when the user mouses over the option.
+- `id` - The name by which SMF remembers what the user picked. The user doesn't see it. Don't change it once you have released your mod, or users lose their choice.
+- `type` - This is a `selection`, from which the user picks exactly one. The other types you will use most are `boolean`, which can be turned on or off, `color` and `number`, which let the user pick a value, and `optionGroup`, which puts several options together under a heading. `conditional` is a little complicated, but makes an option apply if, as an example, a particular mod is also enabled.
+- `name` - What the user sees. You can also add a `description`.
+- `defaultValue` - The `id` of the choice that is picked by default.
+- `options` - The things to choose from.
 
-Another interesting property is `image` which will display an image for your option. For instance `"image": "leather_gloves.jpg"` will show the `leather_gloves.jpg` file in the mod folder.
+Another interesting property is `image` which will display an image for your choice. For instance `"image": "leather_gloves.jpg"` will show the `leather_gloves.jpg` file in the mod folder.
 
-Most other base manifest keys apply to options including `contentFolders` and `blobsFolders`. You may have noticed that for this option we have not supplied one of these. This is because the base outfit doesn't have gloves, so we don't have to patch it. We only have to supply the `contentFolders` in our leather gloves option.
-
-With that let's make our second "Gloves" group option:
-
-```json
-    {
-      "group": "Gloves",
-      "name": "Leather gloves",
-      "type": "select",
-      "tooltip": "Leather gloves.",
-      "contentFolders": ["patches/gloves/leather"]
-    }
-```
-
-This is basically the same but with `contentFolders`, and `enabledByDefault` is gone. In our manifest the options will look like this.
-
-![Our options finished and present in the manifest](/img/suitmodding/options/options_done.png)
+The `data` of a choice can have the same things as the `data` of the manifest itself, including `contentFolders` and `blobFolders`. You may have noticed that "No gloves" doesn't have any. This is because the base outfit doesn't have gloves, so we don't have to patch it. We only have to supply the `contentFolders` for our leather gloves.
 
 ## Making the Patch
 
-Now that the manifest is finished let's open QuickEntity Editor and patch our outfit.
+Now that the manifest is finished let's patch our outfit in GlacierKit.
 
-:::caution QuickEntity Editor
+With your mod selected as the project, go to the **Files** tab. Right click `outfit_street_smart.entity.json` in the `content` folder, and click **Patch This Entity**. The outfit opens in a new tab called *Patch to outfit_street_smart.entity.json*. What you change here is saved as a patch, and the outfit itself stays as it is.
 
-This is legacy software and will no longer receive updates, as it has been superseded by GlacierKit. You should not use QuickEntity Editor for anything besides patching your custom entities. Keep GlacierKit open in another window if you need to browse game files or do anything else besides.
-
-:::
-
-With QuickEntity Editor open, click **Load** and choose **Load entity from file**. Navigate to your mod folder, go into `content`, `chunk0` and choose your `outfit` file.
-
-The tree will look like you're used to with GlacierKit. Expand the root outfit and click `Hands`.
+Expand the root outfit and click `Hands`.
 
 I already have a pair of gloves picked out I will show you here. Change the entity name from `Hands` to `Gloves_Leather`. Replace the factory and blueprint as below and introduce a `Diffuse_Color_01_Value` property with the `#2e2e2e` color. Feel free to copy below:
 
@@ -99,19 +81,19 @@ I already have a pair of gloves picked out I will show you here. Change the enti
 	}
 ```
 
-The new entity should look like below.
+That's all we need to do, so click the diskette save button on the tab. Navigate to your mod folder, go into `patches` ➡ `gloves` ➡ `leather`. Save as `leather_gloves`.
 
-![The Hands entity altered in QuickEntity Editor](/img/suitmodding/options/qne_edited.png)
+If you want to make more patches after this, close the tab and use **Patch This Entity** on the outfit again for each one. Otherwise the next patch would also have the changes of the last.
 
-That's all we need to do, so click **Save as** and choose **Save as patch file**. Navigate to your mod folder, go into `patches` ➡ `gloves` ➡ `leather` ➡ `chunk0`. Save as `leather_gloves`.
+:::tip Changing a patch later
 
-If you want to make more patches after this it's safest to re-load your outfit by clicking **Load** and choose **Load entity from file** after you save each patch.
+To open the patch of one of your own entities again, GlacierKit needs to know the files of your mod. For that, **Enable SMF integration** must be on in *GlacierKit settings*.
+
+:::
 
 ## Applying and testing
 
-Open Simple Mod Framework now and enable your mod in your load order if you haven't. Then go into **Configure mods** and make sure **Leather gloves** is picked. Apply your mod after this.
-
-![Picking the option in SMF](/img/suitmodding/options/choose_option.png)
+Open Simple Mod Framework now and enable your mod on the **Mods** page if you haven't. Then click the gear next to it and make sure **Leather gloves** is picked. Click **Apply Mods** after this.
 
 Now start the game and double check that the leather gloves have applied.
 

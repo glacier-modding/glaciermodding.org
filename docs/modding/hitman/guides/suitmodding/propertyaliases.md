@@ -1,13 +1,13 @@
 ---
 sidebar_position: 8
-description: Exploring templates, property aliases and input copying
+description: Exploring templates, property aliases and input forwarding
 ---
 
-# Property Aliases, Input Copying and Template Anatomy
+# Property Aliases, Input Forwarding and Template Anatomy
 
 The particularly eagle eyed out there may have noticed in the [Street Smart outfit we made](./newoutfit.md) that the bomber jacket and jeans don't actually change much in the rain. But how is that possible? We are changing the constant vectors with our lerp, so it should work?
 
-This is because the `Jacket_Bomber_Open` and `Pants_Jeans_Skinny` templates we are using don't have an *input copying* set up for the constant vectors we are using. First though let's start with a related concept known as *property aliases*. Property aliases allow us to specify things like colors, or a template's mesh.
+This is because the `Jacket_Bomber_Open` and `Pants_Jeans_Skinny` templates we are using don't have an *input forwarding* set up for the constant vectors we are using. First though let's start with a related concept known as *property aliases*. Property aliases allow us to specify things like colors, or a template's mesh.
 
 ## Property aliases
 
@@ -60,9 +60,15 @@ Then in an outfit where we implement the template, both of these constant vector
 }
 ```
 
-## Input copying
+## Input forwarding
 
-Input copying is a related concept to property aliases but you are forwarding events instead. The wet logic fires events at the clothing templates, but since there is no input copying to forward the event to the material entity inside, nothing happens.
+:::info
+
+This was called *input copying* before, and the screenshots on this page still show it under that name, `inputCopying`. In GlacierKit 2 it is `inputForwardings`.
+
+:::
+
+Input forwarding is a related concept to property aliases but you are forwarding events instead. The wet logic fires events at the clothing templates, but since there is no input forwarding to forward the event to the material entity inside, nothing happens.
 
 The beanie and the t-shirt in the Street Smart outfit actually have this set up already. Let's look at the t-shirt for a reference.
 
@@ -70,13 +76,13 @@ The beanie and the t-shirt in the Street Smart outfit actually have this set up 
 
 Go back to the Street Smart outfit, find the t-shirt and open its factory.
 
-![The T-shirt templates input copying forwarding events.](/img/suitmodding/propertyaliases/inputcopying.png)
+![The T-shirt templates input forwarding forwarding events.](/img/suitmodding/propertyaliases/inputcopying.png)
 
 The format is slightly different to the property aliases but you should be able to follow the flow. When the template receives a `ConstantVector1D_06_Value` (bump map strength) event from the wet logic, it forwards it to an array of entities, which right now is only the `base_male_shirt_regular` sub-entity.
 
-Much like property aliases we can also name input copying whatever we want. As an example IOI have done this for 47's suit:
+Much like property aliases we can also name input forwarding whatever we want. As an example IOI have done this for 47's suit:
 
-![47's suit having specifically named input copying.](/img/suitmodding/propertyaliases/47_suit_inputcopying.png)
+![47's suit having specifically named input forwarding.](/img/suitmodding/propertyaliases/47_suit_inputcopying.png)
 
 But all we need to worry about is forwarding the constant vector events to the jacket's material entity, and the jeans' material entity. Let's go back to our jacket and do that.
 
@@ -84,7 +90,7 @@ But all we need to worry about is forwarding the constant vector events to the j
 
 ### The jacket
 
-With the jacket's template open, create a new object directly after `properties` named `inputCopying`. We will need 3 objects inside `inputCopying` for our 3 constant vectors that forward to the material entity named `base_male_jacket_bomber`. Feel free to copy them here and paste under `inputCopying`:
+With the jacket's template open, create a new object directly after `properties` named `inputForwardings`. We will need 3 objects inside `inputForwardings` for our 3 constant vectors that forward to the material entity named `base_male_jacket_bomber`. Feel free to copy them here and paste under `inputForwardings`:
 
 ```json
 "ConstantVector1D_06_Value": {
@@ -106,7 +112,7 @@ With the jacket's template open, create a new object directly after `properties`
 
 It should look like this when set up:
 
-![The jacket template with input copying hooked up.](/img/suitmodding/propertyaliases/corrected_jacket.png)
+![The jacket template with input forwarding hooked up.](/img/suitmodding/propertyaliases/corrected_jacket.png)
 
 We will also need to make sure that these 3 constant vectors `_op` parameters in the material entity are set to `eReplace`. Go to the `base_male_jacket_bomber` material entity and check.
 
@@ -125,11 +131,11 @@ At least `ConstantVector1D_01_Value_op` is set to `eReplace`, but `06` and `14` 
 },
 ```
 
-Now save your changes. Save it under `content/chunk0` with the file name `jacket_bomber_open`.
+Now save your changes. Save it under `content` with the file name `jacket_bomber_open`.
 
 ### The jeans
 
-Go back to the Street Smart outfit and open the factory for `Pants_Jeans_Skinny`. This template doesn't have any properties, so just make `inputCopying` after `blueprint`. Like before we forward our 3 constant vector events to the material entity, named `male_reg_pants_jeans`. Feel free to copy from here:
+Go back to the Street Smart outfit and open the factory for `Pants_Jeans_Skinny`. This template doesn't have any properties, so just make `inputForwardings` after `blueprint`. Like before we forward our 3 constant vector events to the material entity, named `male_reg_pants_jeans`. Feel free to copy from here:
 
 ```json
 "ConstantVector1D_06_Value": {
@@ -151,7 +157,7 @@ Go back to the Street Smart outfit and open the factory for `Pants_Jeans_Skinny`
 
 It should look like this when set up:
 
-![The jacket template with input copying hooked up.](/img/suitmodding/propertyaliases/corrected_jeans.png)
+![The jacket template with input forwarding hooked up.](/img/suitmodding/propertyaliases/corrected_jeans.png)
 
 Like with the jacket check the material entity `male_reg_pants_jeans` for our 3 constant vector `_op` parameters. `01` and `14` are present but not `06`. Feel free to copy it here and paste under properties.
 
@@ -162,7 +168,7 @@ Like with the jacket check the material entity `male_reg_pants_jeans` for our 3 
 },
 ```
 
-Now save your changes. Save it under `content/chunk0` with the file name `pants_jeans_skinny`.
+Now save your changes. Save it under `content` with the file name `pants_jeans_skinny`.
 
 Deploy and see that you should now be properly soggy, with the pants and jacket wet!
 

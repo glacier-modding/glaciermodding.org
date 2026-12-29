@@ -40,7 +40,7 @@ Click on the `Commit` button on the top of the left sidebar.
 
 We can see that there are a lot of changes under the `Unversioned Files` node in the `.idea` folder. These were created by WebStorm, and we do not need to include them in our repo, so let's tell git to ignore them.
 
-Switch back to the `Project` view by pressing the `Project` button on the top of the left sidebar and open the `.gitignore` file.
+Switch back to the `Project` view by pressing the `Project` button on the top of the left sidebar and open the `.gitignore` file next to `manifest.json`, or create it if there isn't one.
 
 Add this line at the end of the file:  
 ```.gitignore
@@ -154,21 +154,14 @@ It will output a message like this:
 ```
 Updating eb22775..33b085d
 Fast-forward
- .github/json-patch-schema.json                    |   16 +-
- .github/repository-schema.json                    |    9 +-
- .github/unlockables-schema.json                   |   16 +-
- .github/validate-mod-folder.js                    |  351 +-
- .github/validate.js                               |    6 +-
  .gitignore                                        |    3 +-
  README.md                                         |  103 +-
  blobs/images/campaign_demo/campaign_demo_tile.jpg |  Bin 0 -> 188003 bytes
- shared/chunk0/storyconfig.JSON.patch.json        |   25 +
  manifest.json                                     |   33 +-
- package-lock.json                                 | 7779 +++++++++++++++++++++
- 11 files changed, 8086 insertions(+), 255 deletions(-)
+ shared/Story Config/storyconfig.JSON.patch.json   |   25 +
+ 5 files changed, 134 insertions(+), 30 deletions(-)
  create mode 100644 blobs/images/campaign_demo/campaign_demo_tile.jpg
- create mode 100644 shared/chunk0/storyconfig.JSON.patch.json
- create mode 100644 package-lock.json
+ create mode 100644 shared/Story Config/storyconfig.JSON.patch.json
 ```
 Now your local `main` branch matches the `main` branch on the remote repository.
 

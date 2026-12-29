@@ -7,6 +7,8 @@ To learn more about how the Glacier 2 resource archives are used, read [these do
 
 Hitman 3 contains only chunk partitions, these can be found from `chunk0` to `chunk29` inside of the `runtime` folder.
 
+When you make a mod with [Simple Mod Framework](/docs/modding/hitman/tools/simple_mod_framework), you don't have to choose partitions: it puts your files, and the game files they use, where the game can load them. This page is for understanding how the game's own files are divided.
+
 To visualize the relationship between partitions, we can use the `Hitman 3 Chunk Hierarchy flowchart`. After locating the partition on the flowchart, all we need to do is follow the arrows. Using chunk27 (Paris) as an example, we can see the chunks are accessed in the following order:
 
 > chunk27 (Paris) -> chunk21 (Season 1) -> chunk8 (Legacy) -> chunk1 (Base) -> chunk0 (Boot).

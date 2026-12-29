@@ -4,7 +4,7 @@ description: A crash course in contributing to Hitman mods hosted on GitHub.
 
 # Contributing to GitHub Projects
 
-By using the official [Simple Mod Framework mod template](https://github.com/atampy25/smf-mod) on GitHub, mod creators can automatically handle changelogs and generating mod ZIP archives for distribution.
+By using the official [Simple Mod Framework mod template](https://github.com/hitman-rs/smf-mod) on GitHub, mod creators can automatically handle changelogs and generating mod ZIP archives for distribution.
 
 It also allows for greater collaboration such as for our [Unofficial Community Patch](https://github.com/glacier-modding/H3-Unofficial-Community-Patch) project.
 

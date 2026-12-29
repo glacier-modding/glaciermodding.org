@@ -14,11 +14,11 @@ Let's use the Raccoon scene's planning contract as an example and modify it to f
 
 We created a hash for this planning contract in the previous step. We will need to use that hashed value in hexadecimal format when naming our new planning contact file. Copy that value from the `menumapsetup_hitman_campaign_demo.entity.json` file.
 
-In the `shared/chunk0` folder, create a new folder named `Planning Contracts`, and in that folder create a new folder named `bank`
+In the `shared` folder, create a new folder named `Planning Contracts`, and in that folder create a new folder named `bank`
 
-In GlacierKit, go to the `Game content` tab and enter `scene_raccoon_basic.worldmapmetadata.json` and press enter. You will see the `scene_raccoon_basic.worldmapmetadata.json` file. Click it and click the `Extract file` button.
+In GlacierKit, go to the `Game content` tab and enter `scene_raccoon_basic.worldmapmetadata.json` and press enter. You will see the `scene_raccoon_basic.worldmapmetadata.json` file. Click it and click the `Extract as file` button.
 
-Navigate to the `shared/chunk0/Planning Contracts/bank` folder. For the file name, use the hashed value we copied from our `menumapsetup...` file (`0027913897DEC7E8`). You should now have a new file with the name: `0027913897DEC7E8.JSON`. It will also have created a file named `0027913897DEC7E8.JSON.meta`. We don't actually need that file, so we can delete it. 
+Navigate to the `shared/Planning Contracts/bank` folder. For the file name, use the hashed value we copied from our `menumapsetup...` file (`0027913897DEC7E8`). You should now have a new file with the name: `0027913897DEC7E8.JSON`. Keep the extension in capitals, as Simple Mod Framework ignores the file otherwise. GlacierKit will also ask where to save its metadata, `0027913897DEC7E8.JSON.metadata.json`. We don't actually need that file, so you can cancel that, or delete the file.
 
 ## Modifying the Planning Contract file
 
@@ -29,7 +29,7 @@ Right-click within the file and click `Format Document`.
 Now that it's formatted, let's change the `scene` field to point to our new scene. Delete the text in the value that is already there and replace it with:  
 `assembly:/_pro/scenes/missions/hitman_campaign_demo/mission_bank/scene_bank.entity`
 
-> Note that this is similar to the IOI string for our bank mission from the manifest, but it is missing the `[` at the start and the `].entitytemplate` at the end.
+> Note that this is the path of our bank mission's scene without the `[` at the start and the `].pc_entitytemplate` at the end. We will create that scene later.
 
 Delete all the entrances except for one.
 

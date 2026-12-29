@@ -8,15 +8,14 @@ description: Basic Retexture
 For this tutorial, we will go over a basic texture override for a suit. In broad steps, this is what we will do:
 
 -   Extract the texture we're looking for with GlacierKit
--   Convert the texture to a workable .tga with TonyTools
 -   Make our changes to the texture
--   Come up with a new hash for our texture (so we don't overwrite stock assets; that's bad practice!)
+-   Come up with a new path for our texture (so we don't overwrite stock assets; that's bad practice!)
 -   Open the suit's outfit entity with GlacierKit and override the suit's stock texture with our custom texture
 -   Package it all up in an SMF mod
 
 Before continuing, please make sure you have all the tools in the [requirements](.)!
 
-And before we start, you should start Simple Mod Framework and enable the **developer mode**. To do this, open Simple Mod Framework, click **More information**, and then **Enable developer mode**. This will come with a few benefits, such as being able to edit the mod manifest directly in SMF, and access to SMF's internal documentation. You can consult the docs by clicking the book icon on the left in SMF.
+And make sure you have enabled the **developer mode** in Simple Mod Framework. To do this, open Simple Mod Framework, go to the **Settings** page, and turn on **Enable mod developer mode**. This will come with a few benefits, such as being able to edit the mod manifest directly in SMF.
 
 ## Outfits
 
@@ -64,63 +63,56 @@ The file we are looking for is `00E99B14303AC484.TEXT 5F [assembly:/_pro/charact
 
 ![The shirt diffuse texture opened](/img/suitmodding/basicretexture/shirt_texture.png)
 
-Click **Extract file**. Place it somewhere that's easy to get to. GlacierKit will also export a meta file along with it; you can delete that as we won't need it.
+Click **Extract as PNG**. Place it somewhere that's easy to get to. GlacierKit saves two files: `00E99B14303AC484.texture.png`, which is the texture itself, and `00E99B14303AC484.texture.json`, which tells Simple Mod Framework how to turn the picture back into a texture of the game. Keep both.
 
-We're not completely done yet; look in the `References` tab, and you will find a `TEXD` file as well.
+:::info TEXT and TEXD
 
-We will also need to export this `TEXD` file. Glacier 2's textures always come in pairs: the `TEXT` contains a scaled down version of the texture for fast streaming, and the `TEXD` contains the full sized texture, both files have their own [mipmaps](https://en.wikipedia.org/wiki/Mipmap). HMTextureTools will still need both files as the `TEXT` file contains important metadata which the `TEXD` lacks. Extract this TEXD right next to its TEXT in the folder.
+Glacier 2's textures always come in pairs: the `TEXT` contains a scaled down version of the texture for fast streaming, and the `TEXD` contains the full sized texture. Both files have their own [mipmaps](https://en.wikipedia.org/wiki/Mipmap). GlacierKit reads both when it extracts a texture, and Simple Mod Framework makes both when it deploys your mod, so you only work with one picture.
 
-## Convert the Texture to .tga
+:::
 
-For this step we will be using `HMTextureTools.exe` from TonyTools, to convert our `TEXT` and `TEXD` to a format we can actually work with: TARGA.
+## Edit the Texture
 
-HMTextureTools is a **command-line interface program**, meaning it does **not have a user interface** and simply running the .exe will do nothing. You will need to open the Command Prompt in the TonyTools folder or create a `.BAT` file in the TonyTools folder. This is an **example** of the command you should run:
+Open the .png in your favorite image editing program and get creative. Edit it to your hearts content and save it when you're done. Keep it a PNG.
 
-```batch
-HMTextureTools.exe convert H3 "c:\My Extracted Files\00E99B14303AC484.TEXT" --texd "c:\My Extracted Files\0091D8EF5EAF2E40.TEXD" "c:\My Extracted Files\00E99B14303AC484~0091D8EF5EAF2E40.texture.tga"
-```
-
-Please make sure to change the paths to where the files are on your system.
-
-Here, we specify to HMTextureTools that we are **converting** a Hitman 3 asset. We specify first the path to the .TEXT file. Second, we flag that we also have a TEXD and give the path to that file. And finally, we specify the output, which is a TGA file.
-
-You will notice that we name the TGA file according to this format: `TEXT hash`~`TEXD hash`.texture.tga
-
-This will let Simple Mod Framework convert the .tga **back** to a `TEXT` and `TEXD` pair, using the information in the filename, which includes the .texture.tga ending. This saves us the trouble of having to do it ourselves as mod creators.
-
-HMTextureTools will also produce a .tonymeta file. Rename this extension to .meta and we will be ready to move on.
-
-## Edit the .tga
-
-Open the .tga in your favorite image editing program and get creative. Edit it to your hearts content and save it when you're done.
-
-## Make up New Hashes
+## Make up New Paths
 
 Now we have the suit's diffuse texture and we've made our changes to it. Is it time to bring it back into the game? Not quite; simply **replacing** stock assets is a dirty way of doing things, and the consequences of doing so can be difficult to anticipate. If it happens that another item in the game uses the texture, things can look really crazy in ways that you didn't intend. The correct procedure is to introduce it to the game as a new texture and edit the outfit to use our new texture.
 
-So we need to figure out a new `TEXT` hash and a new `TEXD` hash. GlacierKit has something that will help us do that, so open GlacierKit, and click the `Text tools` tab, the 2nd from the bottom.
-
-Anything you enter in the **Hash calculator** field will be hashed, and the output will be shown in the **Hex** and **Decimal** field. We want the hex number though. Now consider the `TEXT` and `TEXD` we've extracted. Their assembly paths are, respectively:
+So we need a new path for the `TEXT` and a new one for the `TEXD`. Consider the ones we've extracted. Their assembly paths are, respectively:
 
 -   \[assembly:/\_pro/characters/assets/hero/agent47/textures/male_reg_agent47_bangkok_shirt.texture?/diffuse_a.tex](ascolormap).pc_tex
 -   \[assembly:/\_pro/characters/assets/hero/agent47/textures/male_reg_agent47_bangkok_shirt.texture?/diffuse_a.tex](ascolormap).pc_mipblock1
 
-We can use these assembly paths to come up with some of our own. You don't _have_ to; you can type anything into the left field to make a hash, anything at all, but why deviate from the norm that IOI has set up? So let's tweak these paths to make our own assembly paths. Here's an example:
+We can use these assembly paths to come up with some of our own. You don't _have_ to; you can make up any path, but why deviate from the norm that IOI has set up? So let's tweak these paths to make our own assembly paths. Here's an example:
 
 -   \[assembly:/\_pro/characters/assets/hero/agent47/textures/my_cool_and_awesome_shirt.texture?/diffuse_a.tex](ascolormap).pc_tex
 -   \[assembly:/\_pro/characters/assets/hero/agent47/textures/my_cool_and_awesome_shirt.texture?/diffuse_a.tex](ascolormap).pc_mipblock1
 
-Let's put these two lines into the hash calculator, and it will give us `001F1D36FD5588E7` and `00366C40059C0978`, respectively. With this, let's rename our .texture.tga and .meta files to `001F1D36FD5588E7~00366C40059C0978.texture.tga` and `001F1D36FD5588E7~00366C40059C0978.texture.tga.meta`.
+Rename the two files to `my_cool_and_awesome_shirt.texture.png` and `my_cool_and_awesome_shirt.texture.json`. The names can be anything, as long as they are the same up to `.texture`.
 
-This means that Simple Mod Framework, when applying the mod, will use this information to convert our .tga to a `TEXT` with the hash `001F1D36FD5588E7` and a `TEXD` with the hash `00366C40059C0978`. Great!
+Open `my_cool_and_awesome_shirt.texture.json` in a text editor. The `text` and `texd` are the paths of the texture you extracted. Replace them with the new ones, and leave the rest as it is:
+
+```json
+    "text": "[assembly:/_pro/characters/assets/hero/agent47/textures/my_cool_and_awesome_shirt.texture?/diffuse_a.tex](ascolormap).pc_tex",
+    "texd": "[assembly:/_pro/characters/assets/hero/agent47/textures/my_cool_and_awesome_shirt.texture?/diffuse_a.tex](ascolormap).pc_mipblock1",
+```
+
+This means that Simple Mod Framework, when applying the mod, will convert our .png to a new `TEXT` and `TEXD` with these paths. Great!
+
+:::info Hashes
+
+The game itself doesn't use the paths, but a number made from each, a **hash**. Simple Mod Framework and GlacierKit make the hashes for you. If you ever need one yourself, use the **Hash calculator** in GlacierKit's `Text tools` tab, and copy the **Hex** field.
+
+:::
 
 ## Patch the Texture Change in the Outfit
 
 Now that we have an entirely new texture, it's time to use it.
 
-Let us first set up our mod project. Navigate to your Simple Mod Framework folder and open the `Mods` folder. Create a new folder in here called **MyName.MyCoolShirt**. *(Good convention suggests that you name your mod folders with your username, a period, and the mod's name, no spaces.)* Go into this folder and create a folder called **content**. In the content folder, create a new folder called **chunk0**. All the game's assets are segmented into chunks, it's not important to know right now but if you are curious you can [see this article](/docs/modding/hitman/guides/locating_locations.md).
+Let us first set up our mod project. Navigate to your Simple Mod Framework folder and open the `Mods` folder. Create a new folder in here called **MyName.MyCoolShirt**. *(The folder must have the same name as the mod's ID, which is your username, a period, and the mod's name, no spaces.)* Go into this folder and create a folder called **content**. 
 
-To recap, that folder structure is MyName.MyCoolShirt ➡ content ➡ chunk0.
+To recap, that folder structure is MyName.MyCoolShirt ➡ content.
 
 Open GlacierKit. We will need to select this mod folder. In the **Files** tab at the top, click the big button labeled **Select a project**. Navigate to the **MyName.MyCoolShirt** folder you just made and select it.
 
@@ -136,8 +128,8 @@ You'll see the entity's info on the screen on the right in standard JSON format.
         "Texture2D_01": {
 	        "type": "ZRuntimeResourceID",
 	        "value": {
-	    	    "resource": "001F1D36FD5588E7",
-	    	    "flag": "5F"
+	    	    "id": "[assembly:/_pro/characters/assets/hero/agent47/textures/my_cool_and_awesome_shirt.texture?/diffuse_a.tex](ascolormap).pc_tex",
+	    	    "type": "normal"
 	        }
         },
         "Texture2D_01_enab": {
@@ -146,7 +138,7 @@ You'll see the entity's info on the screen on the right in standard JSON format.
         },
 ```
 
-You recognize that hash in the `resource` parameter, right? That's right, it's our new `TEXT` hash! Paste the code snippet directly after the `"ConstantVector1D_06_Value_op"` property closes.
+You recognize that path in the `id` parameter, right? That's right, it's our new `TEXT` path! Paste the code snippet directly after the `"ConstantVector1D_06_Value_op"` property closes.
 
 If you've done it right, the entity should look like this:
 
@@ -199,8 +191,8 @@ If you've done it right, the entity should look like this:
 		"Texture2D_01": {
 			"type": "ZRuntimeResourceID",
 			"value": {
-				"resource": "001F1D36FD5588E7",
-				"flag": "5F"
+				"id": "[assembly:/_pro/characters/assets/hero/agent47/textures/my_cool_and_awesome_shirt.texture?/diffuse_a.tex](ascolormap).pc_tex",
+				"type": "normal"
 			}
 		},
 		"Texture2D_01_enab": {
@@ -223,9 +215,9 @@ If you've done it right, the entity should look like this:
 }
 ```
 
-These are all the changes we need to make. If you look at the open tab at the top of the window now, you have a diskette save button. Click the button, go into your **content** folder and then **chunk0** folder, and we will save our file. You can call it `myawesomeshirt`. This will make a patch file for the entity.
+These are all the changes we need to make. If you look at the open tab at the top of the window now, you have a diskette save button. Click the button, go into your **content** folder, and we will save our file. You can call it `myawesomeshirt`. This will make a patch file for the entity.
 
-We have our new texture, its meta file, and our entity patch. The last step is getting it into the game.
+We have our new texture, its `.texture.json` file, and our entity patch. The last step is getting it into the game.
 
 ## Making Our SMF Mod
 
@@ -235,14 +227,18 @@ Paste the following info into it. If GlacierKit asks for permission to access yo
 
 ```json
 {
-    "$schema": "https://raw.githubusercontent.com/atampy25/simple-mod-framework/main/Mod%20Manager/src/lib/manifest-schema.json",
+    "$schema": "https://raw.githubusercontent.com/hitman-rs/simple-mod-framework/main/docs/.gitbook/assets/manifest-schema.json",
     "id": "MyName.MyCoolShirt",
     "name": "My Cool Shirt",
     "description": "Makes the Casual Suit totally rad.",
     "authors": ["My Name"],
-    "frameworkVersion": "2.33.27",
     "version": "1.0.0",
-    "contentFolders": ["content"]
+    "frameworkVersion": "3.0.2",
+    "url": null,
+    "conditions": { "supportedGames": ["h3"] },
+    "data": {
+        "contentFolders": ["content"]
+    }
 }
 ```
 
@@ -252,24 +248,25 @@ If you edit the manifest with GlacierKit or Visual Studio Code, they will use th
 
 :::
 
-`frameworkVersion` is the version of the framework you are currently using. At the time of writing, the latest version is 2.33.27.
+`frameworkVersion` is the version of the framework you are currently using. At the time of writing, the latest version is 3.0.2. A mod can't be used with an older version than this.
+
+`url` is where the mod can be downloaded, which SMF uses to look for updates. Keep it `null` until you have released the mod.
 
 `contentFolders` in the manifest tells Simple Mod Framework what folders will be used for mod content.
 
-Enter the chunk0 folder and move the textures you created earlier there. So when all is said and done, this should be the tree structure of your mod:
+Move the two texture files you created earlier into the content folder. So when all is said and done, this should be the tree structure of your mod:
 
 ```
 📁MyName.MyCoolShirt
 ├── 📁content
-│   └── 📁chunk0
-│       ├── 001F1D36FD5588E7~00366C40059C0978.texture.tga
-│       ├── 001F1D36FD5588E7~00366C40059C0978.texture.tga.meta
-│       └── myawesomeshirt.entity.patch.json
+│   ├── my_cool_and_awesome_shirt.texture.json
+│   ├── my_cool_and_awesome_shirt.texture.png
+│   └── myawesomeshirt.entity.patch.json
 ├── manifest.json
 └── project.json
 ```
 
-That's all we need. Start Simple Mod Framework and click **Enable/disable mods**. Find your mod in the list under Available mods and click **Enable**, then **Apply** and watch it work for a minute. When it's done, close Simple Mod Framework and start up the game.
+That's all we need. Start Simple Mod Framework and go to the **Mods** page. Find your mod in the list under Available Mods and click **Enable**, then **Apply Mods** and watch it work for a moment. When it says **Deployment successful**, start up the game.
 
 Go into pre-planning at any level you like and choose the Casual Suit with Gloves. Start the level, and if you did everything right, the fruits of your labor should be before your eyes!
 

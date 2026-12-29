@@ -30,9 +30,9 @@ Open **Settings > Bulk Tool Settings**.
 
 ![Bulk Tool Settings](/img/navkit/tutorials/bulk_tool_settings.jpg)
 
-* **Game files output directory**: where the generated files are written, as `<directory>\<chunk>\<mission>\<hash>.<type>`, under the official resource hashes. That is the layout SMF expects in a mod's `content` folder, so pointing it at `...\Simple Mod Framework\Mods\<your mod>\content` lets the tool deploy the files for you. Before a mission starts, its old folders are removed, and a mission that fails is left with none, so it keeps its official files.
+* **Game files output directory**: where the generated files are written, as `<directory>\<chunk>\<mission>\<hash>.<type>`, under the official resource hashes. A mod's `content` folder can hold them like that, so pointing it at `<SMF folder>\Mods\<your mod>\content` lets the tool deploy the files for you. Before a mission starts, its old folders are removed, and a mission that fails is left with none, so it keeps its official files.
 * **Source files directory**: where the scene, geometry, map, Blender file, project and brick of each mission are kept when you ask for them (see below). It defaults to a `navkit-source` folder beside the game files output directory, and can't be inside it.
-* **Deploy with SMF v3** and **SMF v3 folder**: write the files for a Simple Mod Framework v3 mod instead. The output directory must then be a content folder listed in the mod's `manifest.json` in `<SMF v3 folder>\Mods\<mod>`, and the chunk folders are named after the game's partitions (such as `super` or `sheep`).
+* **Deploy with SMF v3** and **SMF v3 folder**: tick it and choose the folder that holds `Simple Mod Framework.exe`, to write the files for a mod of [Simple Mod Framework 3](/docs/modding/hitman/tools/simple_mod_framework) and deploy it. The output directory must be a content folder listed in the mod's `manifest.json` in `<SMF v3 folder>\Mods\<mod>`, and the chunk folders are named after the game's partitions (such as `super` or `sheep`). Untick it for a mod of version 2.
 
 ## Choosing the file types
 
@@ -75,7 +75,7 @@ To generate files for a brand-new mission, such as one a mod adds:
 
 A new mission stays listed, saved in `NavKitBulkGeneration.ini`, until you select it and press **Delete**.
 
-Its files are written to the chunk of its scene, and files that replace resources the scene already uses keep those resources' hashes. When the scene references no NAVP or AIRG, NavKit makes new ones, named after the scene as the game names its own: `[<scene>.navp].pc_navp` and `[<scene>_scene.airg].pc_airg`. They are written with the metadata SMF needs to add a resource (`.meta.json`, or `.metadata.json` for SMF v3), and a warning in the log names the property to point at each:
+Its files are written to the chunk of its scene, and files that replace resources the scene already uses keep those resources' hashes. When the scene references no NAVP or AIRG, NavKit makes new ones, named after the scene as the game names its own: `[<scene>.navp].pc_navp` and `[<scene>_scene.airg].pc_airg`. They are written with the metadata SMF needs to add a resource (`.metadata.json`), and a warning in the log names the property to point at each:
 
 * the NAVP: `m_NavpowerResourceID` of the scene's `ZPathfinderConfiguration`
 * the AIRG: `m_pGrid` of its `ZReasoningGridConfigEntity`
@@ -103,9 +103,9 @@ A variant scene, such as an escalation, uses its base mission's NAVP, AIRG and c
 
 When the queue is finished and the game files output directory is an SMF mod's `content` folder, the tool deploys and checks the files:
 
-1. If the mod isn't enabled in SMF, it enables it, as SMF's Mod Manager does, by adding it last in the load order in `Simple Mod Framework\config.json`.
-2. It closes HITMAN and runs SMF's `Deploy.exe`, which deploys every enabled mod. With **Deploy with SMF v3**, it adds the mod last in SMF v3's deploy order and runs its `deploy` command instead.
-3. It reads the deployed RPKG files and checks that the game will load each generated file. A mission whose file was replaced, for example by a mod later in SMF's load order, fails.
+1. If the mod isn't enabled in SMF, it enables it, by adding it last in the deploy order in SMF's `config.json`.
+2. It closes HITMAN and has SMF deploy every enabled mod. An error in SMF's `Deploy.log` fails the deployment.
+3. It reads the deployed RPKG files and checks that the game will load each generated file. A mission whose file was replaced, for example by a mod later in SMF's deploy order, fails.
 
 Pausing doesn't deploy. The files of every mission since the last deploy are deployed when the queue is finished. When the directory isn't an SMF mod's `content` folder, the files are only written.
 

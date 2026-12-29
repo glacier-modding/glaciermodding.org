@@ -36,11 +36,11 @@ NavKit builds the SCDAs of two kinds of scatter boxes:
 
 ### Adding a NavKit scatter box
 
-1. Copy [`navkit_scatter_box.entity.json`](https://github.com/glacier-modding/NavKit/tree/main/docs/scatter-box) to your mod's chunk folder. It is the template `[assembly:/navkit/templates/navkit_scatter_box.template?/navkit_scatter_box.entitytemplate].pc_entitytype`.
+1. Copy [`navkit_scatter_box.entity.json`](https://github.com/glacier-modding/NavKit/tree/main/docs/scatter-box) to your mod's `content` folder. It is the template `[assembly:/navkit/templates/navkit_scatter_box.template?/navkit_scatter_box.entitytemplate].pc_entitytype`.
 2. Add an entity of that type to your scene, with its position in the middle of the box. Set `m_vSize` (half the box's size), `m_vGlobalSize` (the whole size), `Primitive` (the PRIM to scatter), `m_fDensity`, the size and rotation ranges, and `m_eidParent` to the room the box is in, such as `000_Outside`. Leave `m_ScatterData` out for now. The [README next to the template](https://github.com/glacier-modding/NavKit/tree/main/docs/scatter-box) describes every property.
 3. Deploy the mod, start the mission, and [extract the scene](/docs/modding/hitman/tools/navkit/tutorials/extracting_scenes) and build its GLB.
 4. Build the SCDAs as described below.
-5. Copy the `.SCDA` and `.SCDA.meta.json` files to the same chunk folder, set the box's `m_ScatterData` to the path the log names (`"type": "ZRuntimeResourceID"`, flag `5F`), and deploy again.
+5. Copy the `.SCDA` and `.SCDA.metadata.json` files to the same folder, set the box's `m_ScatterData` to the path the log names (`"type": "ZRuntimeResourceID"`), and deploy again.
 
 Scattered plants are only drawn. To let characters hide in them, add box volumes over them to a `ZAIAreaEntity` (`m_aAreaVolumes`), and that area to the scene's `ZVegetationLVAContextEntity` (`m_Areas`).
 
@@ -57,6 +57,6 @@ Scattered plants are only drawn. To let characters hide in them, add box volumes
 
 3. Click **Build SCDAs**, or choose **Build > Build SCDAs from Scene and GLB**.
 
-NavKit spreads each box's mesh over the GLB's ground inside it, and writes `<hash>.SCDA` and `<hash>.SCDA.meta.json` to the `scda` folder in the output folder. The log names the `m_ScatterData` hash that a new box needs. The built SCDAs are shown in their boxes.
+NavKit spreads each box's mesh over the GLB's ground inside it, and writes `<hash>.SCDA` and `<hash>.SCDA.metadata.json` to the `scda` folder in the output folder. The log names the `m_ScatterData` hash that a new box needs. The built SCDAs are shown in their boxes.
 
 A [Glacier brick export](/docs/modding/hitman/tools/navkit/tutorials/glacier_brick) also builds the SCDAs of the scene's NavKit scatter boxes when a GLB is loaded.

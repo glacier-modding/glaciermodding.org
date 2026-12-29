@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
-title: Editing Character Meshes
-description: Importing, editing and exporting weighted (character) PRIMs
+title: Character Meshes
+description: Importing, editing, adding and exporting weighted (character) PRIMs
 ---
 
 Character meshes, like 47's suits, NPC outfits, heads and hands, are *weighted* prims: every vertex is bound to bones
@@ -23,12 +23,12 @@ Changing it doesn't change the suit in missions.
 :::
 
 ## 1. Extract the files
-Use [GlacierKit](https://github.com/atampy25/glacierkit/releases/latest), with the game selected in its settings
-(see [Editing Animations](/docs/modding/hitman/tools/blender/tutorials/editing_animations/index.md#1-find-and-extract-the-files)
+Use [GlacierKit](/glacierkit), with the game selected in its settings
+(see [Finding and Extracting Files](/docs/modding/hitman/tools/glacierkit/tutorials/finding_files)
 for how to search and extract).
 
- 1. Search for `00C32AB85F240E67`, click it, and click *Extract file*. Save it in an empty folder, keeping the name
-    GlacierKit suggests (`00C32AB85F240E67.PRIM`).
+ 1. Search for `00C32AB85F240E67`, click it, and click *Extract as file*. Save it in an empty folder, keeping the
+    name GlacierKit suggests (`00C32AB85F240E67.PRIM`), and save its `.metadata.json` next to it.
  2. In its *References*, click `00362C7336C3DBF9.BORG`, and extract it to the same folder.
 
 To find the mesh of another outfit, search for the outfit, and follow its *References* to the `PRIM`s it uses. A mesh
@@ -39,7 +39,7 @@ is weighted when its path ends in `.pc_weightedprim`.
     (<kbd>A</kbd>, then <kbd>X</kbd> > *Delete*).
  2. *File > Import > Glacier RenderPrimitive (.prim)*, and select `00C32AB85F240E67.PRIM`.
  3. *Use BoneRig* is ticked, and it shows *Using 00362C7336C3DBF9.BORG*: the add-on finds the `.borg` that the prim's
-    `.meta` names, in the same folder. If it's somewhere else, set *BoneRig Path* to it.
+    `.metadata.json` names, in the same folder. If it's somewhere else, set *BoneRig Path* to it.
  4. Click *Import PRIM Mesh*.
 
 This creates a collection named after the prim, an armature named after the `.borg`, and one mesh object per mesh of
@@ -61,7 +61,7 @@ Edit the meshes as you would any rigged mesh in Blender:
    an imported mesh that it should look like.
 
 Some meshes of the suit drive or follow cloth (the jacket tails and the tie). See
-[Editing Cloth](/docs/modding/hitman/tools/blender/tutorials/editing_cloth/index.md) for what to keep in mind there.
+[Cloth](/docs/modding/hitman/tools/blender/tutorials/editing_cloth/index.md) for what to keep in mind there.
 
 ## 4. Export to `.prim`
  1. *File > Export > Glacier RenderPrimitive (.prim)*.
@@ -76,9 +76,9 @@ armature imported from their BoneRig, the meshes aren't bound to an armature imp
 
 Meshes and vertices you didn't change are written back exactly as they were in the game.
 
-To use the mesh in the game, put it in the `content\chunk0` folder of a
-[Simple Mod Framework](https://github.com/atampy25/simple-mod-framework) mod, with the original's `.meta` (GlacierKit
-saves it with the `.PRIM`) next to it, and deploy the mod.
+To use the mesh in the game, put it in the `content` folder of a
+[Simple Mod Framework](/docs/modding/hitman/tools/simple_mod_framework) mod, with the `.metadata.json` that the add-on
+wrote next to it, and deploy the mod.
 
 ![47's signature suit, made bulkier in Blender, in game](/img/blender/tutorials/editing_weighted_meshes/weighted_suit.jpg)
 

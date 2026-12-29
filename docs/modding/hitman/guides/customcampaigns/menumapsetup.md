@@ -9,13 +9,13 @@ For this tutorial, we will go over patching the MenuMapSetup files. MenuMapSetup
 
 ## Creating the MenuMapSetup file
 
-In GlacierKit, on the `Files` tab, right-click on the `shared/chunk0` folder and click `New File`. Name it `menumapsetup_hitman_campaign_demo.entity.json` or something similar.
+In GlacierKit, on the `Files` tab, right-click on the `shared` folder and click `New File`. Name it `menumapsetup_hitman_campaign_demo.entity.json` or something similar.
 
-Click on this new file and switch to the `Metadata` tab. Let's give this file a `Factory hash` and `Blueprint hash`. For the `Factory hash`, let's use:  
+Click on this new file and switch to the `Metadata` tab. Let's give this file a `Factory` and `Blueprint`. For the `Factory`, let's use:  
 `[assembly:/_pro/scenes/bricks/menumapsetup_hitman_campaign_demo.brick].pc_entitytype`  
-You will notice that it converted the text (an IOI String) into a hexadecimal value (a "hash"). This is the format that the game uses. Since we started with an IOI string, GlacierKit added this IOI string to the "Custom Paths" for this project behind the scenes. You will notice that under the `Factory hash` text box, the IOI string you entered is shown.  
+This text is an IOI string: the path of the file. The game itself uses a hexadecimal value made from it (a "hash"). Simple Mod Framework makes that for you when it deploys the mod, so we can use the paths, which are easier to read.  
 
-For the Blueprint hash, let's use:  
+For the Blueprint, let's use:  
 `[assembly:/_pro/scenes/bricks/menumapsetup_hitman_campaign_demo.brick].pc_entityblueprint`
 
 Let's also make sure the `Entity Type` dropdown is set to `Brick`. 
@@ -30,8 +30,8 @@ Copy this json snippet:
 		"m_pMetaDataResource": {
 			"type": "ZRuntimeResourceID",
 			"value": {
-				"resource": "",
-				"flag": "5F"
+				"id": "",
+				"type": "normal"
 			}
 		}
 	}
@@ -49,18 +49,16 @@ The whole entity json should now look something like this:
 		"m_pMetaDataResource": {
 			"type": "ZRuntimeResourceID",
 			"value": {
-				"resource": "",
-				"flag": "5F"
+				"id": "",
+				"type": "normal"
 			}
 		}
 	}
 }
 ```
-Now that we have a menumap entity, we need to set the `resource` field of the `m_pMetaDataResource` property. This value is a hexadecimal representation of the hashed value of an IOI string for a planning contract. We will need to set this to the hashed value of our new planning contract.
+Now that we have a menumap entity, we need to set the `id` field of the `m_pMetaDataResource` property. This value is a hexadecimal representation of the hashed value of an IOI string for a planning contract. We will need to set this to the hashed value of our new planning contract.
 
-Let's use the IOI string `(planning_contract) greedy bank`. So we don't forget this IOI string, let's add it to the custom paths list for our project manually.
-
-In GlacierKit, click on the `Settings` button on the left sidebar. Scroll to the bottom of the `Custom paths` section and click the `Add an entry` button. Enter `(planning_contract) greedy bank` and press the `Continue` button.
+Let's use the IOI string `(planning_contract) greedy bank`. The planning contract's file will be named by the hash, so we use the hash here as well.
 
 ## Getting the hash for an IOI string
 GlacierKit has a handy tool to get the hashed value of an IOI string, in hexadecimal (Hex) and decimal format. Switch to the `Text tools` tab on the left sidebar.
@@ -70,7 +68,7 @@ In the `Hash calculator` text field enter `(planning_contract) greedy bank`.
 In the `Hex` field it will now have your hashed IOI string in hexadecimal format: `0027913897DEC7E8`. Click the copy icon next to it.
 
 ## Using the hashed value
-Going back to the `menumapsetup_hitman_demo_campaign.brick` file, in the `resource` field, paste in your hashed value.
+Going back to the `menumapsetup_hitman_demo_campaign.brick` file, in the `id` field, paste in your hashed value.
 
 The `Scene_Bank` node should now look like this:
 ```json
@@ -83,8 +81,8 @@ The `Scene_Bank` node should now look like this:
 		"m_pMetaDataResource": {
 			"type": "ZRuntimeResourceID",
 			"value": {
-				"resource": "0027913897DEC7E8",
-				"flag": "5F"
+				"id": "0027913897DEC7E8",
+				"type": "normal"
 			}
 		}
 	}
@@ -101,11 +99,11 @@ In GlacierKit, on the `Game content` tab, search for `mainmenu`, and click on th
 
 On the right panel, click the `Open in editor` button.
 
-On the `Metadata` tab, click the `Add an entry` button. Enter:
+On the `Metadata` tab, click the `Add an entry` button under `External scenes`. Enter:
 `[assembly:/_pro/scenes/bricks/menumapsetup_hitman_campaign_demo.brick].pc_entitytype`  
 and press the `Continue` button.
 
-Click the save button. Navigate to the `shared/chunk0` folder and enter the name `mainmenu`.
+Click the save button. Navigate to the `shared` folder and enter the name `mainmenu`.
 
 Click the `Save` button.
 
