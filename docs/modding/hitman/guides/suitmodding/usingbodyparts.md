@@ -7,7 +7,7 @@ description: Using zbodypartentity and material overrides
 
 Until now in the tutorial series we've told you to use finished clothing part templates found in `_part_library`. But using templates isn't the only way to assemble an outfit. It could be that a clothing mesh you want to use doesn't have a template. That's where you can use `zbodypartentity`.
 
-We will be looking at the Absolution Suit with Gloves as a reference. In GlacierKit, open **Game content** and search for `absolution_gloves_heroa_v0`. Open the `entitytemplate` in the editor. In the entity tree you will notice a whole bunch of entities starting with `Mesh_`. Click on `Mesh_Jacket`.
+We will be looking at the Absolution Suit with Gloves as a reference. In GlacierKit, open **Game content** and search for `absolution_gloves_heroa_v0`. Open the `entitytemplate` in the editor. In the entity tree you will notice a whole bunch of entities starting with `Mesh_`. Click `Mesh_Jacket`.
 
 ![Mesh_Jacket open in the tree.](/img/suitmodding/usingbodyparts/mesh_jacket.png)
 
@@ -17,7 +17,7 @@ This entity does *not* have all the fancy material properties that we are used t
 
 Scroll up in the tree and click the `agent47_jacket_02` entity.
 
-![Material entity open in the tree.](/img/suitmodding/usingbodyparts/material_template.png)
+![Material entity open in the tree.](/img/suitmodding/usingbodyparts/material_entity.png)
 
 This is a **material entity**. It works just the same as any other entity, and its role is to change the values of the given material instance. In this case, the `Mesh_Jacket` model's material, `agent47_jacket_02.mi`.
 
@@ -27,7 +27,7 @@ Material entities are linked to the *root outfit*, not the *zbodypartentity* its
 
 :::
 
-The key here then is the `Clients` array and `m_eidParent` value. The root outfit has to be present in both of these for the material entity to take effect.
+The key here is the `Clients` array and `m_eidParent` value. The root outfit has to be present in both of these for the material entity to take effect.
 
 ## Introducing a material entity to a zbodypartentity
 
@@ -81,20 +81,10 @@ As an example, the Casual Tourist suit uses a pair of boots that do not have a m
 
 Not to worry, GlacierKit can make this material entity for us.
 
-In the material instance's overview, click **Extract as JSON** and save the file into your mod content folder as `boots_derby_captoe_roundtip.material.json`.
+In the material instance's overview, click **Extract as JSON** and save the file into your mod content folder as `boots_derby_captoe_roundtip`.
 
 Now go to the **Files** tab, right click the file and click **Create Material Entity**. GlacierKit makes a new file next to it, `boots_derby_captoe_roundtip.material.entity.json`. This is the material entity, with all the properties of the material and its stock values.
 
 You can delete `boots_derby_captoe_roundtip.material.json` after this, as we don't change the material itself.
 
 You can now use this new material entity in your outfit. Create a new entity in your tree just like before. We already have the path for this material which is `[assembly:/_pro/characters/assets/_apparel/male/volumes_l01/shoes/materials/boots_derby_captoe_roundtip.mi]`, put `.pc_entitytype` and `.pc_entityblueprint` onto the end of it and that is your factory and blueprint respectively.
-
-:::caution
-
-This material entity is custom, which means *GlacierKit won't be able to give IntelliSense support*, because it can only do this for stock game entities.
-
-The properties you can use are derived from the material class or `MATE`. Consult the original `MATI` to find the `MATE` which in this instance is `[[assembly:/_pro/characters/materialclasses/basic.materialclass].fx](dx11).pc_mate`.
-
-Consult the reverse references of the `MATE` to find an existing material entity `TEMP` to find the usable properties. You can also open the material entity that GlacierKit made and look at the `overrides` object to find the properties and their stock values.
-
-:::
