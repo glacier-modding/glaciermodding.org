@@ -7,125 +7,133 @@ description: Patching suits with new parts
 
 For this tutorial, we will go over patching new parts to an outfit, like a hat or sunglasses. In broad steps, this is what we will do:
 
--   Start with an outfit we want to modify
--   Find something interesting to add to it
--   Open the outfit's entity with GlacierKit and add the new pieces
--   Package it all up in an SMF mod
+- Start our project
+- Find an outfit we want to modify
+- Find something interesting to add to it
+- Open the outfit's entity with GlacierKit and add the new pieces
+- Package it all up in an SMF mod
 
 Before continuing, please make sure you have all the tools in the [requirements](.) section. Ideally, you should get your feet wet with [basic retexturing](basicretexture.md) first to acclimate yourself to these tools.
 
 And make sure you have enabled the **developer mode** in Simple Mod Framework. To do this, open Simple Mod Framework, go to the **Settings** page, and turn on **Enable mod developer mode**. This will come with a few benefits, such as being able to edit the mod manifest directly in SMF.
 
+## Set Up the Project
+
+Firstly let's set up our project. We have already explained how to set up a mod project in the [previous chapter](basicretexture.md), but we will reiterate it here to make sure it sticks.
+
+Open **GlacierKit**. The first (top) tab will open automatically. Click **Create a local mod**.
+
+For **Mod ID** you can enter `MyName.AbsoSuitGlasses`.
+
+For **Mod name** you can enter `Absolution Suit with Glasses`.
+
+For **Author(s)** you can enter your name.
+
+Click **Create** and wait for the project to set up.
+
 ## Find a Suit to Modify
 
-You can find all of 47's outfits in GlacierKit by opening the **Game content** tab and searching for `agent47_outfits.template?`. This folder contains all of 47's outfits.
+You can find all of 47's outfits in GlacierKit by opening the **Game content** tab and searching for `agent47_outfits.template?/outfit`. This folder contains all of 47's outfits.
 
-For this tutorial we will be focusing on the Absolution Suit with Gloves which in the files is called `outfit_agent47_absolution_gloves_heroa_v0.entitytemplate`. Scroll past all the charsets in the list to find it.
+We are only looking for templates, so you can click the **Filter** dropdown and choose **Templates**.
+
+For this tutorial we will be focusing on the Absolution Suit with Gloves which in the files is called `outfit_agent47_absolution_gloves_heroa_v0.entitytemplate`. You can find it in the list or search for it explicitly.
+
+Click it to open the resource overview, then click **Open in editor**. The outfit is open as a tab, we will return to it later. You can close the resource overview tab now.
 
 ## Decide What to Add
 
 Finding accessories, clothing, and so on to use in your outfits can be as easy as finding an outfit in the game, searching for it in GlacierKit and opening the outfit's `template`. From there, you can simply copy and paste the part entity to your own outfit. You can also look for the raw models (so-called `PRIM` files).
 
-However, that is a little advanced for your first time, so for this tutorial, we will be adding a pair of sunglasses to the Absolution Suit. The easiest way to do that would be to copy and paste from another outfit. We will be using the Italian Suit's sunglasses. In the files the Italian Suit is called `outfit_agent47_sapienza_heroa_v0.entitytemplate`, it can be found further down in the `agent47_outfits.template?` folder in the game files.
+However, that is a little advanced for your first time, so for this tutorial, we will be adding a pair of sunglasses to the Absolution Suit. The easiest way to do that would be to copy and paste from another outfit. We will be using the Italian Suit's sunglasses.
 
 ## Open the Source Outfit
 
-Firstly let's set up our project. We have already explained how to set up a mod project in the [previous chapter](basicretexture.md), but we will reiterate it here to make sure it sticks. Navigate to your Simple Mod Framework folder and open the `Mods` folder. Create a new folder in here called **MyName.AbsoSuitGlasses**. *(The folder must have the same name as the mod's ID, which is your username, a period, and the mod's name, no spaces.)* Go into this folder and create a folder called **content**.
-
-To recap, that folder structure is MyName.AbsoSuitGlasses ➡ content.
-
-With GlacierKit started, we will need to select this mod folder. Click the big button labeled **Select a project**. Navigate to the **MyName.AbsoSuitGlasses** folder you just made and select it.
-
-Now, we will be opening the Italian Suit to copy its sunglasses entity so we can paste it onto the Absolution suit. Go to the **Game content** tab, second from the top that looks like a box. Then, search for `agent47_outfits.template?`. In the tree if you scroll past all the charsets you will find `outfit_agent47_sapienza_heroa_v0.entitytemplate`. Click it and you will see a bunch of information about it. Click the **Open in editor** button.
+In the files the Italian Suit is called `outfit_agent47_sapienza_heroa_v0.entitytemplate`. You can find it in the `agent47_outfits.template?/outfit` folder or search for it explicitly. Click it in the search results, and in the resource overview click **Open in editor**. You can then close the resource overview tab.
 
 In the tree, expand the parent entity named `OUTFIT_Agent47_Sapienza_HeroA_V0`. We're looking for the sunglasses, which can be found lower in the tree. In this case, the entity is named `Part_Glasses`. By clicking on it, the entity's details will appear in the right tab, like this:
 
 ```json
 {
-    "parent": "623a89a45e4ace1f",
-    "name": "Part_Glasses",
-    "factory": "[modules:/zbodypartentity.class].pc_entitytype",
-    "blueprint": "[modules:/zbodypartentity.class].pc_entityblueprint",
-    "properties": {
-        "m_pMeshResource": {
-            "type": "ZRuntimeResourceID",
-            "value": {
-                "id": "[assembly:/_pro/characters/assets/hero/agent47/geometry/male_reg_agent47_sapienza.wl2?/glasses.weightedprim](bodypart).pc_weightedprim",
-                "type": "normal"
-            }
-        },
-        "m_IsHiddenInVR": {
-            "type": "bool",
-            "value": true
-        }
+  "parent": "623a89a45e4ace1f",
+  "name": "Part_Glasses",
+  "factory": "[modules:/zbodypartentity.class].pc_entitytype",
+  "blueprint": "[modules:/zbodypartentity.class].pc_entityblueprint",
+  "properties": {
+    "m_pMeshResource": {
+      "type": "ZRuntimeResourceID",
+      "value": {
+        "id": "[assembly:/_pro/characters/assets/hero/agent47/geometry/male_reg_agent47_sapienza.wl2?/glasses.weightedprim](bodypart).pc_weightedprim",
+        "type": "normal"
+      }
+    },
+    "m_IsHiddenInVR": {
+      "type": "bool",
+      "value": true
     }
+  }
 }
 ```
 
-As you can see, this is a very simple and straight-forward entity called a *zbodypartentity*. All it does is make sure a model follows a skeleton rig, the rig being defined in the outfit itself.
+This is a very simple and straight-forward entity called a *zbodypartentity*. All it does is make sure a model follows a skeleton rig, the rig being defined in the outfit itself.
 
 It has only two properties. `m_IsHiddenInVR` is self-explanatory; VR users shouldn't see the glasses in front of their face. `m_pMeshResource` dictates what model the bodypart entity should use, which in this case is the Italian Suit's aviator sunglasses. By editing the `id` parameter, you can use any `PRIM` as a body part as long as it's rigged to a skeleton. We can tell by the ending `.pc_weightedprim` that this is a model rigged to a skeleton, or *weighted*.
 
 Nice, this is what we're looking for.
 
-Right-click Part_Glasses in the tree and mouse over **Clipboard**. Click **Copy**. The whole entity is now in your clipboard, and you can paste it into any text editor if you want to save it for later.
+Right-click Part_Glasses in the tree, and mouse over **Clipboard**. Click **Copy**. The whole entity is now in your clipboard, and you can paste it into any text editor if you want to save it for later.
 
 ## Open the Destination Outfit
 
-Now, let's load the Absolution Suit entity. In the game content search bar to the left, click `outfit_agent47_absolution_gloves_heroa_v0.entitytemplate` in the search results and then click **Open in editor**. The entity will be opened as a new tab.
+Go back to the Absolution Suit tab.
 
-With the Part_Glasses entity you copied in your clipboard, right-click the root entity `OUTFIT_Agent47_Absolution_Gloves_HeroA_V0`, mouse over **Clipboard** and click **Paste**. Expand the entity and look in the tree, and you should now see Part_Glasses further down.
+With the Part_Glasses entity you copied in your clipboard, right-click the root entity `OUTFIT_Agent47_Absolution_Gloves_HeroA_V0`, mouse over **Clipboard** and click **Paste**. Expand the entity and look in the tree, and you should now see the Part_Glasses entity attached further down.
 
 There is one final step before we're done. The root entity has an array of body parts that it should render. We'll need to add the sunglasses to this array for the body part to show up in-game.
 
-Right-click Part_Glasses and click **Copy ID**. Now, click the root entity `OUTFIT_Agent47_Absolution_Gloves_HeroA_V0` and scroll down until you find `m_aBodyParts`. Here, you will find all the body part pieces the outfit is made of. 47's head, hands, jacket, pants, shoes, etc. Add a comma to the last body part, press enter to make a new line, and paste in the ID of the Part_Glasses entity that you just copied. Make sure it's enclosed in quotes like all the others. Finally, ensure it says _Valid entity_ just above the editing panel and not _Invalid entity_.
+Right-click Part_Glasses and click **Copy ID**. Now, click the root entity `OUTFIT_Agent47_Absolution_Gloves_HeroA_V0` and scroll down until you find `m_aBodyParts`. Here, you will find all the body part pieces the outfit is made of. 47's head, hands, jacket, pants, shoes, etc.
 
-Now that the sunglasses body part is in the array, click the diskette save button on the Absolution suit entity's tab. Navigate to your **content** folder. Name the file `absolution_glasses` and save it.
+Add a comma to the last body part in the array, press enter to make a new line, press double quote (two will appear and your text cursor will be inside them), and paste in the ID of the Part_Glasses entity that you just copied. Make sure it's enclosed in quotes like all the others. Finally, ensure it says *Valid entity* just above the editing panel and not *Invalid entity*.
 
-## Make Our SMF Mod
+Now that the sunglasses body part is in the array, click the diskette save button (or press CTRL-S) on the Absolution suit entity's tab.
 
-In GlacierKit, click the **Files** tab to the left, at the very top. Right click the **MyName.AbsoSuitGlasses** folder and click **New File**. Call it **manifest.json** and hit enter. Click the file to open it.
+The file browser will open your project folder. Right-click and create a new folder, call it `content`. Open the `content` folder. Name the file `absolution_glasses` and save it.
 
-Paste the following info into it. If GlacierKit asks for permission to access your clipboard, click **Allow**.
+## Finish Our SMF Mod
 
-```json
-{
-    "$schema": "https://raw.githubusercontent.com/hitman-rs/simple-mod-framework/main/docs/.gitbook/assets/manifest-schema.json",
-    "id": "MyName.AbsoSuitGlasses",
-    "name": "Absolution Suit with Glasses",
-    "description": "Makes the Absolution Suit much cooler.",
-    "authors": ["My Name"],
-    "version": "1.0.0",
-    "frameworkVersion": "3.0.2",
-    "url": null,
-    "conditions": { "supportedGames": ["h3"] },
-    "data": {
-        "contentFolders": ["content"]
-    }
-}
-```
+You can now close the open tabs in GlacierKit. Click the **Files** tab to the left, at the very top. Click `manifest.json`.
 
-:::tip VSCode Schema
+:::tip Manifest validation
 
-If you edit the manifest with GlacierKit or Visual Studio Code, they will use the schema you imported with the first line to help you validate your manifest. That is, if you make any errors or write anything invalid, the editor can point it out to you. This is why we first recommend VSCode or GlacierKit as editors.
+We first hand recommend you edit manifests with GlacierKit as it has a built-in schema for error checking and assistance. If you know what you are doing and prefer to edit the manifest in something like VS Code you may want to use a schema by inserting the following line at the top of the JSON object:
+
+`"$schema": "https://raw.githubusercontent.com/hitman-rs/simple-mod-framework/refs/heads/main/docs/.gitbook/assets/manifest-schema.json"`
 
 :::
 
-`frameworkVersion` is the version of the framework you are currently using. At the time of writing, the latest version is 3.0.2. A mod can't be used with an older version than this.
+To deploy the mod, we need to set up the content folder. Compare your current manifest with this:
 
-`url` is where the mod can be downloaded, which SMF uses to look for updates. Keep it `null` until you have released the mod.
-
-`contentFolders` in the manifest tells Simple Mod Framework what folders will be used for mod content.
-
-When all is said and done, this should be the tree structure of your mod:
-
+```json
+{
+  "id": "MyName.AbsoSuitGlasses",
+  "name": "Absolution Suit with Glasses",
+  "description": "Makes the Absolution Suit much cooler.",
+  "authors": ["My Name"],
+  "version": "0.1.0",
+  "frameworkVersion": "3.0.0",
+  "url": null,
+  "conditions": { "supportedGames": ["h3"] },
+  "data": {
+    "contentFolders": [
+      "content"
+    ]
+  }
+}
 ```
-📁MyName.AbsoSuitGlasses
-├── 📁content
-│   └── absolution_glasses.entity.patch.json
-├── manifest.json
-└── project.json
-```
+
+What you have to do is add the `data` object, and the `contentFolders` array under it. Thanks to the schema, whenever you write a comma and write a double quote, GlacierKit will help you by suggesting the possible valid keys you can create. This is a feature known as **Intellisense**.
+
+Save your manifest after making these changes.
 
 That's all we need. Next, start Simple Mod Framework and go to the **Mods** page. From there, you'll want to find your mod in the list under Available Mods and click **Enable**, then **Apply Mods**, and watch it work for a moment. When it says **Deployment successful**, start up the game.
 
@@ -145,7 +153,9 @@ In seasons 2 and 3 of Hitman, IO switched to a more templated model of building 
 
 It is also worth mentioning that seasons 2 and 3 have a different skeleton compared to season 1. So, introducing models from season 1 to an outfit built on a season 2 or 3 skeleton, or vice versa, will look completely bizarre and broken. There are ways to get around that by converting the model to a new skeleton with [Rebone](/docs/modding/hitman/tools/rebone.md), but that is for advanced users.
 
-And one final note on models and templates: you can use any that the game has, from any level. The game's files are split in [partitions](/docs/modding/hitman/guides/locating_locations.md), and a starter suit normally only has access to those that are always loaded, but Simple Mod Framework makes sure that everything your outfit uses is loaded with it. The one exception are files that IOI have deleted in an update of the game. To use one of those, add it to `restoreResources` in the `data` of your manifest:
+And one final note on models and templates: you can use any that the game has, from any level. The game's files are split in [partitions](/docs/modding/hitman/guides/locating_locations.md), and a starter suit would normally only have access to those that are always loaded, but Simple Mod Framework makes sure that everything your outfit uses is loaded with it, so partitions are usually not a consideration that has to be made when developing mods.
+
+The one exception are files that IOI have deleted in an update of the game. To use one of those, add it to `restoreResources` in the `data` of your manifest:
 
 ```json
     "data": {
@@ -154,4 +164,4 @@ And one final note on models and templates: you can use any that the game has, f
     }
 ```
 
-It is an array, so it can take more than one entry, and each can be a hash or a path.
+It is an array, so it can take more than one entry, and each can be a hash or a path. If you are attempting to use a deleted resource, both GlacierKit and Simple Mod Framework will raise a warning.
