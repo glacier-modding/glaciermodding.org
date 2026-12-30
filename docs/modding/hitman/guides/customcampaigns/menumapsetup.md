@@ -68,7 +68,7 @@ In the `Hash calculator` text field enter `(planning_contract) greedy bank`.
 In the `Hex` field it will now have your hashed IOI string in hexadecimal format: `0027913897DEC7E8`. Click the copy icon next to it.
 
 ## Using the hashed value
-Going back to the `menumapsetup_hitman_demo_campaign.brick` file, in the `id` field, paste in your hashed value.
+Going back to the `menumapsetup_hitman_campaign_demo.entity.json` file, in the `id` field, paste in your hashed value.
 
 The `Scene_Bank` node should now look like this:
 ```json
@@ -89,7 +89,7 @@ The `Scene_Bank` node should now look like this:
 }
 ```
 
-Click the save icon on the `menumapsetup_hitman_demo_campaign.brick` file or press `Ctrl + S`.
+Click the save icon on the `menumapsetup_hitman_campaign_demo.entity.json` file or press `Ctrl + S`.
 
 ## Patching the `mainmenu` entity
 

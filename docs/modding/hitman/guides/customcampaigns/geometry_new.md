@@ -113,7 +113,7 @@ Create a new folder named `modland/Geometry` and copy these files to that folder
 Rename the `.entity.json` file to `modtown_geomentity.entity.json`.
 
 Open the `0001A27B58E548FD.PRIM.metadata.json` file in a regular text editor like VS Code, or WebStorm, and in the `references` array, replace the `id` value of the object with:  
-`[assembly:/_pro/environment/materials/generic/wall/concrete_bare_weathered_b_light.mi].pc_mi`
+`[assembly:/_pro/environment/materials/generic/wall/concrete_bare_weathered_b_light.mi].pc_mi`  
 and save the file.
 
 In GlacierKit, open the new `modtown_geomentity.entity.json` file and set the `Factory` to:  
@@ -136,7 +136,7 @@ Drag it to be the root entity node, and delete the `Scene` node. Copy the `modto
 
 On the `Tree` view, right-click on the `modtown` node and make a new entity named `modtown_geomentity`. In the contents, replace everything after the `parent` node with:
 ```json
-	"name": "modland_geomentity",
+	"name": "modtown_geomentity",
 	"factory": "[assembly:/_pro/environment/geometry/modtown/modtown.prim].pc_entitytype",
 	"blueprint": "[assembly:/templates/geometrytemplatestaticcoll.template?/geomentity01.entitytemplate].pc_entityblueprint",
 	"properties": {
@@ -165,7 +165,7 @@ On the `Tree` view, right-click on the `modtown` node and make a new entity name
 ```
 Copy the root `modtown` node's id and set `modtown_geomentity`'s `m_eidParent > value` to that id. 
 
-Right-click on the `modland_geomentity` node and click `Create New` and name it `metal_copper_b`, and in its contents, replace everything after the `parent` field with:  
+Right-click on the `modtown_geomentity` node and click `Create Entity` and name it `metal_copper_b`, and in its contents, replace everything after the `parent` field with:  
 ```json
 	"name": "metal_copper_b",
 	"factory": "[assembly:/_pro/environment/materials/generic/metal/metal_copper_b.mi].pc_entitytype",
@@ -193,7 +193,7 @@ Right-click on the `modland_geomentity` node and click `Create New` and name it 
 		"Texture2D_03": {
 			"type": "ZRuntimeResourceID",
 			"value": {
-				"id": "[assembly:/_pro/environment/textures/custom/metal/metal_brushed_green_a.texture?/specular_a.tex](ascolormap).pc_tex",
+				"id": "[assembly:/_pro/environment/textures/generic/metal/metal_brushed_a.texture?/specular_a.tex](ascolormap).pc_tex",
 				"type": "normal"
 			}
 		},
@@ -237,7 +237,7 @@ Right-click on the `modland_geomentity` node and click `Create New` and name it 
 }
 ```
 
-Add the `modland_geomentity` entity id to the `Clients` value array, and to the `m_eidParent` value.
+Add the `modtown_geomentity` entity id to the `Clients` value array, and to the `m_eidParent` value.
 
 ## Adding the new geometry to the scenario
 
@@ -338,4 +338,4 @@ Here are some examples:
 > Modlandia tile  
 
 ## Next Steps
-We can use our campaign in offline mode only, as it can't work in online mode with the official online server, but we can make it work in online mode with the Peacock server by making a plugin. It's not as hard as it sounds. In the next step we'll make the Peacock plugin. 
+Our mission has its own geometry now, but Super Targetman just stands there. On the next page, we'll give him something to do. 

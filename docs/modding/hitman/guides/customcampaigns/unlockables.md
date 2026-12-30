@@ -15,11 +15,12 @@ In GlacierKit, on the `Game content` tab, search for unlockables. Open the `asse
 ![unlockables.jpg](/img/customcampaigns/unlockables.jpg)
 
 ## Adding a new entry for the starting location 
-Click the `New Item` button and click on the new item. In the editor for your new entry, set the contents to:
+Click the `New item` button and click on the new item. In the editor for your new entry, set the contents to:
 
 ```json
 {
     "Id": "STARTING_LOCATION_BANK_CEO_OFFICE",
+    "Guid": "[NEW GENERATED UUID]",
     "Type": "access",
     "Subtype": "startinglocation",
     "ImageId": null,
@@ -41,11 +42,13 @@ Click the `New Item` button and click on the new item. In the editor for your ne
 
 Note, the `STARTING_LOCATION_BANK_CEO_OFFICE` text matches what we set in the manifest for `UI_STARTING_LOCATION_BANK_CEO_OFFICE_DEFAULT_NAME` and `UI_STARTING_LOCATION_BANK_CEO_OFFICE_DESC`. This is how the game knows to use those strings for this location, so they will need to match.
 
-Set the `RepositoryId` to the value copied from the repositories file in the previous step.  
+Replace `[NEW GENERATED UUID]` with a new UUID generated with GlacierKit.
+
+Set the `RepositoryId` to the value copied from the repository file in the previous step.  
 
 ![unlockables_ceo_office.jpg](/img/customcampaigns/unlockables_ceo_office.jpg)
 
-Click the save button. Navigate to the `shared` folder and set the name to something like `campaign_demo`. Similarly to the repository file we created in the previous section, the only important part of the name is `.unlockables.json`, so you can name it whatever you'd like, but for this tutorial we'll refer to it as `campaign_demo.unlockables.json`.
+Click the save button. Navigate to the `shared` folder and set the name to something like `hitman_campaign_demo`. Similarly to the repository file we created in the previous section, the only important part of the name is `.unlockables.json`, so you can name it whatever you'd like, but for this tutorial we'll refer to it as `hitman_campaign_demo.unlockables.json`.
 
 
 ## Next Steps

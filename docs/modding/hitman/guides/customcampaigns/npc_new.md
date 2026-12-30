@@ -33,7 +33,7 @@ In full, it should now look like this:
 Press the save button.
 
 ## Adding Repository entries for the NPC and Outfit 
-In GlacierKit, open the `campaign_demo.repository.json` file.
+In GlacierKit, open the `hitman_campaign_demo.repository.json` file.
 
 Let's create our outfit repository entry. Click the `New item` button, select the new item, and set the `Editor` text to be:
 ```json
@@ -118,25 +118,25 @@ Switch to the `Tree` view.
 
 Let's copy an outfit from the New York outfits and modify it. For this example, we'll use the Mateo NPC outfit.
 
-Go to the `Game content` tab and search for `outfit_` and check the `Separete tree by partition` checkbox. Scroll down to the `greedy > assembly > _pro > characters > templates > raccoon > char_raccoon_unique.template?` folder and expand it. Click on the `outfit_raccoon_unique_headofsecurity_m_actor_v0.entitytemplate` node and click the `Open in editor` button.
+Go to the `Game content` tab and search for `outfit_` and check the `Separate tree by partition` checkbox. Scroll down to the `greedy > assembly > _pro > characters > templates > raccoon > char_raccoon_unique.template?` folder and expand it. Click on the `outfit_raccoon_unique_headofsecurity_m_actor_v0.entitytemplate` node and click the `Open in editor` button.
 
 On the `Tree` tab, right-click on the root `OUTFIT_Raccoon_Unique_HeadOfSecurity_M_Actor_v0` node and click `Clipboard > Copy`.
 
 Switch back to the `outfit_target_mctargetface_v0.entity.json` file. Right-click on the `Scene` and click `Clipboard > Paste`.
 
-Now it is a child node of the `Scene` node, but we actually want it at the root. Drag the `OUTFIT_Raccoon_Unique_Lieutenant_M_Actor_v0` node to the root of the tree. It will now be on the same level as the `Scene` node.
+Now it is a child node of the `Scene` node, but we actually want it at the root. Drag the `OUTFIT_Raccoon_Unique_HeadOfSecurity_M_Actor_v0` node to the root of the tree. It will now be on the same level as the `Scene` node.
 
 We also need to set this node to be the root entity. Click on the new entity, and copy the entity id from under the `Editor` panel header text.
 
-Switch to the `Metadata` tab. Replace the value into the `Root entity` text field with the id you copied.
+Switch to the `Metadata` tab. Replace the value in the `Root entity` text field with the id you copied.
 
 Switch back to the `Tree` tab and delete the `Scene` node.
 
-Click on the `OUTFIT_Raccoon_Unique_Lieutenant_M_Actor_v0` node and change the name field to `OUTFIT_TargetMcTargetface_Actor_v0`.
+Click on the `OUTFIT_Raccoon_Unique_HeadOfSecurity_M_Actor_v0` node and change the name field to `OUTFIT_TargetMcTargetface_Actor_v0`.
 
 ## Modifying an existing outfit
 
-Let's delete Mateo's badge. Expand the `OUTFIT_Raccoon_Unique_Lieutenant_M_Actor_v0` node. If we expand the `Spine2_Attacher_01` node, we can see that the badge is a child node of that. Right-click the `Spine2_Attacher_01` node and click `Delete`.
+Let's delete Mateo's badge. Expand the `OUTFIT_TargetMcTargetface_Actor_v0` node. If we expand the `Spine2_Attacher_01` node, we can see that the badge is a child node of that. Right-click the `Spine2_Attacher_01` node and click `Delete`.
 
 Let's also delete Mateo's walkie-talkie. As with the Spine attacher, the Pelvis Attacher has the walkie-talkie as a child node. Right-click the `Pelvis_Attacher` node and click `Delete`.
 
@@ -169,9 +169,9 @@ and set the `Blueprint` to:
 Switch to the `Tree` view.
 
 ## Copying an existing character set
-Let's copy the charset for Fabien and modify it.
+Let's copy the charset for Mateo and modify it.
 
-Go to the `Game content` tab and search for `charset_` and check the `Separete tree by partition` checkbox. Scroll down to the `greedy > assembly > _pro > characters > templates > raccoon > char_raccoon_unique.template?` folder and expand it. Click on the `charset_raccoon_unique_headofsecurity_m.entitytemplate` node and click the `Open in editor` button. Switch to the `Tree` view.
+Go to the `Game content` tab and search for `charset_` and check the `Separate tree by partition` checkbox. Scroll down to the `greedy > assembly > _pro > characters > templates > raccoon > char_raccoon_unique.template?` folder and expand it. Click on the `charset_raccoon_unique_headofsecurity_m.entitytemplate` node and click the `Open in editor` button. Switch to the `Tree` view.
 
 Right-click on the `CHARSET_Raccoon_Unique_HeadOfSecurity_M` node and click `Clipboard > Copy`.
 
@@ -181,7 +181,7 @@ Now it is a child node of the `Scene` node, but we actually want it at the root.
 
 We also need to set this node to be the root entity. Click the new entity, and copy the entity id from under the `Editor` panel header text.
 
-Switch to the `Metadata` tab. Replace the value into the `Root entity` text field with the id you copied.
+Switch to the `Metadata` tab. Replace the value in the `Root entity` text field with the id you copied.
 
 Switch back to the `Tree` tab and delete the `Scene` node.
 
@@ -311,7 +311,7 @@ Replace the `factory` and `blueprint` lines with this:
 	"blueprint": "[assembly:/_pro/characters/templates/hitman_campaign_demo/charset_target_mctargetface.entitytemplate].pc_entityblueprint"
 ```
 
-Copy the id of the new `CHARSET_TargetMcTargetface` entity and in the `Target McTargetface` entity, paste it into the `m_aCharSet` value array. It should look something like this:
+Copy the id of the new `CHARSET_TargetMcTargetface` entity and in the `Target McTargetface` entity, paste it into the `m_aCharSets` value array. It should look something like this:
 ```json
     "m_aCharSets": {
       "type": "TArray<SEntityTemplateReference>",

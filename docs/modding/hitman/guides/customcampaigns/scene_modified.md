@@ -192,7 +192,7 @@ We now start in the CEO's Office.
 
 While we're at it, let's also remove the existing CEO, Athena Savalas.  
 
-In GlacierKit, go to the `Metadata` tab, and switch to the `Override deletes` tab. Set the contents to:
+In GlacierKit, go to the `Overrides` tab of the `scenario_bank.entity.json` file, and switch to the `Override deletes` tab. Set the contents to:
 
 ```json
 [

@@ -204,7 +204,7 @@ git checkout -b next-release
 ```
 And let's also push this new branch to the remote repo. Enter:
 ```batch
-git push
+git push -u origin head
 ```
 Now that the next-release branch is on the remote repo, we can make another new branch for our next feature, which will be more setup, so let's call it `more-setup`. Enter:
 ```batch
