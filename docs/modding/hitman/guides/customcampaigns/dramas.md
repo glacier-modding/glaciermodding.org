@@ -119,11 +119,11 @@ Click on the `Loop Act 1` node and replace everything after the `parent` field w
 				"rotation": {
 					"x": 0,
 					"y": 0,
-					"z": 0
+					"z": 180
 				},
 				"position": {
-					"x": -4,
-					"y": 4,
+					"x": 15,
+					"y": -4.4,
 					"z": 0
 				}
 			}
@@ -172,11 +172,11 @@ Click on the `Loop Act 2` node and replace everything after the `parent` field w
 				"rotation": {
 					"x": 0,
 					"y": 0,
-					"z": -90
+					"z": 90
 				},
 				"position": {
-					"x": -4,
-					"y": -4,
+					"x": 19.4,
+					"y": -16,
 					"z": 0
 				}
 			}
@@ -224,11 +224,11 @@ Click on the `Loop Act 3` node and replace everything after the `parent` field w
 				"rotation": {
 					"x": 0,
 					"y": 0,
-					"z": 180
+					"z": 0
 				},
 				"position": {
-					"x": 3,
-					"y": -6,
+					"x": 25,
+					"y": -31.6,
 					"z": 0
 				}
 			}
@@ -277,9 +277,13 @@ These are the important properties of an act:
 | `m_MovementType` | `MT_WALK` walks to the act. `MT_IGNORE_POSITION` does the act wherever the NPC is. |
 | `m_AlignRotation` | `RA_EXACT` faces exactly the way that the act does, `RA_LOOSE` roughly, and `RA_NONE` ignores the rotation. |
 
-> The positions in this guide are for the flat floor from the [Creating a New Mission](scene_new.md) page. If you've made your own geometry since then, the acts need to be on your walkable area. While the mission is running with the ZHMModSDK Editor, move 47 to a good place, then in GlacierKit right-click on the act and click `Editor > Move to Player Position` and `Editor > Adjust Rotation to Player`.
+> The positions in this guide are for the Modtown geometry from the [last page](geometry_new.md): from the building, along the big box wall, and around its corner. If you've made something else, the acts need to be on your own walkable area. While the mission is running with the ZHMModSDK Editor, move 47 to a good place, then in GlacierKit right-click on the act and click `Editor > Move to Player Position` and `Editor > Adjust Rotation to Player`.
 
 Press the save button, redeploy, relaunch, and start the mission. Super Targetman should walk between his three acts.
+
+![dramas_loop_desk.jpg](/img/customcampaigns/dramas_loop_desk.jpg)
+
+![dramas_loop_wall.jpg](/img/customcampaigns/dramas_loop_wall.jpg)
 
 ## Finding more acts
 In GlacierKit, on the `Game content` tab, set the dropdown to `Templates` and search for `act_mr_stand`. The names tell what they are: `mr` acts are for male NPCs and `fr` acts are for female NPCs, and then `stand` or `sit`, and what the NPC does.
@@ -406,8 +410,8 @@ Click on the `Nervous Act 1` node and replace everything after the `parent` fiel
 					"z": 0
 				},
 				"position": {
-					"x": 0,
-					"y": -4,
+					"x": 17,
+					"y": -21,
 					"z": 0
 				}
 			}
@@ -457,8 +461,8 @@ Click on the `Nervous Act 2` node and replace everything after the `parent` fiel
 					"z": 0
 				},
 				"position": {
-					"x": 0,
-					"y": -7,
+					"x": 17,
+					"y": -26,
 					"z": 0
 				}
 			}
@@ -523,6 +527,8 @@ A pin can signal as many entities as you'd like.
 
 Press the save button, redeploy, relaunch, and start the mission. After crossing his arms, Super Targetman should do his two nervous acts, and then go back to his loop. He won't get nervous again.
 
+![dramas_nervous.jpg](/img/customcampaigns/dramas_nervous.jpg)
+
 ## Playing it again after a while
 To play a drama more than once, set `m_bTerminateOnDone` to `false`, and use `m_nCooldown` to set how many seconds it has to wait before it can start again:
 ```json
@@ -569,5 +575,7 @@ A drama is also a condition itself: it has the exposed entities `Playing`, `Paus
 * If the NPC doesn't walk to an act, check in NavKit that the act is on the NAVP, and that the NAVP is connected from there to where the NPC is.
 * With GlacierKit connected to the game, you can right-click on the name of a pin in the contents of an entity, for instance `OnStart`, and click `Signal pin in-game`. That way you can try each step without waiting for the one before it.
 
+To compare your files with a working example, look at [scenario_modtown.entity.json](https://github.com/dbierek/HitmanCampaignDemo/blob/main/modland/scenario_modtown.entity.json) in the Hitman Campaign Demo mod.
+
 ## Next Steps
-Super Targetman now has a routine. On the next page, we'll use pins to change how he behaves while he does it.
+Super Targetman now has a routine. On the next page, we'll use the same thing to fill the town with civilians.

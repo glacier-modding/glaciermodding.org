@@ -1,5 +1,5 @@
 ---
-sidebar_position: 19
+sidebar_position: 23
 description: Creating a Peacock Plugin
 ---
 
@@ -95,6 +95,9 @@ That's it for this guide! After following this guide, you should now be able to:
 5. Use NavKit
 6. Create new geometry
 7. Give NPCs dramas with multiple acts, and have them interact with each other
-8. Use trigger volumes
+8. Fill a mission with civilians and guards
+9. Use trigger volumes
+10. Add items, places to hide bodies, and objectives
+11. Play an intro when the mission starts
 
 Good luck and have fun creating custom campaigns!

@@ -1,11 +1,11 @@
 ---
-sidebar_position: 16
+sidebar_position: 17
 description: Using pins to change what an NPC does and to react to it
 ---
 
 # Pins That Affect NPCs
 
-On the last page, we used pins to go from one act to the next. For this tutorial, we will use pins to change how Super Targetman behaves, and to notice when something happens to him.
+In the dramas, we used pins to go from one act to the next. For this tutorial, we will use pins to change how Super Targetman behaves, and to notice when something happens to him.
 
 ## How pins reach an NPC
 You might expect to signal a pin on the NPC entity itself, but the game hardly ever does that. Instead, it uses small helper entities. Each one has a property that points to an NPC, or to a role in a drama, and pins that do one thing to that NPC, or tell when something happens to them.
@@ -74,7 +74,7 @@ It doesn't do anything yet. Something has to signal `Set` to turn it on, and `Cl
 	}
 }
 ```
-> If you've added `SetFalse` to `OnDone` on the last page, keep it next to `Clear`.
+> If you've added `SetFalse` to `OnDone` on the [Creating Dramas](dramas.md) page, keep it next to `Clear`.
 
 These are some of the other things that an AI modifier can turn off. They are all of the type `bool`:
 
@@ -175,7 +175,7 @@ Then add them to the `events` of the `Nervous Proxy` node:
 }
 ```
 
-## Knowing when an NPC is dead
+## Knowing when an NPC is dead or knocked out
 A `zactordeathentity` works the other way around: it tells us when something has happened to the NPC.
 
 Right-click on the `NPCs > Super Targetman` node and create an entity named `Super Targetman Death`. Replace everything after the `parent` field with:
@@ -192,14 +192,17 @@ Right-click on the `NPCs > Super Targetman` node and create an entity named `Sup
 	},
 	"events": {
 		"OnDead": {
-			"SetTrue": ["[ID OF Super Targetman Is Dead]"]
+			"SetTrue": ["[ID OF Super Targetman Is Down]"]
+		},
+		"OnPacified": {
+			"SetTrue": ["[ID OF Super Targetman Is Down]"]
 		}
 	}
 }
 ```
-In the same place, create an entity named `Super Targetman Is Dead`:
+In the same place, create an entity named `Super Targetman Is Down`:
 ```json
-	"name": "Super Targetman Is Dead",
+	"name": "Super Targetman Is Down",
 	"factory": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_basic.entitytemplate].pc_entitytype",
 	"blueprint": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_basic.entitytemplate].pc_entityblueprint",
 	"properties": {
@@ -210,9 +213,7 @@ In the same place, create an entity named `Super Targetman Is Dead`:
 	}
 }
 ```
-Now the mission remembers that he is dead, and any drama can use that as a condition. We'll use it on the next page.
-
-`OnDead` only fires when he is killed. If you want to know when he is knocked out as well, also connect `OnPacified`.
+`OnDead` fires when he is killed, and `OnPacified` when he is knocked out. Either way, the mission now remembers that he is down, and anything can use that as a condition. We'll use it on the next page.
 
 The same entity can also kill the NPC, with its `KillActor` pin. The game uses `KillByAccident` for things like a trap in the scenery, so that it counts as an accident.
 
@@ -237,7 +238,11 @@ The easiest way to find a line is to open the scenario of a mission in GlacierKi
 ## Testing
 Press the save button, redeploy, relaunch, and start the mission. When Super Targetman gets nervous, he should walk faster and say something, and a coin shouldn't distract him.
 
+![npc_pins_nervous.jpg](/img/customcampaigns/npc_pins_nervous.jpg)
+
 To test one entity at a time, connect GlacierKit to the game, open the entity, right-click on the name of the pin in its `events` and click `Signal pin in-game`.
+
+To compare your files with a working example, look at [scenario_modtown.entity.json](https://github.com/dbierek/HitmanCampaignDemo/blob/main/modland/scenario_modtown.entity.json) in the Hitman Campaign Demo mod.
 
 ## Next Steps
 All of this was about one NPC. On the next page, we'll add another one, and have them talk to each other.

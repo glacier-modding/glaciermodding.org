@@ -1,5 +1,5 @@
 ---
-sidebar_position: 18
+sidebar_position: 19
 description: Making things happen when 47 or an NPC enters an area
 ---
 
@@ -28,8 +28,8 @@ Click on the `47 Nearby Box` node and replace everything after the `parent` fiel
 					"z": 0
 				},
 				"position": {
-					"x": 0,
-					"y": -5,
+					"x": 15,
+					"y": -12,
 					"z": 1.5
 				}
 			}
@@ -169,11 +169,11 @@ Right-click on the `NPCs > Dramas` node and create an entity named `Notice 47`. 
 				"rotation": {
 					"x": 0,
 					"y": 0,
-					"z": 180
+					"z": 90
 				},
 				"position": {
-					"x": 0,
-					"y": -7,
+					"x": 18.5,
+					"y": -12,
 					"z": 0
 				}
 			}
@@ -232,6 +232,8 @@ Right-click on the `NPCs > Dramas` node and create an entity named `Notice 47`. 
 Replace all the ids, and add `Notice 47` to the `m_aHigherPriority` list of the `Super Targetman Loop` node.
 
 Press the save button, redeploy, relaunch, and start the mission. Walk 47 into the area. Super Targetman should come over, say something, and go back to his loop. After 30 seconds, he can do it again.
+
+![trigger_volumes_notice.jpg](/img/customcampaigns/trigger_volumes_notice.jpg)
 
 > The trigger is a **start** condition here, so the drama keeps going when 47 leaves. If 47 has to stay for it, put it in `m_aEnableConditions` instead.
 
@@ -379,8 +381,7 @@ To combine a sphere with boxes, use `volumetriggercharacter` instead, and list `
 * If the trigger is for an NPC, check that `m_TriggerOnActorAlive` is `true`.
 * With GlacierKit connected to the game, open the trigger, right-click on `OnTrue` in its `events`, and click `Signal pin in-game`. If that works, the problem is the area. If it doesn't, it's what comes after.
 
-## Making a new release
-We've added a lot, so now would be a good time to make a new GitHub release. Follow a similar procedure as we did on the [Committing to GitHub](github_commit.md) page.
+To compare your files with a working example, look at [scenario_modtown.entity.json](https://github.com/dbierek/HitmanCampaignDemo/blob/main/modland/scenario_modtown.entity.json) in the Hitman Campaign Demo mod.
 
 ## Next Steps
-Our mission now has NPCs with something to do, who react to each other and to 47. On the last page, we'll make the campaign complete in online mode with a Peacock plugin.
+Our mission now has NPCs with something to do, who react to each other and to 47. On the next page, we'll give 47 something to use against them, by adding items and a place to hide bodies.
