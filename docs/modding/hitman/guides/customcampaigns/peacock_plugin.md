@@ -1,5 +1,5 @@
 ---
-sidebar_position: 15
+sidebar_position: 19
 description: Creating a Peacock Plugin
 ---
 
@@ -89,9 +89,12 @@ And that's all there is to it! Redeploy the mod in SMF and the next time you res
 
 That's it for this guide! After following this guide, you should now be able to:
 1. Create a custom campaign
-2. Modify and existing mission
+2. Modify an existing mission
 3. Create a new mission from scratch
 4. Create new NPCs
 5. Use NavKit
+6. Create new geometry
+7. Give NPCs dramas with multiple acts, and have them interact with each other
+8. Use trigger volumes
 
 Good luck and have fun creating custom campaigns!
