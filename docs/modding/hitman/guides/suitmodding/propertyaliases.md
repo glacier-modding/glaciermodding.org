@@ -19,11 +19,11 @@ Right click the factory path and click **Open factory in new tab.** This is the 
 
 ![The jacket template open](/img/suitmodding/propertyaliases/jacket_template.png)
 
-The top layer entity is just a blank zentity. It's essentially a clean slate and needs to be configured. It needs to pass our constant vectors along to material entities down the tree. For this, property aliases are used.
+The top layer entity is just a `zentity` - a dumb clean slate that does nothing on its own and needs configuration. It needs to pass our constant vectors along to material entities down the tree. For this, property aliases are used.
 
 For example, by *exposing* the `Mesh` entity's `m_pMeshResource` property through a property alias, we can easily change the `m_pMeshResource` directly through the template's properties as we need to, in an outfit for example.
 
-The same is true for `Diffuse_Color_01_Value` and `ConstantVector1D_01_Value`. Consider the top-most property alias:
+The same is true for `Diffuse_Color_01_Value` and `ConstantVector1D_01_Value`. Consider the open property alias in the screenshot:
 
 ```json
 "ConstantVector1D_01_Value": [
@@ -34,7 +34,7 @@ The same is true for `Diffuse_Color_01_Value` and `ConstantVector1D_01_Value`. C
 ]
 ```
 
-This simply means that any `ConstantVector1D_01_Value` supplied to the template will be *forwarded* to the sub-entity `4bcc2cbe47581fe1` with the property `ConstantVector1D_01_Value`.
+This simply means that any `ConstantVector1D_01_Value` supplied to the template will be applied to the template's child entity `4bcc2cbe47581fe1` with the property `ConstantVector1D_01_Value`.
 
 The property alias itself can be named whatever we want, as long as the `originalProperty` is the correct property name. And we can supply multiple subentities for each property alias. As an example this is perfectly valid:
 
@@ -51,7 +51,7 @@ The property alias itself can be named whatever we want, as long as the `origina
 ]
 ```
 
-Then in an outfit where we implement the template, both of these constant vectors would be changed if we supply a property like this:
+Then in an outfit where we implement the template, both of these properties would be changed if we supply a property like this:
 
 ```json
 "Shinyness": {
@@ -62,12 +62,6 @@ Then in an outfit where we implement the template, both of these constant vector
 
 ## Input forwarding
 
-:::info
-
-This was called *input copying* before, and the screenshots on this page still show it under that name, `inputCopying`. In GlacierKit 2 it is `inputForwardings`.
-
-:::
-
 Input forwarding is a related concept to property aliases but you are forwarding events instead. The wet logic fires events at the clothing templates, but since there is no input forwarding to forward the event to the material entity inside, nothing happens.
 
 The beanie and the t-shirt in the Street Smart outfit actually have this set up already. Let's look at the t-shirt for a reference.
@@ -76,13 +70,13 @@ The beanie and the t-shirt in the Street Smart outfit actually have this set up 
 
 Go back to the Street Smart outfit, find the t-shirt and open its factory.
 
-![The T-shirt templates input forwarding forwarding events.](/img/suitmodding/propertyaliases/inputcopying.png)
+![The T-shirt templates input forwarding forwarding events.](/img/suitmodding/propertyaliases/inputforwarding.png)
 
-The format is slightly different to the property aliases but you should be able to follow the flow. When the template receives a `ConstantVector1D_06_Value` (bump map strength) event from the wet logic, it forwards it to an array of entities, which right now is only the `base_male_shirt_regular` sub-entity.
+The format is slightly different to the property aliases but you should be able to follow the flow. When the template receives a `ConstantVector1D_06_Value` (bump map strength) event from the wet logic, it forwards it to an array of entities, which right now is only the `base_male_shirt_regular` entity.
 
 Much like property aliases we can also name input forwarding whatever we want. As an example IOI have done this for 47's suit:
 
-![47's suit having specifically named input forwarding.](/img/suitmodding/propertyaliases/47_suit_inputcopying.png)
+![47's suit having specifically named input forwarding.](/img/suitmodding/propertyaliases/47_suit_inputforwarding.png)
 
 But all we need to worry about is forwarding the constant vector events to the jacket's material entity, and the jeans' material entity. Let's go back to our jacket and do that.
 
