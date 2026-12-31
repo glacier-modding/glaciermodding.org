@@ -55,7 +55,7 @@ In the `scenario_modtown.entity.json` file, right-click on the `Scenario_Modtown
 				},
 				"position": {
 					"x": 12,
-					"y": -7,
+					"y": -9,
 					"z": 0
 				}
 			}

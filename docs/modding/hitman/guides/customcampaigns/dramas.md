@@ -123,7 +123,7 @@ Click on the `Loop Act 1` node and replace everything after the `parent` field w
 				},
 				"position": {
 					"x": 15,
-					"y": -4.4,
+					"y": -6.4,
 					"z": 0
 				}
 			}
@@ -571,7 +571,7 @@ A drama is also a condition itself: it has the exposed entities `Playing`, `Paus
 
 ## If the drama doesn't play
 * If the NPC doesn't move at all, check that the role is in the `m_aRoles` of the drama, that the `m_rOriginalDrama` of the proxy is the drama, and that `OnStart` of the proxy starts the first act.
-* If the NPC stops after an act, check the `OnActTimeout` of that act, and that `m_fActTimeout` isn't `-1`.
+* If the NPC stops after an act, check the `OnActTimeout` of that act, and that `m_fActTimeout` isn't `-1`. Some acts, such as `act_mr_stand_look_left_right`, are over after one animation, and then `OnActTimeout` doesn't fire either. Use one that repeats, such as `act_mr_stand_armscrossed`.
 * If the NPC doesn't walk to an act, check in NavKit that the act is on the NAVP, and that the NAVP is connected from there to where the NPC is.
 * With GlacierKit connected to the game, you can right-click on the name of a pin in the contents of an entity, for instance `OnStart`, and click `Signal pin in-game`. That way you can try each step without waiting for the one before it.
 

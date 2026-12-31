@@ -1,5 +1,5 @@
 ---
-sidebar_position: 22
+sidebar_position: 34
 description: Playing an intro when the mission starts
 ---
 
@@ -24,88 +24,8 @@ The game calls its cutscenes sequences. Everything that happens in one is on a t
 
 All of the positions in the sequence are positions in the scene, so they have to fit your level.
 
-## Adding the guards
-First, we need two guards, one on each side of the door. We'll use an outfit from the game, in the same way as on the [Adding Civilians](civilians.md) page.
-
-In GlacierKit, open the `outfits_gecko.brick` file from the `Game content` tab again. In the tree, right-click on the `Golden_Guard_PenthouseGuard_M_PRO176606` node, click `Clipboard > Copy`, and paste it on the `Scene` node of the `outfits_modtown.entity.json` file. Press the save button.
-
-In the `scenario_modtown.entity.json` file, right-click on the `Scenario_Modtown > NPCs` node and create an entity named `Guard 01`. Replace everything after the `parent` field with:
-```json
-	"name": "Guard 01",
-	"factory": "[assembly:/templates/gameplay/ai2/actors.template?/npcactor.entitytemplate].pc_entitytype",
-	"blueprint": "[assembly:/templates/gameplay/ai2/actors.template?/npcactor.entitytemplate].pc_entityblueprint",
-	"properties": {
-		"m_mTransform": {
-			"type": "SMatrix43",
-			"value": {
-				"rotation": {
-					"x": 0,
-					"y": 0,
-					"z": 90
-				},
-				"position": {
-					"x": 12.1,
-					"y": 1.8,
-					"z": 0
-				}
-			}
-		},
-		"RepositoryId": {
-			"type": "ZGuid",
-			"value": "16c1020a-98dc-46d6-a992-3212b6e8a5de"
-		},
-		"m_OutfitRepositoryID": {
-			"type": "ZGuid",
-			"value": "f0a52fef-608a-4fa8-9fd6-bd5c15506188"
-		},
-		"m_nOutfitVariation": {
-			"type": "int32",
-			"value": 0
-		},
-		"m_sActorName": {
-			"type": "ZString",
-			"value": "Zaheer Pasha"
-		},
-		"m_nOutfitCharset": {
-			"type": "int32",
-			"value": 0
-		},
-		"m_nWeaponIndex": {
-			"type": "int32",
-			"value": 1
-		},
-		"m_nGrenadeIndex": {
-			"type": "int32",
-			"value": 1
-		},
-		"m_eidParent": {
-			"type": "SEntityTemplateReference",
-			"value": "fffffffffffffffe",
-			"postInit": true
-		}
-	},
-	"subsets": {
-		"AudioEmitters": [
-			"fffffffffffffffe"
-		],
-		"Replicable": [
-			"fffffffffffffffe"
-		]
-	}
-}
-```
-The outfit is one for guards, so that already makes him a guard: he reacts to crimes, and he shoots. `m_nWeaponIndex` and `m_nGrenadeIndex` choose what he carries from the list of the outfit.
-
-Then make a copy of him, named `Guard 02`. These are the differences:
-
-| Guard | `RepositoryId` | `m_sActorName` | Position | `m_nOutfitVariation` | `z` rotation |
-|---|---|---|---|---|---|
-| `Guard 01` | `16c1020a-98dc-46d6-a992-3212b6e8a5de` | `Zaheer Pasha` | `12.1, 1.8, 0` | `0` | `90` |
-| `Guard 02` | `18c92a85-067f-465f-9dad-e526ee1d5077` | `Sayyed Arif` | `12.1, -1.8, 0` | `1` | `90` |
-
-They don't have a drama, so they stay where they are.
-
-![sequences_guards.jpg](/img/customcampaigns/sequences_guards.jpg)
+## The guards
+The intro shows `Guard 01` and `Guard 02`, who stand at the door of the house since the [Trespassing and Hostile Zones](zones.md) page. We don't have to change anything about them.
 
 ## Adding the sequence
 A sequence has a lot of entities, so we won't make them all by hand. Download the [seq_modtown_intro.entity.json](/files/customcampaigns/seq_modtown_intro.entity.json) file, and save it outside of your mod folder, as we only need it to copy from. Open it in GlacierKit.
@@ -215,9 +135,9 @@ A sequence doesn't have to be an intro. Signal the `Start` pin of the `ZSequence
 * If the guards are invisible, check that their outfit is in the `outfits_modtown.entity.json` file.
 
 ## Making a new release
-We've added a lot, so now would be a good time to make a new GitHub release. Follow a similar procedure as we did on the [Committing to GitHub](github_commit.md) page.
+We've added a lot, so now would be a good time to make a new version of the mod. On the `Git` tab of GlacierKit, choose `New feature` for the type, enter a message such as `bring modtown to life`, and click `Commit and sync`, as described on the [Saving Your Work with Git](github_commit.md) page.
 
 To compare your files with a working example, look at [scenario_modtown.entity.json](https://github.com/dbierek/HitmanCampaignDemo/blob/main/modland/scenario_modtown.entity.json) in the Hitman Campaign Demo mod.
 
 ## Next Steps
-Our mission now has a beginning, objectives, and a town full of NPCs. On the last page, we'll make the campaign complete in online mode with a Peacock plugin.
+Our mission has a beginning now. On the next page, we'll give it two endings: 47 will jump off the edge of the town, or ride off it on the motorcycle.

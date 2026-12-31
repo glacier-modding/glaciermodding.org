@@ -35,7 +35,7 @@ The hammer needs something to lie on. In the `scenario_modtown.entity.json` file
 				},
 				"position": {
 					"x": 15,
-					"y": -3.1,
+					"y": -5.1,
 					"z": 0
 				}
 			}
@@ -84,7 +84,7 @@ And one named `Hammer`:
 				},
 				"position": {
 					"x": 15.6,
-					"y": -3.2,
+					"y": -5.2,
 					"z": 1.03
 				}
 			}
@@ -109,7 +109,7 @@ Replace `[ID OF Hammer Key]` with the id of that entity. The `x` rotation of `90
 If you don't want the item to be there from the start, set `m_bSpawnOnStart` to `false`, and signal `SpawnItem` when it should appear.
 
 ## Giving an item to an NPC
-An NPC can carry items in their pockets, and drops them when knocked out or killed. Super Targetman will carry a USB stick with a kill list on it. On the next page, we'll make it an objective to get it.
+An NPC can carry items in their pockets, and drops them when knocked out or killed. Super Targetman will carry a USB stick with a kill list on it. On the [Creating Objectives](objectives.md) page, we'll make it an objective to get it.
 
 ### Making our own item
 The game has several USB sticks, but each of them has a name that belongs to a mission. So let's copy one and give it our own name.
@@ -246,4 +246,4 @@ If an item isn't there, check that the UUID in the key is right, and that the it
 To compare your files with a working example, look at [scenario_modtown.entity.json](https://github.com/dbierek/HitmanCampaignDemo/blob/main/modland/scenario_modtown.entity.json) in the Hitman Campaign Demo mod.
 
 ## Next Steps
-Now there is something to collect, and a reason to be careful. On the next page, we'll make objectives out of it.
+Now there is something to collect, and a reason to be careful. On the next page, we'll add more buildings, and guards who don't let just anyone in.

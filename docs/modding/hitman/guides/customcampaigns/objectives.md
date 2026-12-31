@@ -1,5 +1,5 @@
 ---
-sidebar_position: 21
+sidebar_position: 22
 description: Required and optional objectives, and the events behind them
 ---
 
@@ -57,7 +57,7 @@ Open the `shared/Mission Contracts/mission_modtown.contract.json` file. We made 
 With `SuccessEvent`, it waits for a single event. That is the short way to write an objective, and it's enough for a kill.
 
 ## Collecting an item
-On the [last page](items_hiding_places.md), we gave Super Targetman a USB stick. Add this to the `Objectives` array:
+On the [Adding Items and Hiding Places](items_hiding_places.md) page, we gave Super Targetman a USB stick. Add this to the `Objectives` array:
 ```json
 {
 	"Id": "[NEW GENERATED UUID]",
@@ -166,6 +166,36 @@ If NPCs are not a target, killing them costs points. Because he is listed in an 
 The game doesn't have an event for every prop. For those, the scene can send an event of its own.
 
 ### The rubber duck
+The duck will be in the guardhouse, in the hostile area of the [last page](zones.md). First it needs a desk, in the `400_Guardhouse` node:
+```json
+	"name": "Duck Desk",
+	"factory": "[assembly:/_pro/environment/templates/props/furniture/antique_furniture_a.template?/medieval_oak_desk_a.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/environment/templates/props/furniture/antique_furniture_a.template?/medieval_oak_desk_a.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"m_mTransform": {
+			"type": "SMatrix43",
+			"value": {
+				"rotation": {
+					"x": 0,
+					"y": 0,
+					"z": 90
+				},
+				"position": {
+					"x": 3.05,
+					"y": 0,
+					"z": 0
+				}
+			}
+		},
+		"m_eidParent": {
+			"type": "SEntityTemplateReference",
+			"value": "[ID OF 400_Guardhouse]",
+			"postInit": true
+		}
+	}
+}
+```
+
 In the `scenario_modtown.entity.json` file, right-click on the `Gameplay > Setpieces` node and create an entity named `Rubber Duck`:
 ```json
 	"name": "Rubber Duck",
@@ -178,11 +208,11 @@ In the `scenario_modtown.entity.json` file, right-click on the `Gameplay > Setpi
 				"rotation": {
 					"x": 0,
 					"y": 0,
-					"z": 200
+					"z": 70
 				},
 				"position": {
-					"x": 14.5,
-					"y": -3.2,
+					"x": 56.9,
+					"y": -29.6,
 					"z": 1
 				}
 			}
@@ -205,6 +235,8 @@ In the `scenario_modtown.entity.json` file, right-click on the `Gameplay > Setpi
 }
 ```
 This duck is from the sniper missions. It bursts when it is shot, and its `OnHit` pin fires. Hitting it with something doesn't work, so 47 needs a gun for this one. `Texture2D_01` is its color.
+
+![objectives_duck.jpg](/img/customcampaigns/objectives_duck.jpg)
 
 ### Sending the event
 In the same place, create an entity named `Rubber Duck Destroyed`:
@@ -256,6 +288,275 @@ This one doesn't need a condition, since nothing else sends that event.
 
 It also needs a picture for the mission menu. Save one as `blobs/images/campaign_demo/modtown/rubber_duck.jpg`, with 693 x 517 pixels like the others.
 
+### Checking on the duck
+Super Targetman loves his duck, so he should look after it now and then. That also gives 47 a reason to wait for him there. In the `NPCs > Dramas` node, create an entity named `Duck Check`, and in that, create the others.
+
+`Duck Check`:
+```json
+	"name": "Duck Check",
+	"factory": "[assembly:/_pro/design/actor/dramasystem2.template?/dramasituation.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/design/actor/dramasystem2.template?/dramasituation.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"m_aRoles": {
+			"type": "TArray<SEntityTemplateReference>",
+			"value": ["[ID OF Duck Check Role]"],
+			"postInit": true
+		},
+		"m_aStartConditions": {
+			"type": "TArray<SEntityTemplateReference>",
+			"value": ["[ID OF Duck Check Conditions]"],
+			"postInit": true
+		},
+		"m_bTerminateOnDone": {
+			"type": "bool",
+			"value": false
+		},
+		"m_aHigherPriority": {
+			"type": "TArray<SEntityTemplateReference>",
+			"value": ["[ID OF Phone Meeting]"],
+			"postInit": true
+		}
+	}
+}
+```
+`Duck Check Role`:
+```json
+	"name": "Duck Check Role",
+	"factory": "[assembly:/_pro/design/actor/dramasystem2.template?/role.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/design/actor/dramasystem2.template?/role.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"m_rActorProvider": {
+			"type": "SEntityTemplateReference",
+			"value": "[ID OF Super Targetman]",
+			"postInit": true
+		}
+	}
+}
+```
+`Duck Check Proxy`:
+```json
+	"name": "Duck Check Proxy",
+	"factory": "[assembly:/_pro/design/actor/dramasystem2.template?/dramasituationproxy.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/design/actor/dramasystem2.template?/dramasituationproxy.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"m_rOriginalDrama": {
+			"type": "SEntityTemplateReference",
+			"value": "[ID OF Duck Check]",
+			"postInit": true
+		}
+	},
+	"events": {
+		"OnStart": {
+			"Start": ["[ID OF Duck Check Act]"]
+		},
+		"OnDone": {
+			"SetFalse": ["[ID OF Duck Check Ready]"],
+			"Done": ["[ID OF Sidekick Waits Outside Proxy]"]
+		}
+	}
+}
+```
+`Duck Check Ready`:
+```json
+	"name": "Duck Check Ready",
+	"factory": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_basic.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_basic.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"m_bValue": {
+			"type": "bool",
+			"value": false
+		}
+	}
+}
+```
+`Duck Check Conditions`:
+```json
+	"name": "Duck Check Conditions",
+	"factory": "[assembly:/_pro/design/actor/spsystem.template?/enableconditions.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/design/actor/spsystem.template?/enableconditions.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"m_aValues": {
+			"type": "TArray<SEntityTemplateReference>",
+			"value": ["[ID OF Duck Check Ready]"],
+			"postInit": true
+		}
+	}
+}
+```
+`Duck Check Act`:
+```json
+	"name": "Duck Check Act",
+	"factory": "[assembly:/_pro/design/actor/acts/mr.template?/act_mr_stand_inspect_100cm.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/design/actor/acts/mr.template?/act_mr_stand_inspect_100cm.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"m_mTransform": {
+			"type": "SMatrix43",
+			"value": {
+				"rotation": {
+					"x": 0,
+					"y": 0,
+					"z": -90
+				},
+				"position": {
+					"x": 55.9,
+					"y": -30,
+					"z": 0
+				}
+			}
+		},
+		"m_MovementType": {
+			"type": "ZActBehaviorEntity.EMovementType",
+			"value": "MT_WALK"
+		},
+		"m_AlignRotation": {
+			"type": "ZActBehaviorEntity.ERotationAlignment",
+			"value": "RA_EXACT"
+		},
+		"m_fActTimeout": {
+			"type": "float32",
+			"value": 30
+		},
+		"m_pActor": {
+			"type": "SEntityTemplateReference",
+			"value": "[ID OF Duck Check Role]",
+			"postInit": true
+		},
+		"m_eidParent": {
+			"type": "SEntityTemplateReference",
+			"value": "fffffffffffffffe",
+			"postInit": true
+		}
+	},
+	"events": {
+		"OnActTimeout": {
+			"Done": ["[ID OF Duck Check Proxy]"]
+		}
+	}
+}
+```
+
+To start it, connect the end of his loop to `Duck Check Ready`. In the `events` of `Loop Act 3`, add this to `OnActTimeout`:
+```json
+"SetTrue": ["[ID OF Duck Check Ready]"]
+```
+
+Super Sidekick isn't allowed to see the duck, and waits outside:
+
+`Sidekick Waits Outside`:
+```json
+	"name": "Sidekick Waits Outside",
+	"factory": "[assembly:/_pro/design/actor/dramasystem2.template?/dramasituation.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/design/actor/dramasystem2.template?/dramasituation.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"m_aRoles": {
+			"type": "TArray<SEntityTemplateReference>",
+			"value": ["[ID OF Sidekick Waits Outside Role]"],
+			"postInit": true
+		},
+		"m_aStartConditions": {
+			"type": "TArray<SEntityTemplateReference>",
+			"value": ["[ID OF Duck Check Conditions]"],
+			"postInit": true
+		},
+		"m_bTerminateOnDone": {
+			"type": "bool",
+			"value": false
+		},
+		"m_aHigherPriority": {
+			"type": "TArray<SEntityTemplateReference>",
+			"value": [
+				"[ID OF Sidekick Search]",
+				"[ID OF Sidekick Waits]"
+			],
+			"postInit": true
+		}
+	}
+}
+```
+`Sidekick Waits Outside Role`:
+```json
+	"name": "Sidekick Waits Outside Role",
+	"factory": "[assembly:/_pro/design/actor/dramasystem2.template?/role.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/design/actor/dramasystem2.template?/role.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"m_rActorProvider": {
+			"type": "SEntityTemplateReference",
+			"value": "[ID OF Super Sidekick]",
+			"postInit": true
+		}
+	}
+}
+```
+`Sidekick Waits Outside Proxy`:
+```json
+	"name": "Sidekick Waits Outside Proxy",
+	"factory": "[assembly:/_pro/design/actor/dramasystem2.template?/dramasituationproxy.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/design/actor/dramasystem2.template?/dramasituationproxy.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"m_rOriginalDrama": {
+			"type": "SEntityTemplateReference",
+			"value": "[ID OF Sidekick Waits Outside]",
+			"postInit": true
+		}
+	},
+	"events": {
+		"OnStart": {
+			"Start": ["[ID OF Waiting Outside Act]"]
+		}
+	}
+}
+```
+`Waiting Outside Act`:
+```json
+	"name": "Waiting Outside Act",
+	"factory": "[assembly:/_pro/design/actor/acts/mr.template?/act_mr_stand_armscrossed.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/design/actor/acts/mr.template?/act_mr_stand_armscrossed.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"m_mTransform": {
+			"type": "SMatrix43",
+			"value": {
+				"rotation": {
+					"x": 0,
+					"y": 0,
+					"z": 90
+				},
+				"position": {
+					"x": 48.6,
+					"y": -33,
+					"z": 0
+				}
+			}
+		},
+		"m_MovementType": {
+			"type": "ZActBehaviorEntity.EMovementType",
+			"value": "MT_WALK"
+		},
+		"m_AlignRotation": {
+			"type": "ZActBehaviorEntity.ERotationAlignment",
+			"value": "RA_EXACT"
+		},
+		"m_fActTimeout": {
+			"type": "float32",
+			"value": -1
+		},
+		"m_pActor": {
+			"type": "SEntityTemplateReference",
+			"value": "[ID OF Sidekick Waits Outside Role]",
+			"postInit": true
+		},
+		"m_eidParent": {
+			"type": "SEntityTemplateReference",
+			"value": "fffffffffffffffe",
+			"postInit": true
+		}
+	}
+}
+```
+
+Both dramas have to interrupt the others, so add `Duck Check` to the `m_aHigherPriority` lists of `Super Targetman Loop`, `Super Targetman Nervous` and `Conversation`, and `Sidekick Waits Outside` to the one of `Follow Targetman`.
+
+> Super Targetman and Super Sidekick must be allowed in the hostile area. NPCs who aren't guards ignore the zones, so there's nothing to do for that.
+
 ## More that objectives can do
 | To do this | Use this |
 |---|---|
@@ -273,7 +574,16 @@ Objectives only work when the mission is started from the menu, as that's what l
 * In the mission, each objective should be checked off when you've done it.
 * Once Super Targetman is dead and 47 has the kill list, the exit should open, even with the optional ones still left.
 
-This works in offline mode as well as with Peacock.
+### Offline, Peacock, and the official server
+Our own objectives and events don't work everywhere:
+
+| Mode | What happens |
+|---|---|
+| Offline | Everything works, including our own events. |
+| [Peacock](https://thepeacockproject.org/) | Everything works, once the campaign has a [plugin](peacock_plugin.md). Restart the Peacock server after deploying, as it only loads the contracts when it starts. |
+| Official server | Our campaign isn't in the menu. In a mission of the game that you've changed, the new props and NPCs are there, but the objectives are the ones of the official contract. It ignores our own events. |
+
+So test your objectives in offline mode or with Peacock.
 
 ![objectives_briefing.jpg](/img/customcampaigns/objectives_briefing.jpg)
 
@@ -282,4 +592,4 @@ If an objective isn't checked off, check that the name of the event is exactly t
 To compare your files with a working example, look at [scenario_modtown.entity.json](https://github.com/dbierek/HitmanCampaignDemo/blob/main/modland/scenario_modtown.entity.json) and [mission_modtown.contract.json](https://github.com/dbierek/HitmanCampaignDemo/blob/main/content/Mission%20Contracts/mission_modtown.contract.json) in the Hitman Campaign Demo mod.
 
 ## Next Steps
-Our mission now has NPCs with something to do, who react to each other and to 47, and objectives to go with it. On the next page, we'll add an intro, for when the mission starts.
+There is something worth protecting in the guardhouse now, and only one way in. On the next page, we'll give 47 another one: over the fence.

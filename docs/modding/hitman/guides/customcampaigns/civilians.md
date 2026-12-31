@@ -279,7 +279,7 @@ Their acts, where each one starts the next, and the last one starts the first:
 | `Civilian 02 Act 2` | `act_fr_stand_armscrossed` | `5, -37, 0` | `180` | `10` |
 | `Civilian 02 Act 3` | `act_fr_stand_phone_talk` | `-10, -20, 0` | `-90` | `20` |
 | `Civilian 03 Act 1` | `act_mr_stand_phone_armsside` | `-1, -30, 0` | `180` | `20` |
-| `Civilian 03 Act 2` | `act_mr_stand_look_left_right` | `-22, 0, 0` | `90` | `12` |
+| `Civilian 03 Act 2` | `act_mr_stand_look_up` | `-22, 0, 0` | `90` | `12` |
 
 `Civilian 02` is a woman, so she needs `fr` acts. Those are in another template file than the `mr` acts that we've used so far. For instance, the first one is:
 ```json
