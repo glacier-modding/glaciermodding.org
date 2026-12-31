@@ -53,7 +53,7 @@ Copy the `Bathroom` node from the [modtown_buildings.entity.json](/files/customc
 }
 ```
 
-The template has everything that a sick NPC needs. They find the nearest one by themselves, so you don't have to connect it to anything. 47 can use it to drown them.
+The template has everything that a sick NPC needs. They find the nearest one by themselves, so you don't have to connect it to anything. While they kneel in front of it, 47 can stand behind them and drown them.
 
 A bathroom should have a sink. That one is only a prop, in the `300_Bathroom` node:
 ```json
@@ -359,10 +359,62 @@ The act is its `m_eidParent`, so it's right in front of him, on the plate. It gi
 | Poison | What it does |
 |---|---|
 | Emetic | He gets sick, and runs to the nearest toilet or bin. |
-| Lethal | He dies. It counts as an accident. |
+| Lethal | He dies. The guards treat the body as an accident. |
 | Sedative | He falls asleep. |
 
 To set off something of your own when the food is poisoned, look at the output pins of the template in GlacierKit.
+
+### A vial of lethal poison
+The emetic poison is in the locker. For players who would rather not wait for the bathroom, we'll put a vial of lethal poison on the desk with the hammer. In the `Gameplay > Items` node:
+```json
+	"name": "Lethal Poison Key",
+	"factory": "[modules:/zitemrepositorykeyentity.class].pc_entitytype",
+	"blueprint": "[modules:/zitemrepositorykeyentity.class].pc_entityblueprint",
+	"properties": {
+		"m_RepositoryId": {
+			"type": "ZGuid",
+			"value": "7d668011-77f9-4cae-97f1-e3eda5e0c8b2"
+		}
+	}
+}
+```
+
+```json
+	"name": "Lethal Poison",
+	"factory": "[modules:/zitemspawner.class].pc_entitytype",
+	"blueprint": "[modules:/zitemspawner.class].pc_entityblueprint",
+	"properties": {
+		"m_mTransform": {
+			"type": "SMatrix43",
+			"value": {
+				"rotation": {
+					"x": 0,
+					"y": 0,
+					"z": 0
+				},
+				"position": {
+					"x": 14.4,
+					"y": -5.2,
+					"z": 1.02
+				}
+			}
+		},
+		"m_rMainItemKey": {
+			"type": "SEntityTemplateReference",
+			"value": "[ID OF Lethal Poison Key]",
+			"postInit": true
+		},
+		"m_eidParent": {
+			"type": "SEntityTemplateReference",
+			"value": "fffffffffffffffe",
+			"postInit": true
+		}
+	}
+}
+```
+
+![lethal_poison.jpg](/img/customcampaigns/lethal_poison.jpg)
+
 
 ## Testing
 Make a new NAVP and AIRG. Redeploy, and start the mission. Get the emetic poison out of the locker, and put it in the food before Super Targetman comes for lunch.

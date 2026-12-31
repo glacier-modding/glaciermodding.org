@@ -14,7 +14,7 @@ Every location of the game has mastery levels, which unlock starting locations, 
 | 4 | Starting location: Back Alley |
 | 5 | Super Sidekick's suit |
 
-Each level takes 4,500 XP. The [challenges](challenges.md) give 38,000 altogether, so there's no need to do all of them.
+Each level takes 4,500 XP. The [challenges](challenges.md) give 52,000 altogether, so there's no need to do all of them.
 
 Like challenges, mastery comes from the server, so this only works with Peacock.
 

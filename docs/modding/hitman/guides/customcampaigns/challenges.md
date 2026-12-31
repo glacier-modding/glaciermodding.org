@@ -5,13 +5,19 @@ description: Challenges for Peacock, including the classic ones
 
 # Challenges
 
-Challenges give players a reason to come back. For this tutorial, we will make eleven of them:
+Challenges give players a reason to come back. For this tutorial, we will make seventeen of them:
 
 | Challenge | What to do | Mastery XP |
 |---|---|---|
 | `No More Sidekick` | Eliminate Super Sidekick. | 2000 |
 | `Sitting Duck` | Eliminate Super Targetman in the guardhouse, where he checks on his rubber duck. | 4000 |
 | `Duck and Cover` | Eliminate Super Targetman with the explosive rubber duck from the guardhouse. | 4000 |
+| `Straight Shot` | Assassinate a target with a headshot. | 2000 |
+| `Tasteless, Traceless` | Assassinate a target with lethal poison. | 2000 |
+| `Someone Could Hurt Themselves` | Assassinate a target in an accident. | 2000 |
+| `Hold My Hair` | Assassinate a target by drowning them. | 2000 |
+| `Piano Man` | Assassinate a target with the fiber wire. | 2000 |
+| `Versatile Assassin` | Do the five challenges above. | 4000 |
 | `Duck Season` | Destroy Super Targetman's rubber duck. | 2000 |
 | `Wrong Number` | Call Super Targetman with the phone in the house, and wait for him to arrive. | 2000 |
 | `Boxed In` | Knock out Super Sidekick with the hammer, and hide him in the body chest. This one is redacted. | 4000 |
@@ -345,6 +351,108 @@ The second state isn't active until the first one is done, so hiding him after k
 That one would be more fun as a surprise. Set its `Description` to `UI_UNLOCKABLE_REDACTED_DESC`, which is a text of the game itself. The menu then only shows the name, and `[REDACTED]` below it.
 
 ![challenges_redacted.jpg](/img/customcampaigns/challenges_redacted.jpg)
+
+## The Versatile Assassin challenges
+Every location of the game also has five challenges for different kinds of kills, and a sixth one for doing all of them. The five only differ in one condition, and work with any target. This is the one for a headshot:
+```js
+Definition: {
+	Scope: "session",
+	Context: {},
+	States: {
+		Start: {
+			Kill: {
+				Condition: {
+					"$and": [
+						{
+							"$eq": ["$Value.IsTarget", true]
+						},
+						{
+							"$eq": ["$Value.IsHeadshot", true]
+						}
+					]
+				},
+				Transition: "Success"
+			}
+		}
+	}
+}
+```
+
+And these are the conditions of all five:
+
+| Challenge | Second condition |
+|---|---|
+| `Straight Shot` | `{"$eq": ["$Value.IsHeadshot", true]}` |
+| `Tasteless, Traceless` | `{"$eq": ["$Value.KillClass", "poison"]}` |
+| `Someone Could Hurt Themselves` | `{"$eq": ["$Value.Accident", true]}` |
+| `Hold My Hair` | `{"$eq": ["$Value.KillMethodStrict", "accident_drown"]}` |
+| `Piano Man` | `{"$eq": ["$Value.KillItemCategory", "fiberwire"]}` |
+
+A kill can count for more than one of them. Someone who drowns in a toilet also died in an accident. But lethal poison isn't an accident, even though the guards treat the body as one.
+
+### A challenge for doing other challenges
+`Versatile Assassin` doesn't look at the kills. It waits for the other challenges:
+```js
+Definition: {
+	Constants: {
+		RequiredChallenges: [
+			"[UUID OF STRAIGHT SHOT]",
+			"[UUID OF TASTELESS, TRACELESS]",
+			"[UUID OF SOMEONE COULD HURT THEMSELVES]",
+			"[UUID OF HOLD MY HAIR]",
+			"[UUID OF PIANO MAN]"
+		]
+	},
+	Context: {
+		CompletedChallenges: []
+	},
+	ContextListeners: {
+		CompletedChallenges: {
+			comparand: "$.RequiredChallenges",
+			type: "challengetree"
+		}
+	},
+	Scope: "profile",
+	States: {
+		Start: {
+			ChallengeCompleted: [
+				{
+					"$pushunique": ["CompletedChallenges", "$Value.ChallengeId"]
+				},
+				{
+					Condition: {
+						"$all": {
+							"?": {
+								"$any": {
+									"?": {
+										"$eq": ["$.#", "$.##"]
+									},
+									in: "$.CompletedChallenges"
+								}
+							},
+							in: "$.RequiredChallenges"
+						}
+					},
+					Transition: "Success"
+				}
+			]
+		}
+	}
+}
+```
+
+| Part | What it does |
+|---|---|
+| `RequiredChallenges` | The `Id` of each challenge that has to be done. |
+| `ContextListeners` | Shows how many of them are done, such as `2/5`, in the menu. |
+| `Scope` | It's `profile` here, so they can be done in different playthroughs. |
+| `ChallengeCompleted` | The event that Peacock sends when a challenge is done. The first part adds it to the list, and the second one checks whether they're all there. |
+
+For the list in the description, put each name between `<li>` and `</li>` in the `localisation` text.
+
+![challenges_versatile.jpg](/img/customcampaigns/challenges_versatile.jpg)
+
+Make sure that all of them can be done in your mission. In Modtown, the fiber wire is in the default loadout, the guards have guns, and there is a toilet and both kinds of poison from the [Poison](poison.md) page.
 
 ## The classics
 Every location of the game has Silent Assassin, Suit Only, and the like. Their definitions are long, but there's no need to write them yourself. In the Peacock folder, open the `contractdata` folder and then the `_CHALLENGES.json` file of any location, such as Dubai. Look for the group with the `CategoryId` `classic`, and copy its challenges into a new list.
