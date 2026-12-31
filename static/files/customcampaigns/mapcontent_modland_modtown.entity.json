@@ -1,0 +1,355 @@
+{
+	"factory": "[assembly:/_pro/scenes/missions/hitman_campaign_demo/mapcontent_modland_modtown.brick].pc_entitytype",
+	"blueprint": "[assembly:/_pro/scenes/missions/hitman_campaign_demo/mapcontent_modland_modtown.brick].pc_entityblueprint",
+	"subType": "brick",
+	"rootEntity": "fffffffffffffffe",
+	"subEntities": {
+		"1f7f87dc402d409e": {
+			"parent": "476f8224ede054cf",
+			"name": "MapStructure_Modtown",
+			"factory": "[modules:/zentity.class].pc_entitytype",
+			"blueprint": "[modules:/zentity.class].pc_entityblueprint"
+		},
+		"984f1f5fb05b4eb9": {
+			"parent": "1f7f87dc402d409e",
+			"name": "MapLayerConfig_Slice0",
+			"factory": "[modules:/zuimaplayerconfig.class].pc_entitytype",
+			"blueprint": "[modules:/zuimaplayerconfig.class].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"position": { "x": 0, "y": 0, "z": 0 },
+						"rotation": { "x": 0, "y": 0, "z": 0 }
+					}
+				},
+				"m_aSpaces": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": ["10fa2b623d287d45"],
+					"postInit": true
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "fffffffffffffffe",
+					"postInit": true
+				}
+			}
+		},
+		"dbdf05c81e5a7115": {
+			"parent": "1f7f87dc402d409e",
+			"name": "VolumeBox_Slice0",
+			"factory": "[modules:/zboxvolumeentity.class].pc_entitytype",
+			"blueprint": "[modules:/zboxvolumeentity.class].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"position": { "x": 11.0, "y": -22.0, "z": 5.0 },
+						"rotation": { "x": 0, "y": 0, "z": 0 }
+					}
+				},
+				"m_vGlobalSize": {
+					"type": "SVector3",
+					"value": { "x": 146, "y": 124, "z": 14 }
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "fffffffffffffffe",
+					"postInit": true
+				}
+			}
+		},
+		"8d98e66947ed599d": {
+			"parent": "1f7f87dc402d409e",
+			"name": "VolumeBox_CursorSpace",
+			"factory": "[modules:/zboxvolumeentity.class].pc_entitytype",
+			"blueprint": "[modules:/zboxvolumeentity.class].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"position": { "x": 11.0, "y": -22.0, "z": 0.0 },
+						"rotation": { "x": 0, "y": 0, "z": 0 }
+					}
+				},
+				"m_vGlobalSize": {
+					"type": "SVector3",
+					"value": { "x": 146, "y": 124, "z": 2 }
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "fffffffffffffffe",
+					"postInit": true
+				}
+			}
+		},
+		"7ae92a6abd3c16a1": {
+			"parent": "1f7f87dc402d409e",
+			"name": "Scene_Modtown_SLICE_00",
+			"factory": "[assembly:/templates/aspectdummy.aspect]([assembly:/_pro/scenes/missions/thefacility/maps/_scene_mission_polarbear_module_002/_scene_mission_polarbear_module_002.swf?/_scene_mission_polarbear_module_002.slice_00.uic].entitytype,[modules:/zuicontrollayoutlegacyaspect.class].entitytype).pc_entitytype",
+			"blueprint": "[assembly:/templates/aspectdummy.aspect]([assembly:/_pro/scenes/missions/thefacility/maps/_scene_mission_polarbear_module_002/_scene_mission_polarbear_module_002.swf?/_scene_mission_polarbear_module_002.slice_00.uic].entitytype,[modules:/zuicontrollayoutlegacyaspect.class].entitytype).pc_entityblueprint",
+			"properties": {
+				"m_pMovieResource": {
+					"type": "ZRuntimeResourceID",
+					"value": {
+						"id": "[assembly:/_pro/scenes/missions/hitman_campaign_demo/mission_modtown/maps/scene_modtown/scene_modtown.swf].pc_swf",
+						"type": "normal"
+					}
+				},
+				"m_sClassName": {
+					"type": "ZString",
+					"value": "Scene_Modtown.SLICE_00"
+				}
+			}
+		},
+		"b1e40fa166667973": {
+			"parent": "1f7f87dc402d409e",
+			"name": "MapLayerConfig_Background",
+			"factory": "[modules:/zuimaplayerconfig.class].pc_entitytype",
+			"blueprint": "[modules:/zuimaplayerconfig.class].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"position": { "x": 0, "y": 0, "z": 0 },
+						"rotation": { "x": 0, "y": 0, "z": 0 }
+					}
+				},
+				"m_aSpaces": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": ["f190078a0fec32cb"],
+					"postInit": true
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "fffffffffffffffe",
+					"postInit": true
+				}
+			}
+		},
+		"362f65ea96004577": {
+			"parent": "1f7f87dc402d409e",
+			"name": "Map_Slice0",
+			"factory": "[modules:/zuimap.class].pc_entitytype",
+			"blueprint": "[modules:/zuimap.class].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"position": { "x": 0, "y": 0, "z": 0 },
+						"rotation": { "x": 0, "y": 0, "z": 0 }
+					}
+				},
+				"m_aSpaceProviders": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": ["974d44528dd2767d", "984f1f5fb05b4eb9"]
+				},
+				"m_sExportMapName": { "type": "ZString", "value": "SLICE_00" },
+				"m_pSvgMap": {
+					"type": "SEntityTemplateReference",
+					"value": "7ae92a6abd3c16a1"
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "fffffffffffffffe",
+					"postInit": true
+				}
+			}
+		},
+		"e420200e5ecfd019": {
+			"parent": "1f7f87dc402d409e",
+			"name": "VolumeBox_Background",
+			"factory": "[modules:/zboxvolumeentity.class].pc_entitytype",
+			"blueprint": "[modules:/zboxvolumeentity.class].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"position": { "x": 11.0, "y": -22.0, "z": -31.0 },
+						"rotation": { "x": 0, "y": 0, "z": 0 }
+					}
+				},
+				"m_vGlobalSize": {
+					"type": "SVector3",
+					"value": { "x": 146, "y": 124, "z": 2 }
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "fffffffffffffffe",
+					"postInit": true
+				}
+			}
+		},
+		"f190078a0fec32cb": {
+			"parent": "1f7f87dc402d409e",
+			"name": "MapSpaceConfig_Background",
+			"factory": "[modules:/zuimapspaceconfig.class].pc_entitytype",
+			"blueprint": "[modules:/zuimapspaceconfig.class].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"position": { "x": 0, "y": 0, "z": 0 },
+						"rotation": { "x": 0, "y": 0, "z": 0 }
+					}
+				},
+				"m_aInclusions": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": ["e420200e5ecfd019"]
+				},
+				"m_aForceIncludes": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": []
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "fffffffffffffffe",
+					"postInit": true
+				}
+			}
+		},
+		"fffffffffffffffe": {
+			"parent": null,
+			"name": "Scene",
+			"factory": "[modules:/zspatialentity.class].pc_entitytype",
+			"blueprint": "[modules:/zspatialentity.class].pc_entityblueprint"
+		},
+		"067c20adacd026ef": {
+			"parent": "1f7f87dc402d409e",
+			"name": "MapConfig",
+			"factory": "[modules:/zuimapconfig.class].pc_entitytype",
+			"blueprint": "[modules:/zuimapconfig.class].pc_entityblueprint",
+			"properties": {
+				"m_aProviders": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": ["362f65ea96004577"]
+				},
+				"m_bSetAsActive": { "type": "bool", "value": true },
+				"m_pNavigationalBoundsOverride": {
+					"type": "SEntityTemplateReference",
+					"value": "8d98e66947ed599d"
+				},
+				"m_pSatelliteMap": {
+					"type": "SEntityTemplateReference",
+					"value": "974d44528dd2767d"
+				}
+			}
+		},
+		"974d44528dd2767d": {
+			"parent": "1f7f87dc402d409e",
+			"name": "Map_Satellite",
+			"factory": "[modules:/zuimap.class].pc_entitytype",
+			"blueprint": "[modules:/zuimap.class].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"position": { "x": 0, "y": 0, "z": 0 },
+						"rotation": { "x": 0, "y": 0, "z": 0 }
+					}
+				},
+				"m_aSpaceProviders": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": ["f190078a0fec32cb"]
+				},
+				"m_sExportMapName": { "type": "ZString", "value": "SAT" },
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "fffffffffffffffe"
+				}
+			}
+		},
+		"eea378166ec96e45": {
+			"parent": "1f791700733c74da",
+			"name": "MapNorthIndicatorTracker",
+			"factory": "[assembly:/templates/ui/maptrackercontrols.template?/mapnorthindicatortracker.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/templates/ui/maptrackercontrols.template?/mapnorthindicatortracker.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"position": {
+							"x": -22.18055,
+							"y": 4.530896,
+							"z": 152.7147
+						},
+						"rotation": { "x": 0, "y": 0, "z": 0 }
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "fffffffffffffffe"
+				}
+			}
+		},
+		"476f8224ede054cf": {
+			"parent": "fffffffffffffffe",
+			"name": "Map",
+			"factory": "[modules:/zentity.class].pc_entitytype",
+			"blueprint": "[modules:/zentity.class].pc_entityblueprint"
+		},
+		"1f791700733c74da": {
+			"parent": "476f8224ede054cf",
+			"name": "MapContent_Modland_Modtown",
+			"factory": "[modules:/zentity.class].pc_entitytype",
+			"blueprint": "[modules:/zentity.class].pc_entityblueprint"
+		},
+		"10fa2b623d287d45": {
+			"parent": "1f7f87dc402d409e",
+			"name": "MapSpaceConfig_Slice0",
+			"factory": "[modules:/zuimapspaceconfig.class].pc_entitytype",
+			"blueprint": "[modules:/zuimapspaceconfig.class].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"position": { "x": 0, "y": 0, "z": 0 },
+						"rotation": { "x": 0, "y": 0, "z": 0 }
+					}
+				},
+				"m_aInclusions": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": ["dbdf05c81e5a7115"]
+				},
+				"m_aForceIncludes": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": []
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "fffffffffffffffe"
+				}
+			}
+		}
+	},
+	"propertyOverrides": [],
+	"overrideDeletes": [],
+	"pinConnectionOverrides": [],
+	"pinConnectionOverrideDeletes": [],
+	"externalScenes": [],
+	"quickEntityVersion": 3.2,
+	"extraFactoryReferences": [
+		{
+			"id": "[assembly:/geometry/g2/gizmos.wl2?/gizmo_trigger_01.prim].pc_prim",
+			"type": "normal"
+		},
+		{
+			"id": "[assembly:/templates/ui/maptrackercontrols.template?/ui_tracker_icon_staircasedown.entitytemplate].pc_entitytemplate",
+			"type": "normal"
+		},
+		{
+			"id": "[assembly:/templates/ui/maptrackercontrols.template?/ui_tracker_icon_staircaseupdown.entitytemplate].pc_entitytemplate",
+			"type": "normal"
+		},
+		{
+			"id": "[assembly:/templates/ui/maptrackercontrols.template?/ui_tracker_icon_staircaseup.entitytemplate].pc_entitytemplate",
+			"type": "normal"
+		},
+		{
+			"id": "[assembly:/templates/ui/maptrackercontrols.template?/ui_tracker_icon_northindicator.entitytemplate].pc_entitytemplate",
+			"type": "normal"
+		}
+	],
+	"extraBlueprintReferences": [],
+	"comments": []
+}
