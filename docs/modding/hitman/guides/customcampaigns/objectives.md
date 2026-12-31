@@ -555,6 +555,60 @@ Super Sidekick isn't allowed to see the duck, and waits outside:
 
 Both dramas have to interrupt the others, so add `Duck Check` to the `m_aHigherPriority` lists of `Super Targetman Loop`, `Super Targetman Nervous` and `Conversation`, and `Sidekick Waits Outside` to the one of `Follow Targetman`.
 
+### A duck that explodes
+47 can destroy this duck, but he can't pick it up, as it's only a prop. Let's put one next to it that he can take, and that isn't as harmless. In `Gameplay > Items`, create an entity named `Explosive Duck Key`:
+```json
+	"name": "Explosive Duck Key",
+	"factory": "[modules:/zitemrepositorykeyentity.class].pc_entitytype",
+	"blueprint": "[modules:/zitemrepositorykeyentity.class].pc_entityblueprint",
+	"properties": {
+		"m_RepositoryId": {
+			"type": "ZGuid",
+			"value": "356b016c-fdb3-47d3-913c-3973e6a5a8cf"
+		}
+	}
+}
+```
+
+The `m_RepositoryId` is the one of the item. This is the `Remote Explosive Duck` of the game. And then `Explosive Duck`, which puts it on the desk:
+```json
+	"name": "Explosive Duck",
+	"factory": "[modules:/zitemspawner.class].pc_entitytype",
+	"blueprint": "[modules:/zitemspawner.class].pc_entityblueprint",
+	"properties": {
+		"m_mTransform": {
+			"type": "SMatrix43",
+			"value": {
+				"rotation": {
+					"x": 0,
+					"y": 0,
+					"z": 70
+				},
+				"position": {
+					"x": 56.9,
+					"y": -30.15,
+					"z": 1.02
+				}
+			}
+		},
+		"m_rMainItemKey": {
+			"type": "SEntityTemplateReference",
+			"value": "[ID OF Explosive Duck Key]",
+			"postInit": true
+		},
+		"m_eidParent": {
+			"type": "SEntityTemplateReference",
+			"value": "fffffffffffffffe",
+			"postInit": true
+		}
+	}
+}
+```
+
+![objectives_explosive_duck.jpg](/img/customcampaigns/objectives_explosive_duck.jpg)
+
+Now 47 can leave it on the desk, wait for Super Targetman to check on his duck, and detonate it from a distance.
+
 > Super Targetman and Super Sidekick must be allowed in the hostile area. NPCs who aren't guards ignore the zones, so there's nothing to do for that.
 
 ## More that objectives can do

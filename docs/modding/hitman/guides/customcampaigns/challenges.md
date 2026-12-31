@@ -5,12 +5,13 @@ description: Challenges for Peacock, including the classic ones
 
 # Challenges
 
-Challenges give players a reason to come back. For this tutorial, we will make ten of them:
+Challenges give players a reason to come back. For this tutorial, we will make eleven of them:
 
 | Challenge | What to do | Mastery XP |
 |---|---|---|
 | `No More Sidekick` | Eliminate Super Sidekick. | 2000 |
-| `Sitting Duck` | Eliminate Super Targetman in the room with his rubber duck. | 4000 |
+| `Sitting Duck` | Eliminate Super Targetman in the guardhouse, where he checks on his rubber duck. | 4000 |
+| `Duck and Cover` | Eliminate Super Targetman with the explosive rubber duck from the guardhouse. | 4000 |
 | `Duck Season` | Destroy Super Targetman's rubber duck. | 2000 |
 | `Wrong Number` | Call Super Targetman with the phone in the house, and wait for him to arrive. | 2000 |
 | `Boxed In` | Knock out Super Sidekick with the hammer, and hide him in the body chest. This one is redacted. | 4000 |
@@ -276,6 +277,34 @@ Definition: {
 }
 ```
 
+## Killing someone with a certain item
+For `Duck and Cover`, it has to be the explosive duck. A kill has the item in `KillItemRepositoryId`:
+```js
+Definition: {
+	Scope: "session",
+	Context: {},
+	States: {
+		Start: {
+			Kill: {
+				Condition: {
+					"$and": [
+						{
+							"$eq": ["$Value.RepositoryId", "[SUPER TARGETMAN'S REPOSITORY ENTRY UUID]"]
+						},
+						{
+							"$eq": ["$Value.KillItemRepositoryId", "[THE EXPLOSIVE DUCK'S REPOSITORY ENTRY UUID]"]
+						}
+					]
+				},
+				Transition: "Success"
+			}
+		}
+	}
+}
+```
+
+`$and` means that both conditions have to be true: it's the right person, and the right item.
+
 ## Doing things in order
 `Boxed In` takes two steps: knock out Super Sidekick with the hammer, and then hide him in a container.
 ```js
@@ -310,7 +339,7 @@ Definition: {
 }
 ```
 
-`$and` means that both conditions have to be true: it's the right person, and the right item. The second state isn't active until the first one is done, so hiding him after knocking him out with something else doesn't count.
+The second state isn't active until the first one is done, so hiding him after knocking him out with something else doesn't count.
 
 ### A redacted challenge
 That one would be more fun as a surprise. Set its `Description` to `UI_UNLOCKABLE_REDACTED_DESC`, which is a text of the game itself. The menu then only shows the name, and `[REDACTED]` below it.
