@@ -1,0 +1,140 @@
+name: Deploy PR to /qa
+
+# Run from the Actions tab, on the main branch, with a PR number.
+# GitHub Pages replaces the whole site on every deployment, so this publishes
+# main at / together with the PR at /qa/. The next normal deployment removes /qa/.
+
+on:
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: "PR number to deploy to /qa"
+        required: true
+        type: string
+
+run-name: "Deploy PR #${{ inputs.pr }} to /qa"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-qa
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: 20.8.0
+
+jobs:
+  build-main:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Build site
+        run: |
+          yarn install
+          yarn prebuild
+          yarn build
+
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-main
+          path: build
+          include-hidden-files: true
+          retention-days: 1
+
+  # Separate job, so that code from the PR can't touch the main build
+  # and never has permission to deploy.
+  build-qa:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check PR number
+        env:
+          PR: ${{ inputs.pr }}
+        run: |
+          [[ "$PR" =~ ^[0-9]+$ ]] || { echo "::error::Enter just the PR number, e.g. 65"; exit 1; }
+
+      - name: Checkout PR
+        uses: actions/checkout@v4
+        with:
+          ref: refs/pull/${{ inputs.pr }}/head
+          persist-credentials: false
+
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Configure for /qa/
+        run: |
+          cat > docusaurus.qa.config.js <<'CONFIG'
+          const loaded = require("./docusaurus.config.js")
+          const config = loaded.default ?? loaded
+          const bar = config.themeConfig?.announcementBar
+          if (bar?.content) bar.content = bar.content.replaceAll('href="/', 'href="/qa/')
+          module.exports = { ...config, baseUrl: "/qa/", noIndex: true }
+          CONFIG
+
+          # Docusaurus doesn't add the base path to URLs in raw HTML tags,
+          # so prefix quoted root-relative URLs here.
+          find src docs -type f \( -name '*.js' -o -name '*.jsx' -o -name '*.tsx' -o -name '*.json' -o -name '*.md' -o -name '*.mdx' \) \
+            -exec sed -i -E "s#([\"'\`])/(docs|img|files|schemas|tools)/#\1/qa/\2/#g" {} +
+
+      - name: Build site
+        run: |
+          yarn install
+          yarn prebuild
+          yarn docusaurus build --config docusaurus.qa.config.js
+          rm -f build/CNAME
+
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-qa
+          path: build
+          include-hidden-files: true
+          retention-days: 1
+
+  deploy:
+    needs: [build-main, build-qa]
+    runs-on: ubuntu-latest
+
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}qa/
+
+    steps:
+      - name: Download main build
+        uses: actions/download-artifact@v4
+        with:
+          name: site-main
+          path: site
+
+      - name: Download QA build
+        uses: actions/download-artifact@v4
+        with:
+          name: site-qa
+          path: site/qa
+
+      - name: Upload combined site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
