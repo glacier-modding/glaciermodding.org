@@ -1,19 +1,23 @@
 ---
-sidebar_position: 23
+sidebar_position: 37
 description: Creating a Peacock Plugin
 ---
 
 # Creating a Peacock Plugin
 
-When you deploy the mod, Simple Mod Framework already tells [Peacock](https://thepeacockproject.org/) about our contracts, locations, entrances, agency pickups and campaign. So the campaign works in Peacock without a plugin.
+[Peacock](https://thepeacockproject.org/) is a server that replaces the official one, and it lets mods add things to it. For this tutorial we will be [creating a Peacock Plugin](https://thepeacockproject.org/plugins) for our Hitman Campaign Demo mod.
 
-Two things are left that only a [Peacock Plugin](https://thepeacockproject.org/plugins) can do: give the new location its starting progression, and link the end of the Bank mission to the Modtown mission. We'll make a small plugin for those.
+This is where our campaign works:
 
-:::caution
+| Mode | The campaign is in the menu | Our own objectives |
+|---|---|---|
+| Offline | Yes | Yes |
+| Peacock | Only with a plugin | Yes |
+| Official server | No | No |
 
-Plugins can run any code on the user's computer, so Simple Mod Framework shows users a warning when a mod has one. If you don't need these two things, leave the plugin out.
+The official server only knows the missions of the game. Changes to an existing mission's scene do work there, but the objectives stay the ones of the official contract.
 
-:::
+Creating a plugin can be pretty technical, but we'll walk through each step and not get too much into the weeds. 
 
 ## Updating the manifest file
 Open your project folder in an IDE like WebStorm or VSCode or another text editor of your choice.
@@ -22,7 +26,6 @@ Open the `manifest.json` file and add this line inside `data`:
 ```json
     "peacockPlugins": ["HitmanCampaignDemo.plugin.js"],
 ```
-
 ## Creating the plugin file
 In the root directory, next to the manifest file, create a new file called `HitmanCampaignDemo.plugin.js` and open it.
 
@@ -40,7 +43,98 @@ module.exports = function hitmanCampaignDemoPlugin(controller) {
 }
 ```
 
-The rest goes in between the two log functions.
+Now we'll add our first mission. In between the log functions, add this:
+```js
+    controller.addMission([CONTENTS OF THE MISSION_BANK.CONTRACT.JSON FILE]);
+```
+Replace `[CONTENTS OF THE MISSION_BANK.CONTRACT.JSON FILE]` with the entire contents of the `shared/Mission Contracts/mission_bank.contract.json` file.
+
+Now we'll need to add the entrance for the bank mission:
+```js
+    controller.configManager.configs["Entrances"]["assembly:/_pro/scenes/missions/hitman_campaign_demo/mission_bank/scene_bank.entity"] = ["[BANK ENTRANCE REPOSITORY UUID]"]
+```
+Replace `[BANK ENTRANCE REPOSITORY UUID]` with the repository entry uuid for the bank mission's entrance.
+
+Now we need to add the Modlandia Parent Location and Modtown Location:
+```js
+    const locations = controller.configManager.getVersionedConfig("LocationsData", "h3", false)
+    locations.parents["LOCATION_PARENT_MODLANDIA"] = {
+        "Id": "LOCATION_PARENT_MODLANDIA",
+        "Guid": "[LOCATION_PARENT_MODLANDIA UNLOCKABLE UUID]",
+        "DisplayNameLocKey": "",
+        "GameAsset": "",
+        "Type": "location",
+        "Subtype": "location",
+        "RMTPrice": -1,
+        "GamePrice": -1,
+        "IsPurchasable": false,
+        "IsPublished": true,
+        "IsDroppable": false,
+        "Capabilities": [],
+        "Qualities": {},
+        "Properties": {
+            "Icon": "images/locations/modlandia/tile.jpg",
+            "LockedIcon": "images/locations/modlandia/tile.jpg",
+            "DlcImage": "images/livetile/dlc/tile_hitman3.jpg",
+            "DlcName": "GAME_STORE_METADATA_S3_GAME_TITLE",
+            "IsLocked": false,
+            "UpcomingContent": false,
+            "UpcomingKey": "UI_MENU_LIVETILE_CONTENT_UPCOMING_HEADLINE",
+            "Background": "images/locations/modlandia/background.jpg",
+            "Order": 0,
+            "LimitedLoadout": false,
+            "NormalLoadoutUnlock": "",
+            "ProgressionKey": "LOCATION_MODLANDIA",
+            "Season": 1,
+            "RequiredResources": [
+                "[assembly:/_pro/scenes/missions/hitman_campaign_demo/mission_modtown/scene_modtown.entity].entitytemplate",
+            ],
+            "Entitlements": [],
+        },
+    }
+    locations.children["LOCATION_MODTOWN"] = {
+        "Id": "LOCATION_MODTOWN",
+        "Guid": "[LOCATION_MODTOWN UNLOCKABLE UUID]",
+        "Type": "location",
+        "Subtype": "sublocation",
+        "RMTPrice": -1,
+        "GamePrice": -1,
+        "IsPurchasable": false,
+        "IsPublished": true,
+        "IsDroppable": false,
+        "Capabilities": [],
+        "Qualities": {},
+        "Properties": {
+            "ParentLocation": "LOCATION_PARENT_MODLANDIA",
+            "Icon": "images/campaign_demo/modtown/tile.jpg",
+            "LockedIcon": "images/campaign_demo/modtown/tile.jpg",
+            "DlcImage": "images/livetile/dlc/tile_hitman3.jpg",
+            "DlcName": "GAME_STORE_METADATA_S3_GAME_TITLE",
+            "IsLocked": false,
+            "UpcomingContent": false,
+            "UpcomingKey": "UI_MENU_LIVETILE_CONTENT_UPCOMING_HEADLINE",
+            "Background": "images/campaign_demo/modtown/background.jpg",
+            "Order": 0,
+            "LimitedLoadout": false,
+            "ProgressionKey": "LOCATION_MODTOWN",
+            "CreateContractId": "[YOUR CREATOR ID FROM THE MODTOWN UNLOCKABLE]",
+            "HideProgression": false,
+            "RequiredResources": [
+                "[assembly:/_pro/scenes/missions/hitman_campaign_demo/mission_modtown/scene_modtown.entity].entitytemplate",
+            ],
+            "Entitlements": [],
+        },
+    }
+```
+Note that these are basically just the Unlockables for the parent location and location, but we've made sure the `Id` field is set as well.
+
+Replace `[LOCATION_PARENT_MODLANDIA UNLOCKABLE UUID]` with the UUID from the Modlandia Unlockable, `[LOCATION_MODTOWN UNLOCKABLE UUID]` with the UUID from the Modtown Unlockable, and `[YOUR CREATOR ID FROM THE MODTOWN UNLOCKABLE]` with your Creator ID from the Modtown Unlockable. 
+
+Next we'll need to specify that our Modtown Throwdown mission takes place at this location:
+```js
+    controller.missionsInLocation.h3["LOCATION_MODTOWN"] = ["[MODTOWN MISSION UUID]"]
+```
+Replace `[MODTOWN MISSION UUID]` with the UUID of the Modtown mission from the `mission_modtown.contract.json` file.
 
 Now let's set some default progression info for the Modlandia parent location:
 ```js
@@ -56,6 +150,67 @@ Now let's set some default progression info for the Modlandia parent location:
         "PreviouslySeenXp": 0
     }
 ```
+
+Now it's time to add the Modtown mission:
+```js
+    controller.addMission([CONTENTS OF THE MISSION_MODTOWN.CONTRACT.JSON FILE]);
+```
+Replace `[CONTENTS OF THE MISSION_MODTOWN.CONTRACT.JSON FILE]` with the entire contents of the mission_modtown.contract.json file.
+
+Let's also add the starting locations for the Modtown mission:
+```js
+    controller.configManager.configs["Entrances"]["assembly:/_pro/scenes/missions/hitman_campaign_demo/mission_modtown/scene_modtown.entity"] = [
+        "[UUID OF OUTSIDE]",
+        "[UUID OF INSIDE THE HOUSE]",
+        "[UUID OF BACK ALLEY]"
+    ]
+```
+Replace the UUIDs with the ones of the starting locations' repository entries.
+
+And the stash:
+```js
+    controller.configManager.configs["AgencyPickups"]["assembly:/_pro/scenes/missions/hitman_campaign_demo/mission_modtown/scene_modtown.entity"] = ["[UUID OF THE STASH]"]
+```
+
+Next we need to set up our actual Campaign:
+```js
+    controller.hooks.contributeCampaigns.tap(
+        "HitmanCampaignDemoPlugin",
+        (
+            campaigns,
+            genSingleMissionFunc,
+            genSingleVideoFunc,
+            gameVersion,
+        ) => {
+            const storyData = [
+                genSingleMissionFunc(
+                    "[BANK MISSION UUID]",
+                    gameVersion,
+                ),
+                genSingleMissionFunc(
+                    "[MODTOWN MISSION UUID]",
+                    gameVersion,
+                ),
+            ]
+
+            const campaignTemplate = {
+                Type: "",
+                BackgroundImage: "images/campaign_demo/campaign_demo_tile.jpg",
+                Image: "",
+                Name: "UI_HITMAN_CAMPAIGN_DEMO",
+                Properties: {
+                    BackgroundImage: "images/campaign_demo/campaign_demo_tile.jpg",
+                },
+                StoryData: storyData,
+            }
+
+            campaigns.push(campaignTemplate)
+        },
+    )
+```
+Replace `[BANK MISSION UUID]` with the UUID for the Bank mission from the `mission_bank.contract.json` file.
+
+Replace `[MODTOWN MISSION UUID]` with the UUID for the Modtown mission from the `mission_modtown.contract.json` file.
 
 Finally, let's set up the `Next mission` link from the end of the Bank mission to the Modtown mission:
 ```js
@@ -83,21 +238,16 @@ Replace `[BANK MISSION UUID]` with the UUID for the Bank mission from the `missi
 
 Replace `[MODTOWN MISSION UUID]` with the UUID for the Modtown mission from the `mission_modtown.contract.json` file.
 
-And that's all there is to it! Redeploy the mod in SMF and the next time you restart the Peacock server, it will run your plugin.
+## Trying it out
+1. Redeploy the mod. As plugins can run any code on the user's computer, Simple Mod Framework asks for permission first. Check what's in the plugin, and allow it.
+2. **Restart the Peacock server.** It only reads the plugins when it starts, so do this after every deploy that changes something in the plugin or in the contracts.
+3. Start the game through Peacock, and go to `Campaigns`. Hitman Campaign Demo should be there.
 
-## Wrapping up
+If it isn't, look at the window of the Peacock server. It should say `Loading HitmanCampaignDemo Plugin...`, and any mistake in the plugin is there, too.
 
-That's it for this guide! After following this guide, you should now be able to:
-1. Create a custom campaign
-2. Modify an existing mission
-3. Create a new mission from scratch
-4. Create new NPCs
-5. Use NavKit
-6. Create new geometry
-7. Give NPCs dramas with multiple acts, and have them interact with each other
-8. Fill a mission with civilians and guards
-9. Use trigger volumes
-10. Add items, places to hide bodies, and objectives
-11. Play an intro when the mission starts
+> The contracts are copied into the plugin. When you change an objective in a contract file, change it in the plugin as well. Otherwise, it's only different when playing offline.
 
-Good luck and have fun creating custom campaigns!
+To compare your file with a working example, look at [HitmanCampaignDemo.plugin.js](https://github.com/dbierek/HitmanCampaignDemo/blob/main/HitmanCampaignDemo.plugin.js) in the Hitman Campaign Demo mod.
+
+## Next Steps
+The campaign works online now. That lets us add something that only exists there: on the next page, we'll make challenges.
