@@ -141,8 +141,8 @@ A window works the same way. We'll need this one later, on the [Security Cameras
 					"z": 90
 				},
 				"position": {
-					"x": 67,
-					"y": -30,
+					"x": 70,
+					"y": -28,
 					"z": 0.83
 				}
 			}
@@ -199,8 +199,8 @@ The pipe itself is just a prop. In this case, it's four pieces of 1.5 meters, on
 				},
 				"position": {
 					"x": 10.34,
-					"y": -42,
-					"z": 0.0
+					"y": -43.6,
+					"z": 1.5
 				}
 			}
 		},
@@ -213,7 +213,7 @@ The pipe itself is just a prop. In this case, it's four pieces of 1.5 meters, on
 }
 ```
 
-Make three copies, with `1.5`, `3`, and `4.5` as the `z` position.
+The position of this prop is its top end, so the lowest piece is at a height of `1.5`. Make three copies, with `3`, `4.5`, and `6` as the `z` position. That way, the pipe ends at the edge of the roof.
 
 What makes it climbable is the `Drainpipe Climb` entity, in the `Agility` node:
 ```json
@@ -231,14 +231,14 @@ What makes it climbable is the `Drainpipe Climb` entity, in the `Agility` node:
 				},
 				"position": {
 					"x": 10.34,
-					"y": -42,
+					"y": -43.6,
 					"z": 0
 				}
 			}
 		},
 		"m_nNumSteps": {
 			"type": "int32",
-			"value": 9
+			"value": 8
 		},
 		"m_bBottomEnabled": {
 			"type": "bool",
@@ -246,7 +246,7 @@ What makes it climbable is the `Drainpipe Climb` entity, in the `Agility` node:
 		},
 		"m_bTopEnabled": {
 			"type": "bool",
-			"value": true
+			"value": false
 		},
 		"m_bVisible": {
 			"type": "bool",
@@ -263,10 +263,10 @@ What makes it climbable is the `Drainpipe Climb` entity, in the `Agility` node:
 
 * The position is the bottom of the pipe.
 * The rotation says which side 47 climbs on.
-* `m_nNumSteps` is the height of the climb. For a building of 6 meters, that's `9`.
-* `m_bTopEnabled` lets him get off at the top.
+* `m_nNumSteps` is the height of the climb, in steps of half a meter. 47's hands are about two meters above the last step, so for a building of 6 meters, that's `8`.
+* `m_bTopEnabled` lets him get off at the top. Here it's `false`, as he goes to the ledge of the roof instead.
 
-At the top, he needs a ledge to step on:
+At the top, he jumps from the pipe to the edge of the roof:
 ```json
 	"name": "Bathroom Roof Ledge",
 	"factory": "[modules:/zguideledge.class].pc_entitytype",
@@ -281,8 +281,8 @@ At the top, he needs a ledge to step on:
 					"z": 90
 				},
 				"position": {
-					"x": 10.24,
-					"y": -42,
+					"x": 9.865,
+					"y": -42.2,
 					"z": 6
 				}
 			}
@@ -290,7 +290,7 @@ At the top, he needs a ledge to step on:
 		"m_vSize": {
 			"type": "SVector2",
 			"value": {
-				"x": 1.3,
+				"x": 2.2,
 				"y": 1
 			}
 		},
@@ -312,11 +312,11 @@ At the top, he needs a ledge to step on:
 		},
 		"m_bCanHang": {
 			"type": "bool",
-			"value": false
+			"value": true
 		},
 		"m_bAllowDropDown": {
 			"type": "bool",
-			"value": false
+			"value": true
 		},
 		"m_bAllowJumpToLedgeLeft": {
 			"type": "bool",
@@ -350,6 +350,10 @@ At the top, he needs a ledge to step on:
 			"type": "bool",
 			"value": true
 		},
+		"m_bAnchorEnabled": {
+			"type": "bool",
+			"value": true
+		},
 		"m_eidParent": {
 			"type": "SEntityTemplateReference",
 			"value": "fffffffffffffffe",
@@ -359,7 +363,13 @@ At the top, he needs a ledge to step on:
 }
 ```
 
-`m_bCanStandOnLedge` is `true` here, and `m_bCanMountBothSides` is `false`, as there is only one side to climb it from.
+This is how the game's own missions make the edge of a roof that 47 can climb onto:
+
+* The ledge is one meter deep (the `y` of `m_vSize`), with its outer side at the edge of the roof, and at the same height as the roof.
+* `m_bCanHang`, `m_bCanStandOnLedge`, `m_bMountableFromTop` and `m_bMountableFromBottom` are `true`. `m_bWalkable` and `m_bCanMountBothSides` are `false`.
+* It starts next to the pipe, so that he can reach it, and ends at the gap in the wall.
+
+> Leave about a meter and a half between the pipe and the place where he climbs onto the roof. Both use the same key, and close to the pipe, he always goes back to the pipe. The game doesn't show a prompt for climbing onto the roof.
 
 ![agility_pipe.jpg](/img/customcampaigns/agility_pipe.jpg)
 
@@ -410,7 +420,7 @@ The roof needs a wall that 47 can hide behind. We'll use the same concrete barri
 | `Roof Wall East 1` | `10.16, -43.36, 6` | `90` | `0.467` |
 | `Roof Wall East 2` | `10.16, -40.64, 6` | `90` | `0.467` |
 
-The east side has two short ones, with a gap where the pipe is.
+The east side has two short ones, with a gap between them, where 47 climbs onto the roof.
 
 From up there, 47 can see the way that Super Targetman walks. The guards face other ways most of the time, except for the one on patrol, who looks in this direction now and then.
 
