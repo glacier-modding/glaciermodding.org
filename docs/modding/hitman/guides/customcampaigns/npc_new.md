@@ -472,8 +472,7 @@ Now that we have the mission fully setup, let's replace our template screenshots
 > Updated `target_mc_targetface.jpg`
 
 ## Making a new release
-
-Now would be a good time to make a new GitHub release. Follow a similar procedure as we did on the [Committing to GitHub](github_commit) page.
+Now would be a good time to make a new version of the mod. On the `Git` tab of GlacierKit, choose `New feature` for the type, enter a message such as `add the target of the bank mission`, and click `Commit and sync`, as described on the [Saving Your Work with Git](github_commit.md) page.
 
 ## Next Steps
 Now let's make a whole new mission from scratch.

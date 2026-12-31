@@ -940,7 +940,7 @@ If the game crashes when you start a mission, there may be an issue with the IOI
 
 For instance, if the `scenario_modtown.entity.json` file has `scenario_modtown.entity` in its `Factory` instead of `scenario_modtown.brick`, the scene refers to a brick that doesn't exist. In this instance, the fix would be to open the `scenario_modtown.entity.json` file and in the Metadata tab, correct the IOI string.
 
-Double check that all the IOI strings are what you expect, for instance, that each entity has both a factory and a blueprint, and that there were no copy-paste errors. To see every IOI string of the mod, search the whole folder for `hitman_campaign_demo` in WebStorm (`Edit > Find > Find in Files`).
+Double check that all the IOI strings are what you expect, for instance, that each entity has both a factory and a blueprint, and that there were no copy-paste errors. To see every IOI string of the mod, search the whole folder for `hitman_campaign_demo` in your text editor (`Ctrl+Shift+F` in VSCode and WebStorm).
 
 Also be sure that any Hex hashes you use match the IOI string that you are expecting.
 

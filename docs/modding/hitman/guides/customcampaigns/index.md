@@ -13,7 +13,7 @@ This is a list of tools that are essential for any kind of Hitman modding. The t
 
 -   [Simple Mod Framework](/docs/modding/hitman/tools/simple_mod_framework)
 -   [GlacierKit](/glacierkit)
--   A program to read and edit JSON files [WebStorm](https://www.jetbrains.com/webstorm/) or ([VSCode](https://code.visualstudio.com/Download) is recommended, but any basic code editor will suffice). This tutorial will assume you are using WebStorm.
+-   A text editor for JSON files. GlacierKit can edit them too, so this is optional, but searching through all files of the mod is easier with an editor like [VSCode](https://code.visualstudio.com/Download) or [WebStorm](https://www.jetbrains.com/webstorm/).
 -   A program to extract and archive ZIP files (such as [7-Zip](https://www.7-zip.org/))
 
 ## Example Mod

@@ -10,6 +10,8 @@ It also allows for greater collaboration such as for our [Unofficial Community P
 
 In this guide, we will teach you how to contribute specifically to the Unofficial Community Patch project, but the principles apply to all Hitman mods hosted via GitHub. The etiquette for making issues and pull requests will differ from project to project.
 
+> This page is about contributing to a mod of someone else. For your own mod, you don't need any of this: GlacierKit has Git built in, and [Saving Your Work with Git](/docs/modding/hitman/guides/customcampaigns/github_commit) shows how to use it in a few clicks.
+
 ## Requirements
 
 - A GitHub account. [Register one here](https://github.com/signup).

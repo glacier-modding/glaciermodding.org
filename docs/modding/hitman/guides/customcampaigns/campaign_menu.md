@@ -8,7 +8,7 @@ description: Campaign Menu
 For this tutorial, we will go over creating a new campaign category for our example campaign.
 
 ## Creating the `storyconfig.JSON.patch.json` file
-Open WebStorm and when prompted, open your mod's folder.
+Open your mod's folder in GlacierKit, or in the text editor of your choice.
 
 In the root folder for your mod, create a new folder named `shared`.
 
@@ -61,4 +61,4 @@ Here is an example you can use for the `campaign_demo_tile.jpg` file
 
 ## Next Steps
 
-Now that we have a campaign menu set up, let's commit our changes to the GitHub repo. 
+Now that we have a campaign menu set up, let's save our changes with Git. 

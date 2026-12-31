@@ -1,216 +1,72 @@
 ---
 sidebar_position: 3
-description: Committing to GitHub
+description: Saving your work with Git, and making a release
 ---
 
-# Committing to GitHub 
+# Saving Your Work with Git
 
-For this tutorial, we will go over committing your changes to the GitHub Repo. Let's try out our git commit strategy, manage our branches, and update our `.gitignore` file.
+We've made our first changes, so it's a good time to save them with Git. For this tutorial, we will make a commit, put it on GitHub, and look at the release that it makes.
 
-You can follow along here for step-by-step instructions specifically for this guide. There is also more information available on the [Contributing to GitHub Projects](/docs/modding/github) page. 
+> This is the only page of this guide that is about Git. After this, you'll just repeat the two steps from [Making a commit](#making-a-commit) whenever you've got something working.
 
-## Creating the `next-release` branch
-Let's make a few new branches on our repo. In WebStorm, click the `Terminal` button on the bottom of the left sidebar.
+If you'd rather use another Git tool, commit and push your changes with that, and use the same messages as here.
 
-![Webstorm Terminal](/img/customcampaigns/webstorm_terminal.jpg)
+## Making a commit
+A commit is a snapshot of your mod, with a short message that says what has changed.
 
-First let's create our `next-release` branch. In the terminal enter:
-```bat
-git checkout -b next-release
-```
-This will check out a new branch named `next-release`. We want this branch to just be the same as the `main` branch for now.
+In GlacierKit, open the `Git` tab on the left sidebar. At the top, it lists all the files that have changed since the last commit: green ones are new, purple ones have been modified, and red ones have been removed.
 
-Currently, this branch doesn't exist on our GitHub repository, so we need to `push` the changes. Enter:
-```batch
-git push -u origin head
-```
-Since we are pushing a new branch to the repo, we are adding `-u origin head`, which tells git to create the branch on the remote repo.
+1. Choose what kind of change it is, and describe it:
+   * For the `Type`, choose `New feature`.
+   * For the `Message`, enter `add the campaign menu`. Start with a lowercase letter.
+2. Click the `Commit and sync` button.
 
-## Creating the `initial-setup` branch
+GlacierKit now saves the snapshot, and uploads it to GitHub. The commit appears in the `History` list below.
 
-Now let's create a new feature branch. Let's name this one `initial-setup`. In the terminal enter:
-```bat
-git checkout -b initial-setup
-```
-This will check out a new branch named `inital-setup`. We want to add our changes and new files to this branch.
+### Which button?
 
-## Updating the `.gitignore` file
+| Button | What it does | When to use it |
+|---|---|---|
+| `Commit locally` | Saves the snapshot on your computer only | For every small step that works. You can make as many as you like. |
+| `Commit and sync` | Saves the snapshot, and uploads it to GitHub with all the earlier ones | When something is finished, and you want a new version of the mod |
 
-Click on the `Commit` button on the top of the left sidebar.
+If you only have local commits left to upload, click the `Sync with cloud repository` button above the history.
 
-We can see that there are a lot of changes under the `Unversioned Files` node in the `.idea` folder. These were created by WebStorm, and we do not need to include them in our repo, so let's tell git to ignore them.
+### Which type?
 
-Switch back to the `Project` view by pressing the `Project` button on the top of the left sidebar and open the `.gitignore` file next to `manifest.json`, or create it if there isn't one.
+| Type | For |
+|---|---|
+| `New feature` | Something new, such as a mission or an NPC |
+| `Improvement` | Making something better that was already there |
+| `Fix` | Repairing something that didn't work |
+| `Refactor`, `Chore` | Changes that a player doesn't notice |
 
-Add this line at the end of the file:  
-```.gitignore
-.idea
-```
-## Staging files
+The type and the message end up in the changelog of your mod, so write them for your players. Only tick `Breaking change` for the first finished version of your mod, which makes it version `1.0.0`, or for changes that make it incompatible with other mods.
 
-Switch back to the `Commit` tab.
-![webstorm_git_setup.jpg](/img/customcampaigns/webstorm_git_setup.jpg)
+## Looking at the release
+A few minutes after you sync, GitHub has made a new version of your mod by itself. Go to your repository on [github.com](https://github.com), and look at `Releases` on the right side of the page. It has the changelog, and a `mod.framework.zip` file which players can install with Simple Mod Framework.
 
-Now we can see the only files listed are the files we've modified under the `Changes` node, or added under the `Unversioned Files` node. If we were to commit to the repo at this time, the commit would not include our new files, so select both of those new files (colored in red), right-click one of them, and click `Add to VCS` (Version Control System). This will stage the files, so that we are able to commit them.
+You don't have to do anything for this. The template updates the version number and the link in the `manifest.json` file too. It does that in a commit of its own, named `chore: mod update`, which GlacierKit downloads the next time that you sync.
 
-Now back in the terminal, enter:
-```batch
-git commit -am "Updated manifest and gitignore, added storyconfig and campaign image"
-```
-This command makes a commit with two flags, the `-a` flag, which stages all files that are in the VCS, as well as the `-m` flag which includes a message in the commit without an additional prompt.
+> No release? On the page of your repository, click on the `Actions` tab. If there is a red cross, click on it to see what went wrong. Most of the time, it's a mistake in the `manifest.json` file.
 
-## Viewing the git log
-Now we've made our first commit to this `inital-setup` branch. To see the commit, enter:
-```batch
-git log
-```
-It will open an interactive log of your repo. Press the `up` or `down` keys to scroll through the git log, and the `q` key to exit.
+## Making the mod public
+Your repository is private at first, so only you can see its releases. When you want to share the campaign, open the `Settings` tab of your repository on GitHub, scroll down to `Danger Zone`, and click `Change visibility`. The name of that section sounds worse than it is: everyone can then see your files, but only you can change them.
 
-## Pushing to the repository on GitHub
-Currently, this branch and commit also don't exist on our GitHub repository, so we need to `push` the changes. Enter:
-```batch
-git push -u origin head
-```
-This pushes our commit to the `origin`, which here refers to your repository on GitHub.
+Players can only download your mod, and get its updates, when the repository is public.
 
-For subsequent pushes to this branch we can just use `git push` and leave off the `-u origin head`, since the branch will already exist.
+## When something breaks
+Sooner or later, a mission will crash after a change. That's what the commits are for:
 
-## Making a Pull Request
-We can manage branch merges manually using the git CLI, or we can use GitHub to merge our changes using `Pull Requests`. Using `Pull Requests` adds a few extra steps, but it also allows you to visually compare and manage your changes more easily, as well as keeping an easy-to-use record of your changes. And when working with multiple contributors, `Pull Requests` allow you to require a review from a repo admin before allowing merging.      
+1. Look at the list of changed files on the `Git` tab. If the last commit worked, the problem is in one of those.
+2. To compare a file with an earlier version, open it on your repository's page on GitHub, and click `History`. Click on a commit to see exactly which lines have changed.
+3. To get the earlier version back, click on the `<>` button next to the commit in that list, and copy the contents to your own file.
 
-Let's create a pull request for this branch. If we click the link in the terminal it will open the `Comparing changes` / `Open a pull request` page for our branch. Alternatively, we can get to that page by navigating back to our repo's page on the GitHub website, and clicking on the green `Compare & pull request` button in the yellow bar that appeared on the top of our repo's contents.
+So commit often. A commit after each step that works means there is only a little to search through.
 
-![github_compare_link.jpg](/img/customcampaigns/github_compare_link.jpg)
-
-We don't actually want to merge our `initial-setup` branch into the `main` branch. Instead, we want to merge this branch into the `next-release` branch, so change the `base` branch to `next-release` in the dropdown list.  
-
-![github_compare_pull_request.jpg](/img/customcampaigns/github_compare_pull_request.jpg)
-
-Now click the `Create pull request` button.
-
-![github_pull_request.jpg](/img/customcampaigns/github_pull_request.jpg)
-
-Here you can add a description if you'd like, or review your changes on the `Files changed` tab.
-
-## Merging a Pull Request into the `next-release` branch
-
-When you are done, change the dropdown on the `Merge pull request` button on the `Conversation` tab to `Squash and Merge`.
-
-For the commit message use `feat: Initial setup` and continue with the merge.
-
-Now that the Pull Request for the `initial-setup` branch has been merged into the `next-release` branch, we no longer need the `inital-setup` branch.
-
-Click the `Delete Branch` button on the PR.
-
-## Creating a new release
-
-You may want to have multiple Pull Requests in one release, but for this example, let's make a release now just to try out the process.
-
-Back on the home page of your mod repository, the green `Compare & pull request` button in the yellow bar that appeared on the top of our repo's contents. Create a Pull Request from the `next-release` branch with a base of the `main` branch.
-
-This time though, instead of using the `Squash & Merge` button, just use the normal `Merge` button. For the message, you can just leave it as the default, or set the message to something else.
-
-When the merge is done, a GitHub Actions workflow will begin, and since one of the commits includes a semantic versioning keyword (`feat: `), it will make a new release. For more information about this process, check the `README.md` file in your mod.
-
-Let's also delete the `next-release` branch. We'll recreate it later for the next release.
-
-## Pulling the latest from the main branch
-
-Now that we have made a new release, we have some cleanup to do on our local machine. First, let's update our local git repository with the latest information from the remote repository on GitHub. In WebStorm, open the terminal and enter:
-```batch
-git fetch
-```
-It will output something like this:
-```
-From https://github.com/HitmanModder/HitmanCampaignDemo-test
- - [deleted]         (none)     -> origin/initial-setup
- - [deleted]         (none)     -> origin/next-release
-remote: Enumerating objects: 36, done.
-remote: Counting objects: 100% (36/36), done.
-remote: Compressing objects: 100% (12/12), done.
-remote: Total 26 (delta 10), reused 23 (delta 9), pack-reused 0 (from 0)
-Unpacking objects: 100% (26/26), 227.58 KiB | 1.70 MiB/s, done.
-   eb22775..33b085d  main       -> origin/main
- * [new tag]         0.2.0      -> 0.2.0
-
-```
-Now your local repo knows that the `initial-setup` and `next-release` branches have been deleted from the remote repository.
-
-Let's check out our local `main` branch again.
-```batch
-git checkout main
-```
-It will output a message like this:
-```
-Switched to branch 'main'
-Your branch is behind 'origin/main' by 3 commits, and can be fast-forwarded.
-  (use "git pull" to update your local branch)
-```
-This is saying that we are now on the `main` branch of our local repo, but it is out of date with the remote repository. Let's update it. Enter:
-```batch
-git pull
-```
-It will output a message like this:
-```
-Updating eb22775..33b085d
-Fast-forward
- .gitignore                                        |    3 +-
- README.md                                         |  103 +-
- blobs/images/campaign_demo/campaign_demo_tile.jpg |  Bin 0 -> 188003 bytes
- manifest.json                                     |   33 +-
- shared/Story Config/storyconfig.JSON.patch.json   |   25 +
- 5 files changed, 134 insertions(+), 30 deletions(-)
- create mode 100644 blobs/images/campaign_demo/campaign_demo_tile.jpg
- create mode 100644 shared/Story Config/storyconfig.JSON.patch.json
-```
-Now your local `main` branch matches the `main` branch on the remote repository.
-
-## Cleaning up branches deleted from the remote repository
-
-Since we've deleted the remote branches for `inital-setup` and `next-release` let's delete those locally as well. Enter:
-```batch
-git branch -d initial-setup
-```
-It will output a message like this:
-```
-warning: deleting branch 'initial-setup' that has been merged to
-         'refs/remotes/origin/initial-setup', but not yet merged to HEAD.
-Deleted branch initial-setup (was 2386327).
-```
-Don't worry about that warning, it's just there because we merged to the intermediate `next-release` branch instead of the `main` branch, but it's not a problem.
-
-Let's delete the `next-release` branch now. Enter:
-```batch
-git branch -d next-release
-```
-It will output a message like this:
-```
-Deleted branch next-release (was eb22775).
-```
-Now let's check what branches we have locally. Enter:
-```batch
-git branch
-```
-It will output a message like:
-```
-* main
-```
-Which indicates that the `main` branch is the only one we have locally.
-## Creating and checking out new branches
-
-Let's recreate the `next-release` branch. Enter:
-```batch
-git checkout -b next-release
-```
-And let's also push this new branch to the remote repo. Enter:
-```batch
-git push -u origin head
-```
-Now that the next-release branch is on the remote repo, we can make another new branch for our next feature, which will be more setup, so let's call it `more-setup`. Enter:
-```batch
-git checkout -b more-setup
-```
+## Working with others
+For a mod that you make on your own, you don't need anything else. If you work on one with other people, or want to keep an unfinished part away from the next release, you can use branches: separate versions of your mod that you can merge later. Choose `Create new branch` from the `Branch` list on the `Git` tab to make one. The [Contributing to GitHub Projects](/docs/modding/github) page explains how that works, and what a pull request is.
 
 ## Next Steps
 
-Now that we have committed our changes, made a new release and cleaned up our local repo, let's create the MenuMapSetup and use it in the main menu. 
+Now that we have saved our changes and made a release, let's create the MenuMapSetup and use it in the main menu.
