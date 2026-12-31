@@ -58,7 +58,7 @@ export default function NavKit() {
                     </div>
                     <span className="margin-horiz--sm"></span>
                     <a
-                        href="/docs/modding/hitman/tools/NavKit"
+                        href="/docs/modding/hitman/tools/navkit"
                         className="button button--info"
                     >
                         How to use
