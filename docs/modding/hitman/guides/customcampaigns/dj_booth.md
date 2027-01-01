@@ -5,7 +5,7 @@ description: A DJ who plays music, a crowd that dances, and a way for 47 to take
 
 # A DJ Booth and a Dancing Crowd
 
-The crowd in front of the reception needs a reason to be there. For this tutorial, we will add a DJ booth with music from the club in Berlin, a DJ, and people who dance. And when 47 wears the DJ's clothes, he can play himself.
+The crowd in front of the reception needs a reason to be there. For this tutorial, we will add a DJ booth from the club in Berlin, music, a DJ, and people who dance. And when 47 wears the DJ's clothes, he can play himself.
 
 Create a node named `DJ` in `Gameplay > Setpieces`. Everything on this page goes in there, unless it says something else.
 
@@ -26,8 +26,8 @@ In the `DJ` node, create an entity named `DJ Booth`:
 				},
 				"position": {
 					"x": -6.5,
-					"y": 25.5,
-					"z": 0
+					"y": 24.14,
+					"z": 0.184
 				}
 			}
 		},
@@ -47,15 +47,12 @@ In the `DJ` node, create an entity named `DJ Booth`:
 		},
 		"OnLeaving": {
 			"SetFalse": ["[ID OF 47 Is the DJ]"],
-			"Main": ["[ID OF DJ Music States]"],
 			"BuildUpFinishedPlaying": ["[ID OF DJ Booth]"]
 		},
 		"OnBuildUp": {
-			"DJ_Moment_Build": ["[ID OF DJ Music States]"],
 			"BuildUpPlaying": ["[ID OF DJ Booth]"]
 		},
 		"OnClimax": {
-			"DJ_Moment_Rave": ["[ID OF DJ Music States]"],
 			"SetTrue": ["[ID OF Lasers]"]
 		}
 	},
@@ -75,7 +72,7 @@ Its front is on the negative `y` side, so with a `z` rotation of `-90`, the DJ f
 | `OnBuildUp` | He makes the music build up. |
 | `OnClimax` | He lets it drop. |
 
-It also wants to know when the music has done that: `BuildUpPlaying`, `BuildUpFinishedPlaying` and `ClimaxOver_ResetSetpiece`. If these aren't signaled, he can only do it once. The last one comes from the `Lasers`, which we'll add on the [Light Rig](light_rig.md) page.
+It also wants to know when that is over: `BuildUpPlaying`, `BuildUpFinishedPlaying` and `ClimaxOver_ResetSetpiece`. If these aren't signaled, he can only do it once. The last one comes from the `Lasers`, which we'll add on the [Light Rig](light_rig.md) page.
 
 `47 Is the DJ` is a value that remembers whether he's playing:
 ```json
@@ -91,15 +88,54 @@ It also wants to know when the music has done that: `BuildUpPlaying`, `BuildUpFi
 }
 ```
 
+### Something to stand on
+In Berlin, the decks are built into the stage. Here, they would float in the air, so we put three covered tables under them. In the `Props` node, or in the `DJ` node, create an entity named `DJ Table 1`:
+```json
+	"name": "DJ Table 1",
+	"factory": "[assembly:/_pro/environment/templates/props/furniture/folding_furniture_a.template?/folding_table_covered_a_00.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/environment/templates/props/furniture/folding_furniture_a.template?/folding_table_covered_a_00.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"m_mTransform": {
+			"type": "SMatrix43",
+			"value": {
+				"rotation": {
+					"x": 0,
+					"y": 0,
+					"z": 0
+				},
+				"position": {
+					"x": -6.1,
+					"y": 20.87,
+					"z": 0
+				}
+			}
+		},
+		"m_PrimitiveScale": {
+			"type": "SVector3",
+			"value": {
+				"x": 0.95,
+				"y": 0.92,
+				"z": 1
+			}
+		},
+		"m_eidParent": {
+			"type": "SEntityTemplateReference",
+			"value": "[ID OF 000_Outside]",
+			"postInit": true
+		}
+	}
+}
+```
+
+Make two copies, `DJ Table 2` at `-6.1, 22.87, 0`, and `DJ Table 3` at `-6.1, 24.87, 0`. `m_PrimitiveScale` makes them a bit smaller, so that the decks lie on top of them, and nothing sticks out.
+
 ## Adding the music
-The music comes from four entities:
+The music comes from two entities:
 
 | Entity | What it does |
 |---|---|
 | `DJ Speakers` | The place that the sound comes from. |
 | `DJ Music` | Plays the track on the speakers. |
-| `DJ Music States` | Switches between the parts of the track: the normal one, the build-up, and the drop. |
-| `DJ Volume` | The track has a volume setting of its own. |
 
 `DJ Speakers`:
 ```json
@@ -117,18 +153,18 @@ The music comes from four entities:
 				},
 				"position": {
 					"x": -5.6,
-					"y": 23.5,
+					"y": 22.9,
 					"z": 2
 				}
 			}
 		},
 		"m_bUseRaycastObstruction": {
 			"type": "bool",
-			"value": true
+			"value": false
 		},
 		"m_fAttenuationScaling": {
 			"type": "float32",
-			"value": 1
+			"value": 0.35
 		},
 		"m_eidParent": {
 			"type": "SEntityTemplateReference",
@@ -146,59 +182,27 @@ The music comes from four entities:
 `DJ Music`:
 ```json
 	"name": "DJ Music",
-	"factory": "[modules:/zmusicevententity.class].pc_entitytype",
-	"blueprint": "[modules:/zmusicevententity.class].pc_entityblueprint",
+	"factory": "[modules:/zaudioevententity.class].pc_entitytype",
+	"blueprint": "[modules:/zaudioevententity.class].pc_entityblueprint",
 	"properties": {
-		"m_pMainEvent": {
-			"type": "ZRuntimeResourceID",
-			"value": {
-				"id": "[assembly:/sound/wwise/exportedwwisedata/events/levelspecific_music/music_fox/play_fox_techno.wwiseevent].pc_wwisebank",
-				"type": "normal"
-			}
-		},
-		"m_aEmitters": {
-			"type": "TArray<SEntityTemplateReference>",
-			"value": ["[ID OF DJ Speakers]"],
-			"postInit": true
-		}
-	}
-}
-```
-`DJ Music States`:
-```json
-	"name": "DJ Music States",
-	"factory": "[assembly:/sound/wwise/exportedwwisedata/states/levelspecific_states/fox/fox_techno_states.wwisestategroup].pc_entitytype",
-	"blueprint": "[assembly:/sound/wwise/exportedwwisedata/states/levelspecific_states/fox/fox_techno_states.wwisestategroup].pc_entityblueprint",
-	"properties": {
-		"m_sDefaultState": {
-			"type": "ZString",
-			"value": "Main"
-		}
-	}
-}
-```
-`DJ Volume`:
-```json
-	"name": "DJ Volume",
-	"factory": "[modules:/zaudioparamentity.class].pc_entitytype",
-	"blueprint": "[modules:/zaudioparamentity.class].pc_entityblueprint",
-	"properties": {
-		"m_sName": {
-			"type": "ZString",
-			"value": "RTPC_Fox_TechnoVol"
-		},
 		"m_pEmitter": {
 			"type": "SEntityTemplateReference",
 			"value": "[ID OF DJ Speakers]",
 			"postInit": true
 		},
-		"m_fValue": {
-			"type": "float32",
-			"value": 0
+		"m_pMainEvent": {
+			"type": "ZRuntimeResourceID",
+			"value": {
+				"id": "[assembly:/sound/wwise/exportedwwisedata/events/ingame_music_event/musiccore_s2/cc/miami/raceeventmusic/play_cc_rt_flamingodance_lp.wwiseevent].pc_wwisebank",
+				"type": "normal"
+			}
 		}
 	}
 }
 ```
+The track is the one of the car show in Miami. It has to be a **sound event**, and not a music event: the techno of Berlin is a music event, and the game mutes those together with the [level music](level_music.md), which we'll turn down around the DJ later. To use something else, search for `play_` in the `Game content` tab, and test it in the mission.
+
+`m_fAttenuationScaling` is how far the sound carries. With `0.35`, it's loud on the dance floor, and gone when 47 leaves the square. `m_bUseRaycastObstruction` is `false`, as the booth itself is between the speakers and the people.
 
 Then something has to start it. A `ZGameEventListenerEntity` waits for an event of the game, which is the start of the mission here:
 ```json
@@ -241,7 +245,7 @@ In the `NPCs` node of the scenario, create an entity named `The DJ`:
 				},
 				"position": {
 					"x": -6.87,
-					"y": 24.2,
+					"y": 22.84,
 					"z": 0
 				}
 			}
@@ -296,7 +300,9 @@ To know whether 47 is dressed as the DJ, we need the profession of that outfit. 
 }
 ```
 
-And in the `DJ` node, a condition that is true when 47 has that profession, and one that is the opposite:
+In the `DJ` node, we need a condition that is true when 47 has that profession, and one that is the opposite:
+
+The DJ works for the people of the reception, so he may go to its locker room without being searched. Add the `DJ Profession` to both the `m_aDisguisesAllowed` and the `m_aDisguisesFriskExempt` list of the `Frisk Zone at the Reception`, from the [Frisk Zones](frisk_zones.md) page.
 
 `47 Is Dressed as the DJ`:
 ```json
@@ -518,11 +524,11 @@ In the second one, he makes room for 47, and watches him from next to the booth:
 				"rotation": {
 					"x": 0,
 					"y": 0,
-					"z": 0
+					"z": -90
 				},
 				"position": {
-					"x": -6.4,
-					"y": 27.2,
+					"x": -7.6,
+					"y": 25.6,
 					"z": 0
 				}
 			}
@@ -600,11 +606,11 @@ The people who dance are placed by hand, so that they're in front of the booth a
 				"rotation": {
 					"x": 0,
 					"y": 0,
-					"z": 139.0
+					"z": 27
 				},
 				"position": {
-					"x": -3.6,
-					"y": 20.2,
+					"x": -4.2,
+					"y": 19.7,
 					"z": 0
 				}
 			}
@@ -615,7 +621,7 @@ The people who dance are placed by hand, so that they're in front of the booth a
 		},
 		"m_eIdleGait": {
 			"type": "EGait",
-			"value": "eGait_Dance_Rave_A"
+			"value": "eGait_Dance_Rave_E"
 		},
 		"m_nPriority": {
 			"type": "uint8",
@@ -636,7 +642,7 @@ The people who dance are placed by hand, so that they're in front of the booth a
 | `m_eIdleGait` | What they do there: `eGait_Dance_Rave_A` to `eGait_Dance_Rave_F`. |
 | `m_nPriority` | Places with a higher number are filled first. |
 
-Modtown has 14 of them. Make copies with other positions and dances, about one and a half meters apart. If everyone has the same dance, it looks odd.
+Modtown has 32 of them, in eight rows of four. Make copies with other positions, rotations and dances, about one meter apart. If everyone has the same dance, it looks odd. With more space between them, the dance floor looks empty, and 47 can't [blend in](crowds.md).
 
 They also need a group around them, or there's nobody to fill the places. In the `Crowds` node, create an entity named `Crowd Dance Floor`:
 ```json
@@ -669,7 +675,7 @@ They also need a group around them, or there's nobody to fill the places. In the
 		},
 		"m_nGroupSize": {
 			"type": "uint32",
-			"value": 14
+			"value": 32
 		},
 		"m_nIdleRatio": {
 			"type": "float32",
@@ -684,7 +690,7 @@ They also need a group around them, or there's nobody to fill the places. In the
 }
 ```
 
-Add it to the `m_aCrowdGroupBoxes` list of the `Reception Crowd`. Then make the crowd map again, as on the [Crowds](crowds.md) page.
+Add it to the `m_aCrowdGroupBoxes` list of the `Reception Crowd`. So that 47 can blend in there, too, give it a `Blend In Dance Floor Volume` and a `Blend In Dance Floor Area`, like the other groups, and add the area to `Blend In Crowd`. Then make the crowd map again, as on the [Crowds](crowds.md) page.
 
 ![dj_crowd.jpg](/img/customcampaigns/dj_crowd.jpg)
 
@@ -694,7 +700,7 @@ The booth is in the way of NPCs, so make a new NAVP, AIRG and crowd map. Redeplo
 Then get the clothes of the DJ, and go behind the decks. There should be a prompt to play.
 
 ## If something doesn't work
-* **There's no music.** Check that `DJ Volume` has the `DJ Speakers` as its `m_pEmitter`, and that the `subsets` of the speakers are there.
+* **There's no music.** Check that the `DJ Speakers` are in the `m_aEmitters` of `DJ Music`, that the `subsets` of the speakers are there, and that the sound isn't a music event.
 * **Nobody dances.** Check that the dances are in the `m_libraries` of both the men and the women, and that the `m_rCrowd` of the dancers doesn't have `postInit`.
 * **The dancers look the wrong way.** Turn them around the `z` axis. They look toward their negative `y`, like all NPCs.
 * **The DJ keeps playing when 47 takes over.** Check that the profession is the one of the outfit that 47 is wearing.

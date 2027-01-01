@@ -1,6 +1,6 @@
 ---
 sidebar_position: 32
-description: Stage lights and lasers that follow what the DJ does
+description: Stage lights, spotlights in different colors, and lasers that follow what the DJ does
 ---
 
 # A Light Rig
@@ -98,6 +98,62 @@ Each leg is made of two pieces, one on top of the other. Make copies for the res
 
 ![light_rig.jpg](/img/customcampaigns/light_rig.jpg)
 
+## Spotlights
+The lamps of the rig are made for a dark club. Outdoors, the sun is thousands of times brighter than they are, so hardly any of their light is left. For beams that the player can see during the day, we use a moving spotlight with a lot more power. Download [spotlight_moving_bright.entity.json](/files/customcampaigns/spotlight_moving_bright.entity.json), and save it as `modland/Setpieces/spotlight_moving_bright.entity.json`. It's a copy of a template of the game, and the differences are the brightness of the lamp and of its beam.
+
+In the `DJ` node, create an entity named `Spotlight 1`:
+```json
+	"name": "Spotlight 1",
+	"factory": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/spotlight_moving_bright.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/spotlight_moving_bright.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"m_mTransform": {
+			"type": "SMatrix43",
+			"value": {
+				"rotation": {
+					"x": 0,
+					"y": 0,
+					"z": 0
+				},
+				"position": {
+					"x": -5.2,
+					"y": 18.7,
+					"z": 4.7
+				}
+			}
+		},
+		"m_OnColor": {
+			"type": "SColorRGB",
+			"value": "#ff2020"
+		},
+		"m_SpotlightStartColor": {
+			"type": "SColorRGB",
+			"value": "#ff2020"
+		},
+		"m_eidParent": {
+			"type": "SEntityTemplateReference",
+			"value": "[ID OF 000_Outside]",
+			"postInit": true
+		}
+	}
+}
+```
+
+They hang from the rig, and point down at the dance floor. Make five copies, each with a color of its own:
+
+| Spotlight | Position | `z` rotation | Color |
+|---|---|---|---|
+| `Spotlight 1` | `-5.2, 18.7, 4.7` | `0` | `#ff2020` |
+| `Spotlight 2` | `-4, 18.7, 4.7` | `0` | `#20ff30` |
+| `Spotlight 3` | `-2.8, 18.7, 4.7` | `0` | `#2040ff` |
+| `Spotlight 4` | `-5.2, 27.05, 4.7` | `180` | `#ffc010` |
+| `Spotlight 5` | `-4, 27.05, 4.7` | `180` | `#ff20c0` |
+| `Spotlight 6` | `-2.8, 27.05, 4.7` | `180` | `#10e0ff` |
+
+`m_OnColor` and `m_SpotlightStartColor` are both the color, so change both. The ones with a rotation of `180` are on the other side, and shine the other way.
+
+![spotlights.jpg](/img/customcampaigns/spotlights.jpg)
+
 ## Turning it on
 The lights are off until something turns them on. The template has input pins for that, which take `true` or `false`. So we make a value, and connect both of its sides. In the `DJ` node, create an entity named `Light Show`:
 ```json
@@ -194,7 +250,6 @@ The lasers are for the best moment. The `OnClimax` pin of the booth turns on thi
 					}
 				}
 			],
-			"Main": ["[ID OF DJ Music States]"],
 			"ClimaxOver_ResetSetpiece": ["[ID OF DJ Booth]"]
 		}
 	}
@@ -220,7 +275,7 @@ And `Laser Time` turns them off again after 20 seconds:
 }
 ```
 
-When they go off, the music goes back to the `Main` part, and the booth is ready for the next time.
+When they go off, `ClimaxOver_ResetSetpiece` makes the booth ready for the next time.
 
 ## Testing
 Make a new NAVP and AIRG, because of the legs. Redeploy, and start the mission. The lights should move as soon as it starts. Then play as the DJ, build up the music, and let it drop.
