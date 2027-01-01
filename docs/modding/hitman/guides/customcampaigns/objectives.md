@@ -624,7 +624,7 @@ The best examples are the contracts of the game itself. [Peacock](https://github
 ## Testing
 Objectives only work when the mission is started from the menu, as that's what loads the contract. Press the save button, redeploy, relaunch, and start the mission.
 
-* The mission menu should list all four objectives, two of them as optional.
+* The mission menu should list all four objectives, and the list in the mission should mark two of them as optional.
 * In the mission, each objective should be checked off when you've done it.
 * Once Super Targetman is dead and 47 has the kill list, the exit should open, even with the optional ones still left.
 
