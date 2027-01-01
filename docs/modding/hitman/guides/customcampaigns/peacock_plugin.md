@@ -1,5 +1,5 @@
 ---
-sidebar_position: 37
+sidebar_position: 42
 description: Creating a Peacock Plugin
 ---
 
@@ -162,14 +162,20 @@ Let's also add the starting locations for the Modtown mission:
     controller.configManager.configs["Entrances"]["assembly:/_pro/scenes/missions/hitman_campaign_demo/mission_modtown/scene_modtown.entity"] = [
         "[UUID OF OUTSIDE]",
         "[UUID OF INSIDE THE HOUSE]",
-        "[UUID OF BACK ALLEY]"
+        "[UUID OF BACK ALLEY]",
+        "[UUID OF AT THE DJ BOOTH]",
+        "[UUID OF ON THE TOWER]",
+        "[UUID OF IN THE GUARDHOUSE]"
     ]
 ```
 Replace the UUIDs with the ones of the starting locations' repository entries.
 
-And the stash:
+And the stashes:
 ```js
-    controller.configManager.configs["AgencyPickups"]["assembly:/_pro/scenes/missions/hitman_campaign_demo/mission_modtown/scene_modtown.entity"] = ["[UUID OF THE STASH]"]
+    controller.configManager.configs["AgencyPickups"]["assembly:/_pro/scenes/missions/hitman_campaign_demo/mission_modtown/scene_modtown.entity"] = [
+        "[UUID OF BEHIND THE RECEPTION]",
+        "[UUID OF THE TOWER STASH]"
+    ]
 ```
 
 Next we need to set up our actual Campaign:

@@ -1,23 +1,25 @@
 ---
-sidebar_position: 38
+sidebar_position: 43
 description: Challenges for Peacock, including the classic ones
 ---
 
 # Challenges
 
-Challenges give players a reason to come back. For this tutorial, we will make seventeen of them:
+Challenges give players a reason to come back. For this tutorial, we will make nineteen of them:
 
 | Challenge | What to do | Mastery XP |
 |---|---|---|
 | `No More Sidekick` | Eliminate Super Sidekick. | 2000 |
 | `Sitting Duck` | Eliminate Super Targetman in the guardhouse, where he checks on his rubber duck. | 4000 |
 | `Duck and Cover` | Eliminate Super Targetman with the explosive rubber duck from the guardhouse. | 4000 |
+| `Bring Down the House` | Drop the chandelier on Super Targetman. | 4000 |
 | `Straight Shot` | Assassinate a target with a headshot. | 2000 |
 | `Tasteless, Traceless` | Assassinate a target with lethal poison. | 2000 |
 | `Someone Could Hurt Themselves` | Assassinate a target in an accident. | 2000 |
 | `Hold My Hair` | Assassinate a target by drowning them. | 2000 |
 | `Piano Man` | Assassinate a target with the fiber wire. | 2000 |
 | `Versatile Assassin` | Do the five challenges above. | 4000 |
+| `Chameleon` | Wear every disguise in Modtown. | 4000 |
 | `Duck Season` | Destroy Super Targetman's rubber duck. | 2000 |
 | `Wrong Number` | Call Super Targetman with the phone in the house, and wait for him to arrive. | 2000 |
 | `Boxed In` | Knock out Super Sidekick with the hammer, and hide him in the body chest. This one is redacted. | 4000 |
@@ -126,6 +128,7 @@ The names of the groups are already in the game. These are the ones that we'll u
 | Group | `Name` | `Icon` | `CategoryId` |
 |---|---|---|---|
 | Assassination | `UI_MENU_PAGE_PROFILE_CHALLENGES_CATEGORY_SIGNATUREKILL` | `challenge_category_assassination` | `assassination` |
+| Discovery | `UI_MENU_PAGE_PROFILE_CHALLENGES_CATEGORY_EXPLORATION` | `challenge_category_discovery` | `discovery` |
 | Feats | `UI_MENU_PAGE_PROFILE_CHALLENGES_CATEGORY_COMMUNITY` | `challenge_category_feats` | `feats` |
 | Classics | `UI_MENU_PAGE_PROFILE_CHALLENGES_CATEGORY_CLASSIC` | `profile` | `classic` |
 
@@ -311,6 +314,34 @@ Definition: {
 
 `$and` means that both conditions have to be true: it's the right person, and the right item.
 
+## Killing someone with a trap
+For `Bring Down the House`, he has to die under the [chandelier](chandelier.md). A kill that comes from a set piece has the id of it in `SetPieceId`:
+```js
+Definition: {
+	Scope: "session",
+	Context: {},
+	States: {
+		Start: {
+			Kill: {
+				Condition: {
+					"$and": [
+						{
+							"$eq": ["$Value.RepositoryId", "[SUPER TARGETMAN'S REPOSITORY ENTRY UUID]"]
+						},
+						{
+							"$eq": ["$Value.SetPieceId", "[THE CHANDELIER'S SET PIECE ID]"]
+						}
+					]
+				},
+				Transition: "Success"
+			}
+		}
+	}
+}
+```
+
+That's the `m_sId` in the template of the chandelier, `'''+w14.CHANDELIER+'''`. It's the same for every copy of the template. To find the one of another trap, do it once, and look at the `Kill` event in the window of the Peacock server.
+
 ## Doing things in order
 `Boxed In` takes two steps: knock out Super Sidekick with the hammer, and then hide him in a container.
 ```js
@@ -351,6 +382,77 @@ The second state isn't active until the first one is done, so hiding him after k
 That one would be more fun as a surprise. Set its `Description` to `UI_UNLOCKABLE_REDACTED_DESC`, which is a text of the game itself. The menu then only shows the name, and `[REDACTED]` below it.
 
 ![challenges_redacted.jpg](/img/customcampaigns/challenges_redacted.jpg)
+
+## The Chameleon challenge
+Most locations have a challenge for wearing every disguise. The event for that is `Disguise`, and its value is the UUID of the outfit:
+```js
+Definition: {
+	Constants: {
+		EligibleDisguises: [
+			"[UUID OF THE STAFF'S OUTFIT]",
+			"[UUID OF THE GUARDS' OUTFIT]",
+			"[UUID OF THE DJ'S OUTFIT]",
+			"[UUID OF SUPER SIDEKICK'S OUTFIT]"
+		]
+	},
+	Context: {
+		DisguiseEquipped: []
+	},
+	ContextListeners: {
+		DisguiseEquipped: {
+			count: "($.DisguiseEquipped).Count",
+			total: "($.EligibleDisguises).Count",
+			type: "challengecounter"
+		}
+	},
+	Scope: "profile",
+	States: {
+		Start: {
+			Disguise: [
+				{
+					Condition: {
+						"$any": {
+							"?": {
+								"$eq": ["$.#", "$Value"]
+							},
+							in: "$.EligibleDisguises"
+						}
+					},
+					Actions: {
+						"$pushunique": ["DisguiseEquipped", "$Value"]
+					}
+				},
+				{
+					Condition: {
+						"$all": {
+							"?": {
+								"$any": {
+									"?": {
+										"$eq": ["$.#", "$.##"]
+									},
+									in: "$.DisguiseEquipped"
+								}
+							},
+							in: "$.EligibleDisguises"
+						}
+					},
+					Transition: "Success"
+				}
+			]
+		}
+	}
+}
+```
+
+| Part | What it does |
+|---|---|
+| `EligibleDisguises` | The outfits that count. Use the ids of the outfits, like in the `m_RepositoryId` of a disguise. |
+| `$pushunique` | Adds the disguise to the list, unless it's already there. |
+| `$all` | Checks whether each of them is in the list now. |
+| `ContextListeners` | Shows how many there are, such as `2/4`, in the menu. |
+| `Scope` | It's `profile`, so the disguises don't have to be found in a single playthrough. |
+
+Only list disguises that 47 can really get. If someone has one that he can't take, nobody can finish the challenge.
 
 ## The Versatile Assassin challenges
 Every location of the game also has five challenges for different kinds of kills, and a sixth one for doing all of them. The five only differ in one condition, and work with any target. This is the one for a headshot:
@@ -452,7 +554,7 @@ For the list in the description, put each name between `<li>` and `</li>` in the
 
 ![challenges_versatile.jpg](/img/customcampaigns/challenges_versatile.jpg)
 
-Make sure that all of them can be done in your mission. In Modtown, the fiber wire is in the default loadout, the guards have guns, and there is a toilet and both kinds of poison from the [Poison](poison.md) page.
+Make sure that all of them can be done in your mission. In Modtown, the fiber wire is in the default loadout, the guards have guns, and there is a toilet, rat poison and lethal poison from the [Poison](poison.md) page.
 
 ## The classics
 Every location of the game has Silent Assassin, Suit Only, and the like. Their definitions are long, but there's no need to write them yourself. In the Peacock folder, open the `contractdata` folder and then the `_CHALLENGES.json` file of any location, such as Dubai. Look for the group with the `CategoryId` `classic`, and copy its challenges into a new list.
