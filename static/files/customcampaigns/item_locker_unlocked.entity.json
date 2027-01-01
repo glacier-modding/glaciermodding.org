@@ -804,7 +804,7 @@
 					"SpawnItem": ["ac9130dc66e79e1f"]
 				}
 			},
-			"outputCopying": {
+			"outputForwardings": {
 				"OnTrue": {
 					"Opened": ["d7fed6abf1a38d4b"]
 				}
@@ -1187,7 +1187,7 @@
 					"value": null
 				}
 			},
-			"outputCopying": {
+			"outputForwardings": {
 				"OnPickup": {
 					"OnPickup": ["d7fed6abf1a38d4b"]
 				}

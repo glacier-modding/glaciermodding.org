@@ -1,5 +1,5 @@
 ---
-sidebar_position: 30
+sidebar_position: 33
 description: Locked doors and lockers, keys, and disguises to find
 ---
 
@@ -27,11 +27,11 @@ A door has these properties. This is the back door, in the `200_Reception` node:
 },
 "m_bValueOpenFromInside": {
 	"type": "bool",
-	"value": true
+	"value": false
 },
 "m_bValueOpenFromOutside": {
 	"type": "bool",
-	"value": false
+	"value": true
 },
 "m_bValueUnlockIfOpened": {
 	"type": "bool",
@@ -42,7 +42,7 @@ A door has these properties. This is the back door, in the `200_Reception` node:
 | Property | What it does |
 |---|---|
 | `m_bIsLocked` | Whether the door is locked. |
-| `m_bValueOpenFromInside`, `m_bValueOpenFromOutside` | Whether it opens without a key on that side. 47 can always leave through the back door, but he can't come in. |
+| `m_bValueOpenFromInside`, `m_bValueOpenFromOutside` | Whether it opens without a key on that side. The back door is locked from the outside. 47 can always leave through it, but he can't come in. |
 | `m_bValueUnlockIfOpened` | Whether it stays unlocked after it has been opened. |
 
 A locked door can also be picked with a lockpick or opened with a crowbar, if 47 has one.
@@ -190,15 +190,15 @@ Then put the disguise in it. In the `Gameplay > Items` node, create an entity na
 ![locker_disguise.jpg](/img/customcampaigns/locker_disguise.jpg)
 
 ## A locked locker with an item
-This one opens with the same key as the back door. Create an entity named `Emetic Poison Item` in the `Keys and Keycards` node. It's the vial of emetic poison from the game:
+This one opens with the same key as the back door. Create an entity named `Lethal Poison Key` in the `Keys and Keycards` node. It's the vial of lethal poison from the game:
 ```json
-	"name": "Emetic Poison Item",
+	"name": "Lethal Poison Key",
 	"factory": "[modules:/zitemrepositorykeyentity.class].pc_entitytype",
 	"blueprint": "[modules:/zitemrepositorykeyentity.class].pc_entityblueprint",
 	"properties": {
 		"m_RepositoryId": {
 			"type": "ZGuid",
-			"value": "a10cf0cb-266d-498b-ac29-49ab10c4e575"
+			"value": "7d668011-77f9-4cae-97f1-e3eda5e0c8b2"
 		}
 	}
 }
@@ -235,7 +235,7 @@ And one named `Locked Locker` in the `Setpieces` node:
 		},
 		"m_rMainItemKey": {
 			"type": "SEntityTemplateReference",
-			"value": "[ID OF Emetic Poison Item]",
+			"value": "[ID OF Lethal Poison Key]",
 			"postInit": true
 		},
 		"m_eidParent": {
@@ -253,7 +253,6 @@ And one named `Locked Locker` in the `Setpieces` node:
 ```
 
 `m_rMainItemKey` is the item that is in it.
-
 ![locked_door.jpg](/img/customcampaigns/locked_door.jpg)
 
 ## Testing
