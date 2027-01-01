@@ -1,5 +1,5 @@
 ---
-sidebar_position: 36
+sidebar_position: 41
 description: Making the minimap for a new location
 ---
 
@@ -47,7 +47,7 @@ Redeploy, and start the mission. The minimap should show the buildings, and the 
 
 ![minimap.jpg](/img/customcampaigns/minimap.jpg)
 
-Walk into the house. The walls and the door should be in the right place. When you move a building later, build the map again, along with the NAVP and the AIRG.
+Walk into the house. The walls and the door should be in the right place. If a building has more doors on the map than it really has, there's a gap in the walls of the NAVP or the scene at that place: check that no wall is missing, and build both again. When you move a building later, build the map again, along with the NAVP and the AIRG.
 
 There is more about maps, such as levels with several floors, on the [Maps](/docs/modding/hitman/tools/navkit/tutorials/maps) page of NavKit.
 
