@@ -65,6 +65,59 @@ The game has many more of them. In GlacierKit, set the dropdown on the `Game con
 
 If you don't set `m_rRequirements`, everyone can use it, also in a suit. That's what the benches in the game do.
 
+## A crowbar
+A cart like this is a good place for a tool. We'll put a crowbar next to it, which can open locked doors, and also works as a weapon. As with the [other items](items_hiding_places.md), it needs a key and a spawner. In the `Gameplay > Items` node, create these two:
+
+`Crowbar Key`:
+```json
+	"name": "Crowbar Key",
+	"factory": "[modules:/zitemrepositorykeyentity.class].pc_entitytype",
+	"blueprint": "[modules:/zitemrepositorykeyentity.class].pc_entityblueprint",
+	"properties": {
+		"m_RepositoryId": {
+			"type": "ZGuid",
+			"value": "01ed6d15-e26e-4362-b1a6-363684a7d0fd"
+		}
+	}
+}
+```
+`Crowbar`:
+```json
+	"name": "Crowbar",
+	"factory": "[modules:/zitemspawner.class].pc_entitytype",
+	"blueprint": "[modules:/zitemspawner.class].pc_entityblueprint",
+	"properties": {
+		"m_mTransform": {
+			"type": "SMatrix43",
+			"value": {
+				"rotation": {
+					"x": 0,
+					"y": 0,
+					"z": 75
+				},
+				"position": {
+					"x": 17.6,
+					"y": 5.35,
+					"z": 0.02
+				}
+			}
+		},
+		"m_rMainItemKey": {
+			"type": "SEntityTemplateReference",
+			"value": "[ID OF Crowbar Key]",
+			"postInit": true
+		},
+		"m_eidParent": {
+			"type": "SEntityTemplateReference",
+			"value": "fffffffffffffffe",
+			"postInit": true
+		}
+	}
+}
+```
+
+![crowbar.jpg](/img/customcampaigns/crowbar.jpg)
+
 ## Testing
 Redeploy, and start the mission. Walk up to the cart in your suit first, on the side away from the house: the prompt should say that you need another disguise. Then put on the staff's clothes and try again.
 
