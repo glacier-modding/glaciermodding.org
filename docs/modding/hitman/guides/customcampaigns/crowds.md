@@ -11,7 +11,7 @@ People in a crowd are different from other NPCs:
 
 * They walk around in their area, stand and talk, and panic when they see something bad.
 * They can't be targets, and they don't have a repository entry.
-* 47 can blend in with them, so guards lose sight of him.
+* 47 can blend in with them, so guards lose sight of him. This doesn't work by itself: we have to say where.
 
 ## What a crowd is made of
 
@@ -359,6 +359,86 @@ The crowd also needs to know which room it's in, or nobody can see it. Create an
 }
 ```
 
+## Blending in
+For blending in, the game needs areas that are marked as crowded. Each group of the crowd gets a box, and an AI area that uses it. In the `Crowds` node, create these:
+
+`Blend In Talkers Volume`:
+```json
+	"name": "Blend In Talkers Volume",
+	"factory": "[modules:/zboxvolumeentity.class].pc_entitytype",
+	"blueprint": "[modules:/zboxvolumeentity.class].pc_entityblueprint",
+	"properties": {
+		"m_mTransform": {
+			"type": "SMatrix43",
+			"value": {
+				"rotation": {
+					"x": 0,
+					"y": 0,
+					"z": 0
+				},
+				"position": {
+					"x": 5.6,
+					"y": 24,
+					"z": 1.25
+				}
+			}
+		},
+		"m_vGlobalSize": {
+			"type": "SVector3",
+			"value": {
+				"x": 5,
+				"y": 9,
+				"z": 2.5
+			}
+		},
+		"m_eidParent": {
+			"type": "SEntityTemplateReference",
+			"value": "fffffffffffffffe",
+			"postInit": true
+		}
+	}
+}
+```
+`Blend In Talkers Area`:
+```json
+	"name": "Blend In Talkers Area",
+	"factory": "[modules:/zaiareaentity.class].pc_entitytype",
+	"blueprint": "[modules:/zaiareaentity.class].pc_entityblueprint",
+	"properties": {
+		"m_rParentArea": {
+			"type": "SEntityTemplateReference",
+			"value": "[ID OF AIAreaWorldEntity]",
+			"postInit": true
+		},
+		"m_aAreaVolumes": {
+			"type": "TArray<SEntityTemplateReference>",
+			"value": ["[ID OF Blend In Talkers Volume]"],
+			"postInit": true
+		}
+	}
+}
+```
+
+`m_rParentArea` is the `AIAreaWorldEntity` of the scene. Every AI area has to belong to it, or it's ignored.
+
+Do the same for the walkers, with the position and the size of their group: `Blend In Walkers Volume` and `Blend In Walkers Area`. Then create `Blend In Crowd`, which marks the areas:
+```json
+	"name": "Blend In Crowd",
+	"factory": "[modules:/zcrowdlvacontextentity.class].pc_entitytype",
+	"blueprint": "[modules:/zcrowdlvacontextentity.class].pc_entityblueprint",
+	"properties": {
+		"m_AIAreas": {
+			"type": "TArray<SEntityTemplateReference>",
+			"value": [
+				"[ID OF Blend In Talkers Area]",
+				"[ID OF Blend In Walkers Area]"
+			],
+			"postInit": true
+		}
+	}
+}
+```
+
 ## Making the crowd map
 The crowd map is made with NavKit, a lot like the NAVP and the AIRG.
 
@@ -375,12 +455,13 @@ Redeploy, and start the mission. There should be a crowd in front of the recepti
 
 ![crowds.jpg](/img/customcampaigns/crowds.jpg)
 
-Walk into it and stand still, and 47 blends in. Then draw a gun, and see how fast it's empty.
+Walk into it, and `Blending in crowd` appears in the corner of the screen. Then draw a gun, and see how fast it's empty.
 
 ## If there is no crowd
 * **Nobody is there.** Check that the crowd map is in the `modland` folder, with the right name, and that the lists of the crowd don't have `postInit`.
 * **People are missing.** Check that the group is inside of the area of the crowd, and that it doesn't overlap with another one. After changing a group, make the crowd map again.
 * **They walk through walls.** The crowd map was made with an old NAVP. Make the NAVP first, and then the crowd map.
+* **47 doesn't blend in.** Check the `m_rParentArea` of the areas, and that there are enough people around him.
 * **The game crashes.** Check that no other crowd uses the same animations.
 
 To compare your files with a working example, look at [scenario_modtown.entity.json](https://github.com/dbierek/HitmanCampaignDemo/blob/main/modland/scenario_modtown.entity.json) in the Hitman Campaign Demo mod.
