@@ -30,10 +30,6 @@ In the `scenario_modtown.entity.json` file, right-click on the `Scenario_Modtown
 				"type": "normal"
 			}
 		},
-		"Start_as_AmbientZone": {
-			"type": "bool",
-			"value": false
-		},
 		"ProceduralMoment_PlayEvent": {
 			"type": "ZRuntimeResourceID",
 			"value": {
@@ -92,7 +88,7 @@ Create a box for each exit in the `Level Music Collector` node:
 					"z": 0
 				},
 				"position": {
-					"x": -12,
+					"x": -10,
 					"y": 13,
 					"z": 1.5
 				}
@@ -152,25 +148,129 @@ Create a box for each exit in the `Level Music Collector` node:
 }
 ```
 
-## Starting it
-The collector waits for `StartMusic`. As for the DJ, a listener does that when the mission starts. In the `Level Music` node, create an entity named `Start the Music`:
+The collector starts by itself when the mission does, so you don't have to signal anything.
+
+## Music for the intro
+The collector only begins when the player gets control. During the [intro](sequences.md), it's silent. The game has separate pieces for that: one that plays under the cutscene, and one that leads from there into the level music. Each composition has its own, with `intropart` in the name.
+
+In the `Level Music` node, create these entities.
+
+`Intro Music`:
 ```json
-	"name": "Start the Music",
+	"name": "Intro Music",
+	"factory": "[assembly:/templates/sound/musiccontrollers.template?/musiccore_customplugin.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/templates/sound/musiccontrollers.template?/musiccore_customplugin.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"CustomEventStart": {
+			"type": "ZRuntimeResourceID",
+			"value": {
+				"id": "[assembly:/sound/wwise/exportedwwisedata/events/ingame_music_event/musiccore_customcues/composition_08_niels02/play_cc_intropart1_01.wwiseevent].pc_wwisebank",
+				"type": "normal"
+			}
+		},
+		"m_fTransitionTime": {
+			"type": "float32",
+			"value": 1
+		}
+	},
+	"subsets": {
+		"AudioEmitters": [
+			"fffffffffffffffe"
+		]
+	}
+}
+```
+`Intro Music Ends`:
+```json
+	"name": "Intro Music Ends",
+	"factory": "[assembly:/templates/sound/musiccontrollers.template?/musiccore_customplugin.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/templates/sound/musiccontrollers.template?/musiccore_customplugin.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"CustomEventStart": {
+			"type": "ZRuntimeResourceID",
+			"value": {
+				"id": "[assembly:/sound/wwise/exportedwwisedata/events/ingame_music_event/musiccore_customcues/composition_08_niels02/play_cc_intropart2_01.wwiseevent].pc_wwisebank",
+				"type": "normal"
+			}
+		},
+		"m_fTransitionTime": {
+			"type": "float32",
+			"value": 10
+		},
+		"UseTimerInsteadOfCueEnded": {
+			"type": "bool",
+			"value": true
+		},
+		"Timer_ScoreFadeIn": {
+			"type": "int32",
+			"value": 15000
+		}
+	},
+	"subsets": {
+		"AudioEmitters": [
+			"fffffffffffffffe"
+		]
+	}
+}
+```
+`Intro Is Playing`:
+```json
+	"name": "Intro Is Playing",
+	"factory": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_basic.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_basic.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"m_bValue": {
+			"type": "bool",
+			"value": false
+		}
+	},
+	"events": {
+		"OnFalse": {
+			"Play_CustomEventStop": ["[ID OF Intro Music]"],
+			"Play_CustomEventStart": ["[ID OF Intro Music Ends]"]
+		}
+	}
+}
+```
+`The Intro Starts`:
+```json
+	"name": "The Intro Starts",
 	"factory": "[modules:/zgameeventlistenerentity.class].pc_entitytype",
 	"blueprint": "[modules:/zgameeventlistenerentity.class].pc_entityblueprint",
 	"properties": {
 		"m_eEvent": {
 			"type": "EGameEventType",
-			"value": "GET_GameplayStart"
+			"value": "GET_IntroCutStart"
 		}
 	},
 	"events": {
 		"EventOccurred": {
-			"StartMusic": ["[ID OF Level Music Collector]"]
+			"Play_CustomEventStart": ["[ID OF Intro Music]"],
+			"SetTrue": ["[ID OF Intro Is Playing]"]
 		}
 	}
 }
 ```
+`The Intro Ends`:
+```json
+	"name": "The Intro Ends",
+	"factory": "[modules:/zgameeventlistenerentity.class].pc_entitytype",
+	"blueprint": "[modules:/zgameeventlistenerentity.class].pc_entityblueprint",
+	"properties": {
+		"m_eEvent": {
+			"type": "EGameEventType",
+			"value": "GET_IntroCutEnd"
+		}
+	},
+	"events": {
+		"EventOccurred": {
+			"SetFalse": ["[ID OF Intro Is Playing]"]
+		}
+	}
+}
+```
+
+The listeners wait for the start and the end of the intro. The value between them makes sure that `Intro Music Ends` only plays after an intro, and not when the player restarts the mission without one.
 
 ## Making room for other music
 There are two places with music of their own: the [DJ booth](dj_booth.md), and the [projector](security_cameras.md) in the security room. Two songs at once sound terrible, so the level music has to be quiet there.
@@ -214,7 +314,17 @@ And `Music Muter`, which turns the music down as long as any of them is true:
 			"type": "TArray<SEntityTemplateReference>",
 			"value": [
 				"[ID OF 47 Hears the DJ]",
-				"[ID OF 47 Hears the Projector]"
+				"[ID OF 47 Hears the Projector]",
+				{
+					"ref": "[ID OF Intro Music]",
+					"externalScene": null,
+					"exposedEntity": "ValueBool_Basic_CustomCue_FadeActivated"
+				},
+				{
+					"ref": "[ID OF Intro Music Ends]",
+					"externalScene": null,
+					"exposedEntity": "ValueBool_Basic_CustomCue_FadeActivated"
+				}
 			],
 			"postInit": true
 		}
@@ -341,7 +451,7 @@ The one for the projector is the same, with other names, and this box:
 Make the box as big as the area where you can hear the other music well.
 
 ## Testing
-Redeploy, and start the mission. There should be quiet music from the beginning. Then try these:
+Redeploy, and start the mission. There should be quiet music from the beginning, already during the intro. Then try these:
 
 | Do this | What should happen |
 |---|---|
@@ -350,7 +460,8 @@ Redeploy, and start the mission. There should be quiet music from the beginning.
 | Hide until they stop searching | It calms down again. |
 | Walk up to the DJ | It fades out, and you only hear the DJ. |
 
-* **There's no music.** Check the music volume in the options of the game, and that `Start the Music` is connected to `StartMusic`.
+* **There's no music.** Check the music volume in the options of the game, and that the `subsets` of the collector are there.
+* **There's only music after the intro.** Check the two listeners, and that `m_eEvent` is `GET_IntroCutStart` for the first one.
 * **It never changes.** Check that you've used the `musiccore_collector_v3` template, and not only played the composition.
 * **It never comes back after the DJ.** Check the `OnFalse` event of the trigger.
 
