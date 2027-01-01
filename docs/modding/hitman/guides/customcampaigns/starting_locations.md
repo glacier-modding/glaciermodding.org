@@ -246,7 +246,7 @@ The others are made of the same parts, each with its own UUID and texts:
 
 | Entity | Position | `z` rotation | `Equip` |
 |---|---|---|---|
-| `At the DJ Booth` | `-6.87, 24.2, 0` | `-90` | `TOKEN_OUTFIT_FOX_WORKER_DJ` |
+| `At the DJ Booth` | `-6.87, 22.84, 0` | `-90` | `TOKEN_OUTFIT_FOX_WORKER_DJ` |
 | `On the Tower` | `29.5, -20, 19` | `180` |  |
 | `In the Guardhouse` | `51.8, -32, 0` | `180` | `TOKEN_OUTFIT_MODTOWN_GUARD` |
 
@@ -310,7 +310,7 @@ In the `Props` node, create an entity named `Motorcycle`:
 					"z": 180
 				},
 				"position": {
-					"x": -12,
+					"x": -10,
 					"y": 13,
 					"z": 0
 				}
@@ -352,7 +352,7 @@ In the `Gameplay > Exit locations` node, create an entity named `Motorcycle Exit
 					"z": 0
 				},
 				"position": {
-					"x": -12,
+					"x": -10,
 					"y": 13,
 					"z": 0
 				}
@@ -471,7 +471,7 @@ Add the exit to the `Exits` list of the planning contract, too. `RequireKey` sho
 ```json
 {
 	"id": "[UUID OF THE EXIT]",
-	"WorldTransform": "0, 0, 0, 0, 0, 0, 0, 0, 1, -6, 22, 0",
+	"WorldTransform": "0, 0, 0, 0, 0, 0, 0, 0, 1, -10, 13, 0",
 	"RequireKey": true
 }
 ```
@@ -497,8 +497,8 @@ In the `Gameplay > Agency Pickups` node, create an entity named `Behind the Rece
 				},
 				"position": {
 					"x": 27,
-					"y": 21.7,
-					"z": 1.03
+					"y": 21.86,
+					"z": 1.08
 				}
 			}
 		},
@@ -515,16 +515,29 @@ In the `Gameplay > Agency Pickups` node, create an entity named `Behind the Rece
 			"type": "SEntityTemplateReference",
 			"value": "fffffffffffffffe",
 			"postInit": true
+		},
+		"m_aUIHighlightGeom": {
+			"type": "TArray<SEntityTemplateReference>",
+			"value": [
+				"[ID OF Stash Cabinet]",
+				"[ID OF Stash Top Drawer]"
+			]
+		},
+		"m_bRequiresHitmanInFront": {
+			"type": "bool",
+			"value": false
 		}
 	}
 }
 ```
 
-This template is for small items, and it is only the item itself, so it needs something to lie on. In the `Props` node, create an entity named `Stash Table`:
+This template is for small items, and it is only the item itself, so it needs something to lie in. We'll use a cabinet with an open drawer. In the `Props` node, create these entities:
+
+`Stash Cabinet`:
 ```json
-	"name": "Stash Table",
-	"factory": "[assembly:/_pro/environment/templates/props/furniture/antique_furniture_a.template?/medieval_oak_desk_a.entitytemplate].pc_entitytype",
-	"blueprint": "[assembly:/_pro/environment/templates/props/furniture/antique_furniture_a.template?/medieval_oak_desk_a.entitytemplate].pc_entityblueprint",
+	"name": "Stash Cabinet",
+	"factory": "[assembly:/_pro/environment/geometry/props/furniture/office_cabinet_modern_a.wl2?/office_cabinet_modern_a.prim].pc_entitytype",
+	"blueprint": "[assembly:/templates/geometrytemplatestaticcoll.template?/geomentity01.entitytemplate].pc_entityblueprint",
 	"properties": {
 		"m_mTransform": {
 			"type": "SMatrix43",
@@ -532,11 +545,11 @@ This template is for small items, and it is only the item itself, so it needs so
 				"rotation": {
 					"x": 0,
 					"y": 0,
-					"z": 0
+					"z": 180
 				},
 				"position": {
 					"x": 27,
-					"y": 21.6,
+					"y": 21.5,
 					"z": 0
 				}
 			}
@@ -549,6 +562,97 @@ This template is for small items, and it is only the item itself, so it needs so
 	}
 }
 ```
+`Stash Lower Drawer`:
+```json
+	"name": "Stash Lower Drawer",
+	"factory": "[assembly:/_pro/environment/templates/props/furniture/modern_furniture_a.template?/office_cabinet_modern_a_drawer_closed.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/environment/templates/props/furniture/modern_furniture_a.template?/office_cabinet_modern_a_drawer_closed.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"m_mTransform": {
+			"type": "SMatrix43",
+			"value": {
+				"rotation": {
+					"x": 0,
+					"y": 0,
+					"z": 180
+				},
+				"position": {
+					"x": 27,
+					"y": 21.5,
+					"z": 0.09
+				}
+			}
+		},
+		"m_eidParent": {
+			"type": "SEntityTemplateReference",
+			"value": "[ID OF 000_Outside]",
+			"postInit": true
+		}
+	}
+}
+```
+`Stash Middle Drawer`:
+```json
+	"name": "Stash Middle Drawer",
+	"factory": "[assembly:/_pro/environment/templates/props/furniture/modern_furniture_a.template?/office_cabinet_modern_a_drawer_closed.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/environment/templates/props/furniture/modern_furniture_a.template?/office_cabinet_modern_a_drawer_closed.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"m_mTransform": {
+			"type": "SMatrix43",
+			"value": {
+				"rotation": {
+					"x": 0,
+					"y": 0,
+					"z": 180
+				},
+				"position": {
+					"x": 27,
+					"y": 21.5,
+					"z": 0.56
+				}
+			}
+		},
+		"m_eidParent": {
+			"type": "SEntityTemplateReference",
+			"value": "[ID OF 000_Outside]",
+			"postInit": true
+		}
+	}
+}
+```
+`Stash Top Drawer`:
+```json
+	"name": "Stash Top Drawer",
+	"factory": "[assembly:/_pro/environment/templates/props/furniture/modern_furniture_a.template?/office_cabinet_modern_a_drawer_open.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/environment/templates/props/furniture/modern_furniture_a.template?/office_cabinet_modern_a_drawer_open.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"m_mTransform": {
+			"type": "SMatrix43",
+			"value": {
+				"rotation": {
+					"x": 0,
+					"y": 0,
+					"z": 180
+				},
+				"position": {
+					"x": 27,
+					"y": 21.86,
+					"z": 1.03
+				}
+			}
+		},
+		"m_eidParent": {
+			"type": "SEntityTemplateReference",
+			"value": "[ID OF 000_Outside]",
+			"postInit": true
+		}
+	}
+}
+```
+
+The cabinet is an empty shell, and the drawers are separate. The top one is pulled out by 36 centimeters, and the stash is inside of it. What the player brings can be a small vial or a thick book, so the drawer has to be deep enough that nothing sticks out through its bottom. The rotation of the stash lays the item flat.
+
+`m_aUIHighlightGeom` is what lights up together with the prompt. The prompt also ignores the collision of everything in that list, which we need here: without the cabinet and the drawer in it, the front of the drawer is in the way, and the item can't be picked up.
 
 `m_eidParentinteractionplace` is where the prompt appears. Create that entity in the new `Behind the Reception Stash` node, a little in front of the item:
 ```json
@@ -566,8 +670,8 @@ This template is for small items, and it is only the item itself, so it needs so
 				},
 				"position": {
 					"x": 27,
-					"y": 22,
-					"z": 1.15
+					"y": 22.1,
+					"z": 1.35
 				}
 			}
 		},
@@ -599,7 +703,7 @@ The texts:
 	"english": "Behind the Reception"
 },
 "UI_AGENCYPICKUP_MODTOWN_RECEPTION_DESC": {
-	"english": "Your equipment, waiting on a table behind the reception."
+	"english": "Your equipment, waiting in a drawer behind the reception."
 }
 ```
 
@@ -657,7 +761,7 @@ That one is only for small items. For a sniper rifle, there is another template:
 				"position": {
 					"x": 27.5,
 					"y": -25,
-					"z": 19
+					"z": 18.88
 				}
 			}
 		},
@@ -678,7 +782,7 @@ That one is only for small items. For a sniper rifle, there is another template:
 }
 ```
 
-It stands on the floor, and has its own prompt, so it needs neither a table nor an interaction place.
+The case is 12 centimeters above the position of this template, so we put the template that much below the roof. The case lies on the floor then, and has its own prompt, so it needs neither a drawer nor an interaction place.
 
 It needs a repository entry and texts, like the first one. What makes it a large one is the `Subtype` of the unlockable:
 ```json
