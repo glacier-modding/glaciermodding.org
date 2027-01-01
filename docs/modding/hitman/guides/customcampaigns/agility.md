@@ -198,8 +198,8 @@ The pipe itself is just a prop. In this case, it's four pieces of 1.5 meters, on
 					"z": 0
 				},
 				"position": {
-					"x": 6.4,
-					"y": -44.34,
+					"x": -16.6,
+					"y": 22.66,
 					"z": 1.5
 				}
 			}
@@ -230,8 +230,8 @@ What makes it climbable is the `Drainpipe Climb` entity, in the `Agility` node:
 					"z": 180
 				},
 				"position": {
-					"x": 6.4,
-					"y": -44.34,
+					"x": -16.6,
+					"y": 22.66,
 					"z": 0
 				}
 			}
@@ -281,8 +281,8 @@ At the top, he jumps from the pipe to the edge of the roof:
 					"z": 180
 				},
 				"position": {
-					"x": 7.8,
-					"y": -43.865,
+					"x": -15.2,
+					"y": 23.135,
 					"z": 6
 				}
 			}
@@ -389,8 +389,8 @@ The roof needs a wall that 47 can hide behind. We'll use the same concrete barri
 					"z": 0
 				},
 				"position": {
-					"x": 8,
-					"y": -39.84,
+					"x": -15,
+					"y": 27.16,
 					"z": 6
 				}
 			}
@@ -414,15 +414,15 @@ The roof needs a wall that 47 can hide behind. We'll use the same concrete barri
 
 | Wall | Position | `z` rotation | `x` scale |
 |---|---|---|---|
-| `Roof Wall North` | `8, -39.84, 6` | `0` | `1.507` |
-| `Roof Wall West` | `5.84, -42, 6` | `90` | `1.373` |
-| `Roof Wall East` | `10.16, -42, 6` | `90` | `1.373` |
-| `Roof Wall South 1` | `6.54, -44.16, 6` | `0` | `0.533` |
-| `Roof Wall South 2` | `9.46, -44.16, 6` | `0` | `0.533` |
+| `Roof Wall North` | `-15, 27.16, 6` | `0` | `1.507` |
+| `Roof Wall West` | `-17.16, 25, 6` | `90` | `1.373` |
+| `Roof Wall East` | `-12.84, 25, 6` | `90` | `1.373` |
+| `Roof Wall South 1` | `-16.46, 22.84, 6` | `0` | `0.533` |
+| `Roof Wall South 2` | `-13.54, 22.84, 6` | `0` | `0.533` |
 
 The south side has two short ones, with a gap between them, where 47 climbs onto the roof.
 
-From up there, 47 can see the way that Super Targetman walks. The guards face other ways most of the time, except for the one on patrol, who looks in this direction now and then.
+From up there, 47 looks out over the square, where Super Targetman comes by on his way through the town.
 
 ![agility_roof.jpg](/img/customcampaigns/agility_roof.jpg)
 
@@ -477,7 +477,7 @@ The ground of Modtown has different heights, and its steps look like 47 could ge
 		},
 		"m_bAllowDropDown": {
 			"type": "bool",
-			"value": false
+			"value": true
 		},
 		"m_bAllowJumpToLedgeLeft": {
 			"type": "bool",
@@ -489,7 +489,7 @@ The ground of Modtown has different heights, and its steps look like 47 could ge
 		},
 		"m_bCanStandOnLedge": {
 			"type": "bool",
-			"value": false
+			"value": true
 		},
 		"m_bMountDismountLeft": {
 			"type": "bool",
@@ -510,6 +510,10 @@ The ground of Modtown has different heights, and its steps look like 47 could ge
 		"m_bIllegal": {
 			"type": "bool",
 			"value": false
+		},
+		"m_bAnchorEnabled": {
+			"type": "bool",
+			"value": true
 		},
 		"m_eidParent": {
 			"type": "SEntityTemplateReference",
@@ -534,6 +538,10 @@ As with the roof, the guide is one meter deep, and its outer side is at the edge
 Leave a gap in the guides where there is a slope or a stair, like the one between `Step 1 North A` and `Step 1 North B`. Otherwise, 47 gets a prompt where he can simply walk.
 
 ![level_step.jpg](/img/customcampaigns/level_step.jpg)
+
+These guides work in both directions. With `m_bAllowDropDown`, `m_bCanStandOnLedge` and `m_bAnchorEnabled` set to `true`, 47 gets a prompt to drop down when he stands at the edge. Without them, he can get up there, but has to walk around to get down again.
+
+![level_drop.jpg](/img/customcampaigns/level_drop.jpg)
 
 ### Hanging from a ledge
 On the other sides, the town ends with a drop of three or four meters. That's too high to vault, but 47 can hang from the edge, move along it, and wait there until nobody is looking:
@@ -653,7 +661,7 @@ These settings belong together. If one of them is missing, there is no prompt to
 ### The tower
 The tower is 19 meters high. It works like the bathroom: a pipe, a ledge next to it, and a low wall around the roof with a gap. Put them all in a `Tower` node in `Gameplay`.
 
-The pipe has 13 pieces of 1.5 meters, with the same template as before. They're at `38.34, -16`, and go from a height of `1` to `19`. This is the guide:
+The pipe stands on the second step, on the north side of the tower, so 47 can climb it without going near the hostile area. It has 11 pieces of 1.5 meters, with the same template as before. They're at `32.35, -9.66`, and go from a height of `3` to `18`. This is the guide:
 ```json
 	"name": "Tower Pipe Climb",
 	"factory": "[modules:/zguidedrainpipe.class].pc_entitytype",
@@ -665,18 +673,18 @@ The pipe has 13 pieces of 1.5 meters, with the same template as before. They're 
 				"rotation": {
 					"x": 0,
 					"y": 0,
-					"z": 90
+					"z": 0
 				},
 				"position": {
-					"x": 38.34,
-					"y": -16,
-					"z": 0
+					"x": 32.35,
+					"y": -9.66,
+					"z": 2
 				}
 			}
 		},
 		"m_nNumSteps": {
 			"type": "int32",
-			"value": 34
+			"value": 30
 		},
 		"m_bBottomEnabled": {
 			"type": "bool",
@@ -699,7 +707,7 @@ The pipe has 13 pieces of 1.5 meters, with the same template as before. They're 
 }
 ```
 
-For a height of 19 meters, `m_nNumSteps` is `34`. And this is the ledge at the top:
+From the step at 2 meters to the roof at 19, it's 17 meters, so `m_nNumSteps` is `30`. At the top, 47 first reaches for the ledge next to the pipe. He has to shimmy to the middle of the gap before he can climb onto the roof. And this is the ledge at the top:
 ```json
 	"name": "Tower Ledge",
 	"factory": "[modules:/zguideledge.class].pc_entitytype",
@@ -711,11 +719,11 @@ For a height of 19 meters, `m_nNumSteps` is `34`. And this is the ledge at the t
 				"rotation": {
 					"x": 0,
 					"y": 0,
-					"z": 90
+					"z": 0
 				},
 				"position": {
-					"x": 37.865,
-					"y": -14.6,
+					"x": 33.75,
+					"y": -10.135,
 					"z": 19
 				}
 			}
