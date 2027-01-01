@@ -78,7 +78,7 @@ And one named `Hammer`:
 			"type": "SMatrix43",
 			"value": {
 				"rotation": {
-					"x": 90,
+					"x": 0,
 					"y": 0,
 					"z": 60
 				},
@@ -102,7 +102,7 @@ And one named `Hammer`:
 	}
 }
 ```
-Replace `[ID OF Hammer Key]` with the id of that entity. The `x` rotation of `90` lays the hammer down, and the `z` position is just above the top of the desk, which is 1 meter high.
+Replace `[ID OF Hammer Key]` with the id of that entity. The hammer already lies flat without a rotation in `x` or `y`, so we only turn it around `z`. The `z` position is just above the top of the desk, which is 1 meter high.
 
 ![items_desk.jpg](/img/customcampaigns/items_desk.jpg)
 
@@ -201,8 +201,8 @@ We'll use the wooden chest. Right-click on the `Gameplay > Setpieces` node, crea
 					"z": 180
 				},
 				"position": {
-					"x": 33,
-					"y": -31.1,
+					"x": 46.4,
+					"y": -41.7,
 					"z": 0
 				}
 			}
