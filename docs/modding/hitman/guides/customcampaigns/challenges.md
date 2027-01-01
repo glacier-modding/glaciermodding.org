@@ -5,7 +5,7 @@ description: Challenges for Peacock, including the classic ones
 
 # Challenges
 
-Challenges give players a reason to come back. For this tutorial, we will make nineteen of them:
+Challenges give players a reason to come back. For this tutorial, we will make twenty of them:
 
 | Challenge | What to do | Mastery XP |
 |---|---|---|
@@ -22,6 +22,7 @@ Challenges give players a reason to come back. For this tutorial, we will make n
 | `Chameleon` | Wear every disguise in Modtown. | 4000 |
 | `Duck Season` | Destroy Super Targetman's rubber duck. | 2000 |
 | `Wrong Number` | Call Super Targetman with the phone in the house, and wait for him to arrive. | 2000 |
+| `Let's keep goin'!` | Drive off the cliff on the motorcycle. | 4000 |
 | `Boxed In` | Knock out Super Sidekick with the hammer, and hide him in the body chest. This one is redacted. | 4000 |
 | `Sleeping with the Fishes` | Drown Super Targetman in the pond. This one is redacted too. | 4000 |
 | `Modtown: Sniper Assassin` | Complete the mission. Eliminate the targets with a sniper rifle, and don't get spotted. | 4000 |
@@ -307,6 +308,27 @@ Definition: {
 ```
 
 That's the `m_sId` in the template of the chandelier, `0f10f4d2-e959-4505-9d2d-5d04ff39c6bf`. It's the same for every copy of the template. To find the one of another trap, do it once, and look at the `Kill` event in the window of the Peacock server.
+
+## Leaving through a certain exit
+`Let's keep goin'!` is for those who take the [motorcycle](exit_cutscenes.md). When 47 uses an exit, the game sends `exit_gate`, with the id of that exit:
+```js
+Definition: {
+	Scope: "session",
+	Context: {},
+	States: {
+		Start: {
+			exit_gate: {
+				Condition: {
+					"$eq": ["$Value.RepositoryId", "[THE MOTORCYCLE EXIT'S ID]"]
+				},
+				Transition: "Success"
+			}
+		}
+	}
+}
+```
+
+The id is the `m_sId` of the `Motorcycle Exit` entity.
 
 ## Doing things in order
 `Boxed In` takes two steps: knock out Super Sidekick with the hammer, and then hide him in a container.
