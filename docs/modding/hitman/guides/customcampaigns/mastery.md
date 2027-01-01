@@ -5,7 +5,7 @@ description: Mastery levels, and rewards to unlock
 
 # Mastery
 
-Every location of the game has mastery levels, which unlock starting locations, stashes and equipment. For this tutorial, we will give Modtown nine levels, with a reward for each one after the first:
+Every location of the game has mastery levels, which unlock starting locations, stashes and equipment. For this tutorial, we will give Modtown ten levels, with a reward for each one after the first:
 
 | Level | Reward |
 |---|---|
@@ -13,12 +13,13 @@ Every location of the game has mastery levels, which unlock starting locations, 
 | 3 | Stash: Behind the Reception |
 | 4 | Starting location: Back Alley |
 | 5 | Super Sidekick's suit |
-| 6 | Starting location: DJ Booth |
-| 7 | Starting location: On the Tower |
-| 8 | Large stash: On the Tower |
-| 9 | Starting location: In the Guardhouse |
+| 6 | Starting location: At the Drink Tables |
+| 7 | Starting location: DJ Booth |
+| 8 | Starting location: On the Tower |
+| 9 | Large stash: On the Tower |
+| 10 | Super Targetman's suit |
 
-Each level takes 4,500 XP. The [challenges](challenges.md) give 60,000 altogether, so there's no need to do all of them.
+Each level takes 4,500 XP. The [challenges](challenges.md) give 68,000 altogether, so there's no need to do all of them.
 
 Like challenges, mastery comes from the server, so this only works with Peacock.
 
@@ -30,7 +31,7 @@ In the plugin, below the challenges, add this:
 	controller.masteryService.registerMasteryData({
 		LocationId: "LOCATION_PARENT_MODLANDIA",
 		GameVersions: ["h3"],
-		MaxLevel: 9,
+		MaxLevel: 10,
 		XpPerLevel: 4500,
 		HideProgression: false,
 		Drops: [
@@ -51,20 +52,24 @@ In the plugin, below the challenges, add this:
 				Level: 5
 			},
 			{
-				Id: "STARTING_LOCATION_MODTOWN_DJ",
+				Id: "STARTING_LOCATION_MODTOWN_SERVER",
 				Level: 6
 			},
 			{
-				Id: "STARTING_LOCATION_MODTOWN_TOWER",
+				Id: "STARTING_LOCATION_MODTOWN_DJ",
 				Level: 7
 			},
 			{
-				Id: "AGENCYPICKUP_MODTOWN_TOWER",
+				Id: "STARTING_LOCATION_MODTOWN_TOWER",
 				Level: 8
 			},
 			{
-				Id: "STARTING_LOCATION_MODTOWN_GUARDHOUSE",
+				Id: "AGENCYPICKUP_MODTOWN_TOWER",
 				Level: 9
+			},
+			{
+				Id: "TOKEN_OUTFIT_HERO_SUPER_TARGETMAN",
+				Level: 10
 			}
 		]
 	})
@@ -158,6 +163,30 @@ The second one is the mission, for when 47 changes back into it. Add these to `l
 And save a picture as `blobs/images/campaign_demo/modtown/sidekick_suit.jpg`.
 
 ![mastery_suit.jpg](/img/customcampaigns/mastery_suit.jpg)
+
+### Another suit
+Super Targetman's suit is the reward for level 10, and works in the same way. Save these three files in the `modland/Outfits` folder too:
+
+| File | What it is |
+|---|---|
+| [charset_agent47_super_targetman.entity.json](/files/customcampaigns/charset_agent47_super_targetman.entity.json) | The charset. |
+| [outfit_agent47_super_targetman_v0.entity.json](/files/customcampaigns/outfit_agent47_super_targetman_v0.entity.json) | Super Targetman's outfit, but with 47's head. |
+| [globaldata_super_targetman_suit.entity.patch.json](/files/customcampaigns/globaldata_super_targetman_suit.entity.patch.json) | The patch for `globaldata.brick`. |
+
+Then make copies of the item in the repository, the unlockable and the four texts, and change these in them:
+
+| In the first suit | In this one |
+|---|---|
+| `b39a3c77-a41c-4c6a-901f-3df8a77d522f` | `e4b6a0d2-7c35-4f18-9a6e-52d8c1f3b907` |
+| `SUPER_SIDEKICK` | `SUPER_TARGETMAN` |
+| `super_sidekick` | `super_targetman` |
+| `Super_Sidekick` | `Super_Targetman` |
+| `sidekick_suit.jpg` | `targetman_suit.jpg` |
+| `"OrderIndex": 21` | `"OrderIndex": 22` |
+
+Give the unlockable a new UUID as its `Guid`, and write a new name and description. Save his picture as `blobs/images/campaign_demo/modtown/targetman_suit.jpg`.
+
+> Each suit needs its own patch file, and the entities in it need IDs that no other patch uses.
 
 ## Testing
 Redeploy, restart the Peacock server, and start the game. Go to `Destinations`, and choose Modlandia. The mastery page should list all of the rewards.
