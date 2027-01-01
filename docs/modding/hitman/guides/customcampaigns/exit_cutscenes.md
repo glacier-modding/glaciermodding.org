@@ -1,5 +1,5 @@
 ---
-sidebar_position: 35
+sidebar_position: 39
 description: Ending the mission with a cutscene, and moving a vehicle along a path
 ---
 
@@ -278,19 +278,29 @@ To make a path of your own:
 |---|---|
 | `47 On The Motorcycle` | A property track, which changes a property of an entity during the sequence. It sets the `m_eidParent` of 47 to the motorcycle, so that he moves along with it. |
 | `47 Seat` | Where he sits. The position is relative to the motorcycle now. |
-| `47 Riding Animation` | An animation of the game, in which he rides a motorcycle. |
+| `47 Riding Animation` | An animation in which he rides a motorcycle. |
 
-The `z` of `47 Seat` is `-7.63`, which looks odd. In that animation he's high above the ground, and this brings him down to the seat. If you use another animation, start with `0` and adjust it until he sits right.
+The animation has to fit the vehicle, or his hands aren't where the handlebar is. The ones in the game were made for other motorcycles, so we use one that was made for this one. Download these two files, and save them to a new `modland/Animations` folder:
+
+* [00F4A9B57E758DE4.MJBA](/files/customcampaigns/00F4A9B57E758DE4.MJBA)
+* [00F4A9B57E758DE4.MJBA.metadata.json](/files/customcampaigns/00F4A9B57E758DE4.MJBA.metadata.json)
+
+The name is the hash of its path, which is the one in the `47 Riding Animation Item` node:
+```
+[assembly:/animations/hitman_campaign_demo/47_motorcycle_ride.mjba].pc_mjba
+```
+In this animation, the motorcycle is at `0, 0, 0`, so all curves of `47 Seat Item` are `0`. If you use one of the game's animations instead, 47 may be far above the ground, or beside the vehicle. Then change those curves until he sits right.
 
 The same works for passengers of a car, or for someone on a boat.
 
 ## If it doesn't work
 * If the mission doesn't end, check the `OnStop` event of the director.
 * If the mission ends without a cutscene, check `Manual_Exit_Trigger_Needed` and the `Exit` event of the exit.
+* If 47 stands on the motorcycle with his arms out, the animation is missing. Check the name of the `MJBA` file, and that its metadata file is next to it.
 * If 47 stays where he is, check the `m_targetEntity` of his `EntityTrack` node.
 * If the motorcycle disappears on the way, check that its `m_eRoomBehaviour` is `ROOM_DYNAMIC`, and that its parent is the `Scene`.
 
 To compare your files with a working example, look at [scenario_modtown.entity.json](https://github.com/dbierek/HitmanCampaignDemo/blob/main/modland/scenario_modtown.entity.json) in the Hitman Campaign Demo mod.
 
 ## Next Steps
-The mission has a beginning and an end now. On the next page, we'll add the last thing that's missing on the screen: the minimap.
+The mission has a beginning and an end now. But it's very quiet in between. On the next page, we'll add some music.
