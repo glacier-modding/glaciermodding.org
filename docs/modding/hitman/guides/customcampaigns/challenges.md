@@ -23,6 +23,7 @@ Challenges give players a reason to come back. For this tutorial, we will make n
 | `Duck Season` | Destroy Super Targetman's rubber duck. | 2000 |
 | `Wrong Number` | Call Super Targetman with the phone in the house, and wait for him to arrive. | 2000 |
 | `Boxed In` | Knock out Super Sidekick with the hammer, and hide him in the body chest. This one is redacted. | 4000 |
+| `Sleeping with the Fishes` | Drown Super Targetman in the pond. This one is redacted too. | 4000 |
 | `Modtown: Sniper Assassin` | Complete the mission. Eliminate the targets with a sniper rifle, and don't get spotted. | 4000 |
 | `Modtown: Silent Assassin` | Complete the mission. Only kill the targets, don't get spotted, and don't let anybody find a body. | 4000 |
 | `Modtown: Silent Assassin, Suit Only` | Complete the mission as a Silent Assassin, and only wear a suit. | 4000 |
@@ -151,7 +152,7 @@ Definition: {
 `Wrong Number` does the same with `PhoneMeetingStarted`, from the [Luring an NPC with a Phone](phone_meeting.md) page.
 
 ## Killing someone in a certain place
-For `Sitting Duck`, Super Targetman has to die in the room with his duck. A kill doesn't say where it happened, but a trigger volume knows who is in the room. In the scene, create an entity named `Target in the Duck Room` in the `Gameplay > Triggers` node, and the others in that:
+For `Sitting Duck`, Super Targetman has to die in the room with his duck. A kill doesn't say where it happened, but a trigger volume knows who is in the room. We already have one there, `Target in the Duck Room` from the [Creating Objectives](objectives.md) page, so it only needs two more events:
 
 `Target in the Duck Room`:
 ```json
@@ -188,47 +189,12 @@ For `Sitting Duck`, Super Targetman has to die in the room with his duck. A kill
 	},
 	"events": {
 		"OnTrue": {
-			"Send": ["[ID OF Target Entered the Duck Room]"]
+			"Send": ["[ID OF Target Entered the Duck Room]"],
+			"SetTrue": ["[ID OF Target Is at the Duck]"]
 		},
 		"OnFalse": {
-			"Send": ["[ID OF Target Left the Duck Room]"]
-		}
-	}
-}
-```
-`Duck Room Box`:
-```json
-	"name": "Duck Room Box",
-	"factory": "[modules:/zboxvolumeentity.class].pc_entitytype",
-	"blueprint": "[modules:/zboxvolumeentity.class].pc_entityblueprint",
-	"properties": {
-		"m_mTransform": {
-			"type": "SMatrix43",
-			"value": {
-				"rotation": {
-					"x": 0,
-					"y": 0,
-					"z": 0
-				},
-				"position": {
-					"x": 54,
-					"y": -30,
-					"z": 1.5
-				}
-			}
-		},
-		"m_vGlobalSize": {
-			"type": "SVector3",
-			"value": {
-				"x": 7.6,
-				"y": 7.6,
-				"z": 3
-			}
-		},
-		"m_eidParent": {
-			"type": "SEntityTemplateReference",
-			"value": "fffffffffffffffe",
-			"postInit": true
+			"Send": ["[ID OF Target Left the Duck Room]"],
+			"SetFalse": ["[ID OF Target Is at the Duck]"]
 		}
 	}
 }
@@ -340,7 +306,7 @@ Definition: {
 }
 ```
 
-That's the `m_sId` in the template of the chandelier, `'''+w14.CHANDELIER+'''`. It's the same for every copy of the template. To find the one of another trap, do it once, and look at the `Kill` event in the window of the Peacock server.
+That's the `m_sId` in the template of the chandelier, `0f10f4d2-e959-4505-9d2d-5d04ff39c6bf`. It's the same for every copy of the template. To find the one of another trap, do it once, and look at the `Kill` event in the window of the Peacock server.
 
 ## Doing things in order
 `Boxed In` takes two steps: knock out Super Sidekick with the hammer, and then hide him in a container.
@@ -382,6 +348,127 @@ The second state isn't active until the first one is done, so hiding him after k
 That one would be more fun as a surprise. Set its `Description` to `UI_UNLOCKABLE_REDACTED_DESC`, which is a text of the game itself. The menu then only shows the name, and `[REDACTED]` below it.
 
 ![challenges_redacted.jpg](/img/customcampaigns/challenges_redacted.jpg)
+
+`Sleeping with the Fishes` is the other one. Super Targetman has to drown in the [pond](tall_grass.md#drowning-in-the-pond), and not in the toilet. So it's like `Sitting Duck`, with one more condition. It needs its own trigger volume, next to `Target in the Duck Room`:
+
+`Target at the Pond`:
+```json
+	"name": "Target at the Pond",
+	"factory": "[assembly:/templates/markup/volumetrigger.template?/volumetriggercharacter.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/templates/markup/volumetrigger.template?/volumetriggercharacter.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"m_Boxes": {
+			"type": "TArray<SEntityTemplateReference>",
+			"value": ["[ID OF Pond Box]"],
+			"postInit": true
+		},
+		"m_TriggerEntities": {
+			"type": "TArray<SEntityTemplateReference>",
+			"value": ["[ID OF Super Targetman]"],
+			"postInit": true
+		},
+		"m_TriggerOnHitman": {
+			"type": "bool",
+			"value": false
+		},
+		"m_TriggerOnActorAlive": {
+			"type": "bool",
+			"value": true
+		},
+		"m_TriggerOnActorPacified": {
+			"type": "bool",
+			"value": true
+		},
+		"m_TriggerOnActorDead": {
+			"type": "bool",
+			"value": true
+		}
+	},
+	"events": {
+		"OnTrue": {
+			"Send": ["[ID OF Target Came to the Pond]"]
+		},
+		"OnFalse": {
+			"Send": ["[ID OF Target Left the Pond]"]
+		}
+	}
+}
+```
+`Pond Box`:
+```json
+	"name": "Pond Box",
+	"factory": "[modules:/zboxvolumeentity.class].pc_entitytype",
+	"blueprint": "[modules:/zboxvolumeentity.class].pc_entityblueprint",
+	"properties": {
+		"m_mTransform": {
+			"type": "SMatrix43",
+			"value": {
+				"rotation": {
+					"x": 0,
+					"y": 0,
+					"z": 0
+				},
+				"position": {
+					"x": 4,
+					"y": -24,
+					"z": 1.5
+				}
+			}
+		},
+		"m_vGlobalSize": {
+			"type": "SVector3",
+			"value": {
+				"x": 12,
+				"y": 12,
+				"z": 3
+			}
+		},
+		"m_eidParent": {
+			"type": "SEntityTemplateReference",
+			"value": "fffffffffffffffe",
+			"postInit": true
+		}
+	}
+}
+```
+`Target Came to the Pond`:
+```json
+	"name": "Target Came to the Pond",
+	"factory": "[assembly:/templates/online/contractstemplates.template?/repositoryitemevent.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/templates/online/contractstemplates.template?/repositoryitemevent.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"Name": {
+			"type": "ZString",
+			"value": "TargetCameToPond"
+		}
+	}
+}
+```
+`Target Left the Pond`:
+```json
+	"name": "Target Left the Pond",
+	"factory": "[assembly:/templates/online/contractstemplates.template?/repositoryitemevent.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/templates/online/contractstemplates.template?/repositoryitemevent.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"Name": {
+			"type": "ZString",
+			"value": "TargetLeftPond"
+		}
+	}
+}
+```
+
+The challenge goes back and forth between two states again, with the events `TargetCameToPond` and `TargetLeftPond`. This is the `Condition` of the `Kill`:
+```js
+"$and": [
+	{
+		"$eq": ["$Value.RepositoryId", "[SUPER TARGETMAN'S REPOSITORY ENTRY UUID]"]
+	},
+	{
+		"$eq": ["$Value.KillMethodStrict", "accident_drown"]
+	}
+]
+```
 
 ## The Chameleon challenge
 Most locations have a challenge for wearing every disguise. The event for that is `Disguise`, and its value is the UUID of the outfit:
