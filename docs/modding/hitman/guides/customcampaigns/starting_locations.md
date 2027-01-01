@@ -234,7 +234,7 @@ Then connect the two. Add this to the `Inside the House` entity, after its `prop
 
 ![starting_house.jpg](/img/customcampaigns/starting_house.jpg)
 
-It works in the same way with the other templates. A guard could start on a chair, and a waiter behind the bar.
+It works in the same way with the other templates. A guard could start on a chair, and a bartender behind the bar.
 
 ### The back alley
 The second one works in the same way. The entity is named `Back Alley`, its position is `33, -55, 0`, its `z` rotation is `180`, and its `Equip` list is empty.
@@ -248,7 +248,7 @@ The others are made of the same parts, each with its own UUID and texts:
 |---|---|---|---|
 | `At the DJ Booth` | `-6.87, 22.84, 0` | `-90` | `TOKEN_OUTFIT_FOX_WORKER_DJ` |
 | `On the Tower` | `29.5, -20, 19` | `180` |  |
-| `In the Guardhouse` | `51.8, -32, 0` | `180` | `TOKEN_OUTFIT_MODTOWN_GUARD` |
+| `At the Drink Tables` | `-1.2, 15.35, 0` | `180` | `TOKEN_OUTFIT_MODTOWN_SERVER` |
 
 **At the DJ Booth** starts like `Inside the House`, with an `OnSpawn` that puts 47 to work:
 ```json
@@ -265,10 +265,10 @@ The booth is from the [DJ Booth](dj_booth.md) page. The DJ there has two dramas:
 
 ![starting_tower.jpg](/img/customcampaigns/starting_tower.jpg)
 
-**In the Guardhouse** needs a disguise that isn't in the game's list of unlockables, so we add one of our own. `RepositoryId` is the outfit of the guards:
+**At the Drink Tables** starts as a server, who wipes down one of the tables from the [Drinks](drinks.md) page. That disguise isn't in the game's list of unlockables, so we add one of our own. `RepositoryId` is the outfit of the server:
 ```json
-"TOKEN_OUTFIT_MODTOWN_GUARD": {
-	"Guid": "204d2d8e-fdaa-46eb-a85f-67a651a109f1",
+"TOKEN_OUTFIT_MODTOWN_SERVER": {
+	"Guid": "[NEW UUID]",
 	"Type": "disguise",
 	"Subtype": "disguise",
 	"RMTPrice": -1,
@@ -282,14 +282,68 @@ The booth is from the [DJ Booth](dj_booth.md) page. The DJ there has two dramas:
 		"Quality": 1,
 		"Rarity": "common",
 		"LoadoutSlot": "disguise",
-		"RepositoryId": "f0a52fef-608a-4fa8-9fd6-bd5c15506188",
+		"RepositoryId": "cac0081e-9eb0-4fbf-ba23-70c2815f0874",
 		"OrderIndex": 600
 	},
 	"Rarity": "common"
 },
 ```
 
-![starting_guardhouse.jpg](/img/customcampaigns/starting_guardhouse.jpg)
+In the `Gameplay > Setpieces` node, create an entity named `Table Cleaning`. It's the same template as `Desk Cleaning`, but it asks for the `Server Profession`:
+```json
+	"name": "Table Cleaning",
+	"factory": "[assembly:/_pro/design/setpieces/setpieces_hideinplainsight.template?/setpiece_hips_stand_cleansurface_100cm.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/design/setpieces/setpieces_hideinplainsight.template?/setpiece_hips_stand_cleansurface_100cm.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"m_mTransform": {
+			"type": "SMatrix43",
+			"value": {
+				"rotation": {
+					"x": 0,
+					"y": 0,
+					"z": 180
+				},
+				"position": {
+					"x": -1.2,
+					"y": 15.35,
+					"z": 0
+				}
+			}
+		},
+		"m_rRequirements": {
+			"type": "SEntityTemplateReference",
+			"value": "[ID OF Server Profession]",
+			"postInit": true
+		},
+		"OutfitRequirementTextResource": {
+			"type": "ZRuntimeResourceID",
+			"value": {
+				"id": "[assembly:/localization/hitman6/conversations/ui/pro/online/repository/outfits_npcs_skunk.sweetmenutext?/outfits_skunk_worker_server_m_pro108106_name_5d19c9f8-7df2-4113-b81d-b32d5e231717.sweetline].pc_sweetline",
+				"type": "normal"
+			}
+		},
+		"m_eidParent": {
+			"type": "SEntityTemplateReference",
+			"value": "fffffffffffffffe",
+			"postInit": true
+		}
+	},
+	"subsets": {
+		"AudioEmitters": ["fffffffffffffffe"]
+	}
+}
+```
+
+And connect `At the Drink Tables` to it:
+```json
+"events": {
+	"OnSpawn": {
+		"EnterSafeZoneNoAnim": ["[ID OF Table Cleaning]"]
+	}
+}
+```
+
+![starting_server.jpg](/img/customcampaigns/starting_server.jpg)
 
 
 ## An exit that needs a key

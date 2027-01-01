@@ -165,7 +165,7 @@ Let's also add the starting locations for the Modtown mission:
         "[UUID OF BACK ALLEY]",
         "[UUID OF AT THE DJ BOOTH]",
         "[UUID OF ON THE TOWER]",
-        "[UUID OF IN THE GUARDHOUSE]"
+        "[UUID OF AT THE DRINK TABLES]"
     ]
 ```
 Replace the UUIDs with the ones of the starting locations' repository entries.
