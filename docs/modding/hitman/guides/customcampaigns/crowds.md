@@ -1,5 +1,5 @@
 ---
-sidebar_position: 29
+sidebar_position: 30
 description: Filling a place with a crowd of people
 ---
 
@@ -174,7 +174,7 @@ In the `Crowds` node, create an entity named `Crowd Talkers`, for people who sta
 					"z": 0
 				},
 				"position": {
-					"x": 5,
+					"x": 5.6,
 					"y": 24,
 					"z": 1.5
 				}
@@ -183,7 +183,7 @@ In the `Crowds` node, create an entity named `Crowd Talkers`, for people who sta
 		"m_vGlobalSize": {
 			"type": "SVector3",
 			"value": {
-				"x": 6,
+				"x": 5,
 				"y": 9,
 				"z": 3
 			}
@@ -220,7 +220,7 @@ And one named `Crowd Walkers`, for people who walk around:
 					"z": 0
 				},
 				"position": {
-					"x": -0.5,
+					"x": 1.4,
 					"y": 23.5,
 					"z": 1.5
 				}
@@ -229,7 +229,7 @@ And one named `Crowd Walkers`, for people who walk around:
 		"m_vGlobalSize": {
 			"type": "SVector3",
 			"value": {
-				"x": 5,
+				"x": 2.6,
 				"y": 15,
 				"z": 3
 			}
@@ -271,7 +271,7 @@ In the `Crowds` node, create an entity named `Reception Crowd`:
 					"z": 0
 				},
 				"position": {
-					"x": 3,
+					"x": 2.2,
 					"y": 23.5,
 					"z": 1.5
 				}
@@ -280,7 +280,7 @@ In the `Crowds` node, create an entity named `Reception Crowd`:
 		"m_vGlobalSize": {
 			"type": "SVector3",
 			"value": {
-				"x": 12,
+				"x": 13.6,
 				"y": 16,
 				"z": 3
 			}
@@ -386,4 +386,4 @@ Walk into it and stand still, and 47 blends in. Then draw a gun, and see how fas
 To compare your files with a working example, look at [scenario_modtown.entity.json](https://github.com/dbierek/HitmanCampaignDemo/blob/main/modland/scenario_modtown.entity.json) in the Hitman Campaign Demo mod.
 
 ## Next Steps
-The front door is guarded, and everyone sees who goes in. On the next page, we'll use the back door.
+All of these people just stand around. On the next page, we'll give them some music.
