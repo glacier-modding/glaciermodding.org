@@ -220,6 +220,65 @@
 			"factory": "[modules:/zentity.class].pc_entitytype",
 			"blueprint": "[modules:/zentity.class].pc_entityblueprint"
 		},
+		"cafee1faffbfbf90": {
+			"parent": "abcd2f7d17f552be",
+			"name": "Telephone",
+			"factory": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/telephone_call.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/telephone_call.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"position": {
+							"x": -1,
+							"y": 2.8,
+							"z": 0
+						}
+					}
+				},
+				"m_eRoomBehaviour": {
+					"type": "ZSpatialEntity.ERoomBehaviour",
+					"value": "ROOM_DYNAMIC"
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "abcd2f7d17f552be",
+					"postInit": true
+				}
+			},
+			"events": {
+				"Started": {
+					"SetTrue": ["cafec4a5cd74ee3a"],
+					"In": ["cafe7b6e2b37e105"]
+				}
+			},
+			"subsets": {
+				"AudioEmitters": ["fffffffffffffffe"]
+			}
+		},
+		"cafe7b6e2b37e105": {
+			"parent": "abcd2f7d17f552be",
+			"name": "Nobody Answers",
+			"factory": "[assembly:/_pro/design/logic.template?/timersimple.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/design/logic.template?/timersimple.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"Delay time (ms)": {
+					"type": "int32",
+					"value": 14000
+				}
+			},
+			"events": {
+				"Out": {
+					"ConversationDone": ["cafee1faffbfbf90"],
+					"SetFalse": ["cafec4a5cd74ee3a"]
+				}
+			}
+		},
 		"cafe50e73dd5499e": {
 			"parent": "cafe40f3ee8d27d5",
 			"name": "penthouse_wall_exterior_6x4_a",
@@ -4328,11 +4387,11 @@
 				},
 				"m_bValueOpenFromInside": {
 					"type": "bool",
-					"value": true
+					"value": false
 				},
 				"m_bValueOpenFromOutside": {
 					"type": "bool",
-					"value": false
+					"value": true
 				},
 				"m_bValueUnlockIfOpened": {
 					"type": "bool",
@@ -4443,7 +4502,7 @@
 						"rotation": {
 							"x": 0,
 							"y": 0,
-							"z": 0
+							"z": 90
 						}
 					}
 				},
@@ -4485,7 +4544,7 @@
 						"rotation": {
 							"x": 0,
 							"y": 0,
-							"z": 0
+							"z": 90
 						}
 					}
 				},
@@ -4512,14 +4571,14 @@
 					"type": "SMatrix43",
 					"value": {
 						"position": {
-							"x": 6,
-							"y": -42,
+							"x": 8,
+							"y": -40,
 							"z": 1.4
 						},
 						"rotation": {
 							"x": 0,
 							"y": 0,
-							"z": -90
+							"z": 0
 						}
 					}
 				},

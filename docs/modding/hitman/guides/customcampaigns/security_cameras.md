@@ -5,7 +5,7 @@ description: Security cameras, a recorder, and a security room where guards stor
 
 # Security Cameras
 
-For this tutorial, we will add three security cameras around the guardhouse, a second building with the recorder in it, and a guard who should be watching the screens, but watches Silvio Caruso's slides instead. The same room gets a crate, where the guards put the weapons that they find, and outside of it is the place where they put bodies.
+For this tutorial, we will add four security cameras around the guardhouse, a second building with the recorder in it, and a guard who should be watching the screens, but watches Silvio Caruso's slides instead. The same room gets a crate, where the guards put the weapons that they find, and outside of it is the place where they put bodies.
 
 There are three parts:
 
@@ -173,7 +173,7 @@ A sound needs an emitter, which is the place that it comes from, and an entity t
 		},
 		"m_fAttenuationScaling": {
 			"type": "float32",
-			"value": 0.12
+			"value": 0.35
 		},
 		"m_eidParent": {
 			"type": "SEntityTemplateReference",
@@ -413,7 +413,8 @@ Right-click on the `Gameplay > Setpieces` node and create an entity named `Surve
 			"value": [
 				"[ID OF Camera Gate]",
 				"[ID OF Camera Yard]",
-				"[ID OF Camera South]"
+				"[ID OF Camera South]",
+				"[ID OF Camera Climb]"
 			],
 			"postInit": true
 		},
@@ -529,12 +530,17 @@ In the `Surveillance` node, create an entity named `Camera Gate`, above the entr
 
 Because of that last one, the cameras go dark when 47 destroys the recorder.
 
-Then make two copies that do rotate:
+Then make three copies:
 
 | Camera | Position | `z` rotation | `Rotating` |
 |---|---|---|---|
 | `Camera Yard` | `58.3, -33, 3.2` | `-90` | `true` |
 | `Camera South` | `54, -34.3, 3.2` | `0` | `true` |
+| `Camera Climb` | `67.5, -25.7, 3.2` | `180` | `false` |
+
+The last one is on the wall of the security room, and watches the low part of the fence in the north, where 47 can climb over. So that way in isn't free anymore: he has to deal with the recorder first, or take the one in the south.
+
+![climb_camera.jpg](/img/customcampaigns/climb_camera.jpg)
 
 Don't make it impossible. There should always be a way to get past them, or a moment when they look away.
 
@@ -596,7 +602,8 @@ And then `Security Room Cameras`:
 			"value": [
 				"[ID OF Camera Gate]",
 				"[ID OF Camera Yard]",
-				"[ID OF Camera South]"
+				"[ID OF Camera South]",
+				"[ID OF Camera Climb]"
 			],
 			"postInit": true
 		},
