@@ -207,7 +207,7 @@ And this is one of the points, the one at the edge:
 					"z": 180
 				},
 				"position": {
-					"x": -12,
+					"x": -10,
 					"y": 33,
 					"z": 0
 				}
