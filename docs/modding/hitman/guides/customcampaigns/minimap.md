@@ -20,10 +20,22 @@ These are the important entities in it:
 
 | Entity | What it does |
 |---|---|
-| `Map_Slice0` | The map of a floor. A building with several floors has one for each. |
+| `Map_Slice0`, `Map_Slice1`, `Map_Slice2` | The maps of the levels, from the bottom to the top. |
 | `Map_Satellite` | The background around it. |
-| `MapSpaceConfig_Slice0`, `MapSpaceConfig_Background` | Which part of the level belongs to each. |
+| `VolumeBox_Slice0`, ... | A box with everything that belongs to that level. |
+| `MapSpaceConfig_Slice0`, `MapSpaceConfig_Background`, ... | Connects each map to its box. |
 | `MapConfig` | Combines them, and is the map that the game uses. |
+
+### Levels
+The game shows the map of the box that 47 is in, so it changes when he climbs up. These are the ones of Modtown:
+
+| Level | Height | What is on it |
+|---|---|---|
+| `Slice0` | `-2` to `1.8` | The ground, the first step, and the inside of the buildings |
+| `Slice1` | `1.8` to `5.5` | The raised part of the town |
+| `Slice2` | `5.5` to `30` | The roofs and the tower |
+
+To add another one, make copies of the five entities of a slice, and count up the number in their names. Do the same in the `m_sClassName` and the `factory` of its `Scene_Modtown_SLICE_00`, and in `m_sExportMapName`. Then change the height of the box, and add the new map to the `m_aProviders` of `MapConfig`. The boxes must not overlap.
 
 Then open the `scene_modtown.entity.json` file, and add the brick to it, in the same way as the other bricks on the [Creating a New Mission](scene_new.md) page. Press the save button, and redeploy.
 
@@ -43,13 +55,15 @@ Click `File > Save > Gfxf`, go to the `modland` folder, and use the name `002B22
 > For a map of another mission, use a path of your own in the brick, and get its hash in the `Text tools` of GlacierKit.
 
 ## Testing
-Redeploy, and start the mission. The minimap should show the buildings, and the people around 47.
+Redeploy, and start the mission. The minimap should show the buildings, and the people around 47. Climb onto the steps and the tower, and it should change.
 
 ![minimap.jpg](/img/customcampaigns/minimap.jpg)
 
+![minimap_levels.jpg](/img/customcampaigns/minimap_levels.jpg)
+
 Walk into the house. The walls and the door should be in the right place. If a building has more doors on the map than it really has, there's a gap in the walls of the NAVP or the scene at that place: check that no wall is missing, and build both again. When you move a building later, build the map again, along with the NAVP and the AIRG.
 
-There is more about maps, such as levels with several floors, on the [Maps](/docs/modding/hitman/tools/navkit/tutorials/maps) page of NavKit.
+There is more about maps on the [Maps](/docs/modding/hitman/tools/navkit/tutorials/maps) page of NavKit.
 
 To compare your files with a working example, look at [scenario_modtown.entity.json](https://github.com/dbierek/HitmanCampaignDemo/blob/main/modland/scenario_modtown.entity.json) in the Hitman Campaign Demo mod.
 
