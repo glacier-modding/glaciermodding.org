@@ -116,12 +116,14 @@ The one for Super Sidekick is `secondary`, so the mission can be finished withou
 {
 	"Id": "[NEW GENERATED UUID]",
 	"Category": "secondary",
-	"ObjectiveType": "kill",
+	"ObjectiveType": "custom",
 	"DisplayAsKillObjective": true,
+	"ForceShowOnLoadingScreen": true,
 	"ExcludeFromScoring": true,
 	"Image": "images/campaign_demo/modtown/super_sidekick.jpg",
-	"BriefingName": "$($repository [SUPER SIDEKICK'S REPOSITORY ENTRY UUID]).Name",
+	"BriefingName": "(Optional) Super Sidekick",
 	"BriefingText": "Eliminate Super Sidekick",
+	"LongBriefingText": "$loc NPC_SUPER_SIDEKICK_DESC",
 	"HUDTemplate": {
 		"optional": true,
 		"display": "Eliminate Super Sidekick"
@@ -155,9 +157,13 @@ The one for Super Sidekick is `secondary`, so the mission can be finished withou
 	}
 }
 ```
-Replace `[SUPER SIDEKICK'S REPOSITORY ENTRY UUID]` with the UUID of his repository entry, in both places.
+Replace `[SUPER SIDEKICK'S REPOSITORY ENTRY UUID]` with the UUID of his repository entry.
 
 * `"optional": true` in the `HUDTemplate` shows it as optional.
+* `ObjectiveType` is `custom`, and not `kill`. Peacock lists everything with `kill` as a target, which hides that it's optional. `DisplayAsKillObjective` still shows it like a kill.
+* `ForceShowOnLoadingScreen` also shows it while the mission is loading. Otherwise, only the kills are there.
+* The mission menu doesn't say that an objective is optional, so we write it in the `BriefingName`. It comes first, because long names are cut off.
+* `LongBriefingText` is what the menu shows when the player opens the objective. `$loc` takes a text from our manifest, and this one is his description from the repository, `NPC_SUPER_SIDEKICK_DESC`. Without it, the `BriefingText` is repeated there.
 * `ExcludeFromScoring` keeps it out of the rating.
 
 If NPCs are not a target, killing them costs points. Because he is listed in an objective, he doesn't count as a non-target.
@@ -262,9 +268,10 @@ When it gets the `Send` signal, it sends an event with the name in `Name`. You c
 	"Id": "[NEW GENERATED UUID]",
 	"Category": "secondary",
 	"ObjectiveType": "custom",
+	"ForceShowOnLoadingScreen": true,
 	"ExcludeFromScoring": true,
 	"Image": "images/campaign_demo/modtown/rubber_duck.jpg",
-	"BriefingName": "Destroy the Rubber Duck",
+	"BriefingName": "(Optional) Destroy the Rubber Duck",
 	"BriefingText": "Super Targetman loves the rubber duck on the desk. Destroy it.",
 	"HUDTemplate": {
 		"optional": true,
@@ -555,6 +562,264 @@ Super Sidekick isn't allowed to see the duck, and waits outside:
 
 Both dramas have to interrupt the others, so add `Duck Check` to the `m_aHigherPriority` lists of `Super Targetman Loop`, `Super Targetman Nervous` and `Conversation`, and `Sidekick Waits Outside` to the one of `Follow Targetman`.
 
+### When the duck is gone
+If Super Targetman finds his duck destroyed, he can't just look at it as if nothing has happened. He should cry. For that, we need to know two things: that the duck is gone, and that he is there to see it.
+
+The second one is a trigger volume, like on the [last page about them](trigger_volumes.md). In the `Gameplay > Triggers` node, create an entity named `Target in the Duck Room`, and its box in that:
+
+`Target in the Duck Room`:
+```json
+	"name": "Target in the Duck Room",
+	"factory": "[assembly:/templates/markup/volumetrigger.template?/volumetriggercharacter.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/templates/markup/volumetrigger.template?/volumetriggercharacter.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"m_Boxes": {
+			"type": "TArray<SEntityTemplateReference>",
+			"value": ["[ID OF Duck Room Box]"],
+			"postInit": true
+		},
+		"m_TriggerEntities": {
+			"type": "TArray<SEntityTemplateReference>",
+			"value": ["[ID OF Super Targetman]"],
+			"postInit": true
+		},
+		"m_TriggerOnHitman": {
+			"type": "bool",
+			"value": false
+		},
+		"m_TriggerOnActorAlive": {
+			"type": "bool",
+			"value": true
+		},
+		"m_TriggerOnActorPacified": {
+			"type": "bool",
+			"value": true
+		},
+		"m_TriggerOnActorDead": {
+			"type": "bool",
+			"value": true
+		}
+	},
+	"events": {
+		"OnTrue": {
+			"SetTrue": ["[ID OF Target Is at the Duck]"]
+		},
+		"OnFalse": {
+			"SetFalse": ["[ID OF Target Is at the Duck]"]
+		}
+	}
+}
+```
+`Duck Room Box`:
+```json
+	"name": "Duck Room Box",
+	"factory": "[modules:/zboxvolumeentity.class].pc_entitytype",
+	"blueprint": "[modules:/zboxvolumeentity.class].pc_entityblueprint",
+	"properties": {
+		"m_mTransform": {
+			"type": "SMatrix43",
+			"value": {
+				"rotation": {
+					"x": 0,
+					"y": 0,
+					"z": 0
+				},
+				"position": {
+					"x": 54,
+					"y": -30,
+					"z": 1.5
+				}
+			}
+		},
+		"m_vGlobalSize": {
+			"type": "SVector3",
+			"value": {
+				"x": 7.6,
+				"y": 7.6,
+				"z": 3
+			}
+		},
+		"m_eidParent": {
+			"type": "SEntityTemplateReference",
+			"value": "fffffffffffffffe",
+			"postInit": true
+		}
+	}
+}
+```
+
+Then the drama. In the `NPCs > Dramas` node, create an entity named `Crying`, and in that, create the others.
+
+`Crying`:
+```json
+	"name": "Crying",
+	"factory": "[assembly:/_pro/design/actor/dramasystem2.template?/dramasituation.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/design/actor/dramasystem2.template?/dramasituation.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"m_aRoles": {
+			"type": "TArray<SEntityTemplateReference>",
+			"value": ["[ID OF Crying Role]"],
+			"postInit": true
+		},
+		"m_aStartConditions": {
+			"type": "TArray<SEntityTemplateReference>",
+			"value": ["[ID OF Crying Conditions]"],
+			"postInit": true
+		},
+		"m_bTerminateOnDone": {
+			"type": "bool",
+			"value": false
+		},
+		"m_aHigherPriority": {
+			"type": "TArray<SEntityTemplateReference>",
+			"value": ["[ID OF Phone Meeting]"],
+			"postInit": true
+		}
+	}
+}
+```
+`Crying Role`:
+```json
+	"name": "Crying Role",
+	"factory": "[assembly:/_pro/design/actor/dramasystem2.template?/role.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/design/actor/dramasystem2.template?/role.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"m_rActorProvider": {
+			"type": "SEntityTemplateReference",
+			"value": "[ID OF Super Targetman]",
+			"postInit": true
+		}
+	}
+}
+```
+`Crying Proxy`:
+```json
+	"name": "Crying Proxy",
+	"factory": "[assembly:/_pro/design/actor/dramasystem2.template?/dramasituationproxy.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/design/actor/dramasystem2.template?/dramasituationproxy.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"m_rOriginalDrama": {
+			"type": "SEntityTemplateReference",
+			"value": "[ID OF Crying]",
+			"postInit": true
+		}
+	},
+	"events": {
+		"OnStart": {
+			"Start": ["[ID OF Crying Act]"]
+		},
+		"OnDone": {
+			"SetFalse": ["[ID OF Duck Is Destroyed]"]
+		}
+	}
+}
+```
+`Duck Is Destroyed`:
+```json
+	"name": "Duck Is Destroyed",
+	"factory": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_basic.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_basic.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"m_bValue": {
+			"type": "bool",
+			"value": false
+		}
+	}
+}
+```
+`Target Is at the Duck`:
+```json
+	"name": "Target Is at the Duck",
+	"factory": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_basic.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_basic.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"m_bValue": {
+			"type": "bool",
+			"value": false
+		}
+	}
+}
+```
+`Crying Conditions`:
+```json
+	"name": "Crying Conditions",
+	"factory": "[assembly:/_pro/design/actor/spsystem.template?/enableconditions.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/design/actor/spsystem.template?/enableconditions.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"m_aValues": {
+			"type": "TArray<SEntityTemplateReference>",
+			"value": [
+				"[ID OF Duck Is Destroyed]",
+				"[ID OF Target Is at the Duck]"
+			],
+			"postInit": true
+		}
+	}
+}
+```
+`Crying Act`:
+```json
+	"name": "Crying Act",
+	"factory": "[assembly:/_pro/design/actor/acts/levels/italy.template?/act_mr_silvio_kneel_crying.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/design/actor/acts/levels/italy.template?/act_mr_silvio_kneel_crying.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"m_mTransform": {
+			"type": "SMatrix43",
+			"value": {
+				"rotation": {
+					"x": 0,
+					"y": 0,
+					"z": -90
+				},
+				"position": {
+					"x": 55.7,
+					"y": -29.4,
+					"z": 0
+				}
+			}
+		},
+		"m_MovementType": {
+			"type": "ZActBehaviorEntity.EMovementType",
+			"value": "MT_WALK"
+		},
+		"m_AlignRotation": {
+			"type": "ZActBehaviorEntity.ERotationAlignment",
+			"value": "RA_EXACT"
+		},
+		"m_fActTimeout": {
+			"type": "float32",
+			"value": 20
+		},
+		"m_pActor": {
+			"type": "SEntityTemplateReference",
+			"value": "[ID OF Crying Role]",
+			"postInit": true
+		},
+		"m_eidParent": {
+			"type": "SEntityTemplateReference",
+			"value": "fffffffffffffffe",
+			"postInit": true
+		}
+	},
+	"events": {
+		"OnActTimeout": {
+			"Done": ["[ID OF Crying Proxy]"]
+		}
+	}
+}
+```
+
+The drama starts once both values are `true`. As his act is done, `OnDone` sets the first one back to `false`, so he only cries once.
+
+Connect the duck to it, by adding this to the `OnHit` event of the `Rubber Duck`:
+```json
+"SetTrue": ["[ID OF Duck Is Destroyed]"]
+```
+
+And add `Crying` to the `m_aHigherPriority` lists of `Super Targetman Loop`, `Super Targetman Nervous`, `Conversation`, `Notice 47` and `Duck Check`, and later to the one of every other drama of his.
+
+![objectives_crying.jpg](/img/customcampaigns/objectives_crying.jpg)
+
 ### A duck that explodes
 47 can destroy this duck, but he can't pick it up, as it's only a prop. Let's put one next to it that he can take, and that isn't as harmless. In `Gameplay > Items`, create an entity named `Explosive Duck Key`:
 ```json
@@ -624,7 +889,7 @@ The best examples are the contracts of the game itself. [Peacock](https://github
 ## Testing
 Objectives only work when the mission is started from the menu, as that's what loads the contract. Press the save button, redeploy, relaunch, and start the mission.
 
-* The mission menu should list all four objectives, and the list in the mission should mark two of them as optional.
+* The mission menu should list all four objectives, with two of them marked as optional.
 * In the mission, each objective should be checked off when you've done it.
 * Once Super Targetman is dead and 47 has the kill list, the exit should open, even with the optional ones still left.
 
