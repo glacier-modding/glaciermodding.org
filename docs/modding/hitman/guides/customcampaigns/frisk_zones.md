@@ -241,13 +241,17 @@ Then create the zone in the `Frisk Zone` node:
 			"value": [
 				"[ID OF Agent 47 Profession]",
 				"[ID OF Penthouse Staff Profession]",
-				"[ID OF Penthouse Guard Profession]"
+				"[ID OF Penthouse Guard Profession]",
+				"[ID OF Super Sidekick Profession]"
 			],
 			"postInit": true
 		},
 		"m_aDisguisesFriskExempt": {
 			"type": "TArray<SEntityTemplateReference>",
-			"value": ["[ID OF Penthouse Guard Profession]"],
+			"value": [
+				"[ID OF Penthouse Guard Profession]",
+				"[ID OF Super Sidekick Profession]"
+			],
 			"postInit": true
 		},
 		"m_aWaypointActs": {
@@ -264,12 +268,14 @@ Then create the zone in the `Frisk Zone` node:
 }
 ```
 
+Leave out the `Super Sidekick Profession` if you skipped that part of the [Enforcers](enforcers.md) page.
+
 | Property | What it does |
 |---|---|
 | `m_aActors` | The guards who do the searching. |
 | `m_aWaypointActs` | The act where the guard stands while they do it. |
 | `m_aDisguisesAllowed` | Who may go in after being searched. Others aren't let in at all. |
-| `m_aDisguisesFriskExempt` | Who may go in without being searched. Here, that's the guards. |
+| `m_aDisguisesFriskExempt` | Who may go in without being searched. Here, that's the guards and Super Sidekick. |
 | `m_bFrisk` | If this is `false`, the guard only checks the disguise. |
 
 Other NPCs aren't searched, so the staff and the civilians walk in and out as they like.
@@ -286,4 +292,4 @@ If the guard ignores 47, check that the `m_aActors` and `m_aWaypointActs` are of
 To compare your files with a working example, look at [scenario_modtown.entity.json](https://github.com/dbierek/HitmanCampaignDemo/blob/main/modland/scenario_modtown.entity.json) in the Hitman Campaign Demo mod.
 
 ## Next Steps
-With a guard at the door, the reception looks important. On the next page, we'll have some people gather in front of it.
+The guard finds every weapon. So on the next page, we'll give 47 a place to leave his gun before he goes in.
