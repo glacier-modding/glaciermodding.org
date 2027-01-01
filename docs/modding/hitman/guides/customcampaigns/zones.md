@@ -471,7 +471,9 @@ This one is much bigger: it covers everything inside of the fence, not only the 
 		},
 		"m_AllowedProfessions": {
 			"type": "TArray<SEntityTemplateReference>",
-			"value": ["[ID OF Penthouse Guard Profession]"],
+			"value": [
+				"[ID OF Penthouse Guard Profession]"
+			],
 			"postInit": true
 		},
 		"m_KeeperProfessions": {
@@ -486,13 +488,123 @@ This one is much bigger: it covers everything inside of the fence, not only the 
 Only the guards are allowed here. The staff isn't.
 
 ### More guards
-Two guards stand at the gap in the fence, and one in front of the guardhouse. Make three more copies of `Guard 01`:
+Two guards stand at the gap in the fence, and one in front of the guardhouse. The two at the gap are turned toward each other a little, so together they see everyone who comes near. Make three more copies of `Guard 01`:
 
 | Guard | `RepositoryId` | `m_sActorName` | Position | `m_nOutfitVariation` | `z` rotation |
 |---|---|---|---|---|---|
-| `Guard 03` | `66f29584-24a6-424f-a2e6-620f31776232` | `Siddeeq Farman` | `44.2, -27.9, 0` | `1` | `180` |
-| `Guard 04` | `3bff42ff-25b5-4616-a8b5-4446a62a9ea8` | `Waseem Bey` | `44.2, -32.1, 0` | `3` | `0` |
+| `Guard 03` | `66f29584-24a6-424f-a2e6-620f31776232` | `Siddeeq Farman` | `44.2, -27.9, 0` | `1` | `60` |
+| `Guard 04` | `3bff42ff-25b5-4616-a8b5-4446a62a9ea8` | `Waseem Bey` | `44.2, -32.1, 0` | `3` | `120` |
 | `Guard 05` | `2a7f7cc6-9cd1-4144-bbcb-3e18d5d3f9bc` | `Nazeer Hoda` | `60.6, -26, 0` | `2` | `0` |
+
+### Guards who go back to their post
+A guard without a drama stays where he is until something happens. When he looks into a noise, picks up a weapon or carries a body away, he doesn't know where to go afterwards, and stays there. So give each guard with a fixed post a path, like the ones of the [civilians](civilians.md), with only one act. In the `NPCs > Dramas` node, this is the one of `Guard 03`:
+
+`Guard 03 Path`:
+```json
+	"name": "Guard 03 Path",
+	"factory": "[assembly:/_pro/design/actor/dramasystem2.template?/dramasituation.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/design/actor/dramasystem2.template?/dramasituation.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"m_aRoles": {
+			"type": "TArray<SEntityTemplateReference>",
+			"value": ["[ID OF Guard 03 Role]"],
+			"postInit": true
+		},
+		"m_bTerminateOnDone": {
+			"type": "bool",
+			"value": false
+		}
+	}
+}
+```
+`Guard 03 Role`:
+```json
+	"name": "Guard 03 Role",
+	"factory": "[assembly:/_pro/design/actor/dramasystem2.template?/role.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/design/actor/dramasystem2.template?/role.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"m_rActorProvider": {
+			"type": "SEntityTemplateReference",
+			"value": "[ID OF Guard 03]",
+			"postInit": true
+		}
+	}
+}
+```
+`Guard 03 Proxy`:
+```json
+	"name": "Guard 03 Proxy",
+	"factory": "[assembly:/_pro/design/actor/dramasystem2.template?/dramasituationproxy.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/design/actor/dramasystem2.template?/dramasituationproxy.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"m_rOriginalDrama": {
+			"type": "SEntityTemplateReference",
+			"value": "[ID OF Guard 03 Path]",
+			"postInit": true
+		}
+	},
+	"events": {
+		"OnStart": {
+			"Start": ["[ID OF Guard 03 Act 1]"]
+		}
+	}
+}
+```
+`Guard 03 Act 1`:
+```json
+	"name": "Guard 03 Act 1",
+	"factory": "[assembly:/_pro/design/actor/acts/mr.template?/act_mr_stand_armsback.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/design/actor/acts/mr.template?/act_mr_stand_armsback.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"m_mTransform": {
+			"type": "SMatrix43",
+			"value": {
+				"rotation": {
+					"x": 0,
+					"y": 0,
+					"z": 60
+				},
+				"position": {
+					"x": 44.2,
+					"y": -27.9,
+					"z": 0
+				}
+			}
+		},
+		"m_MovementType": {
+			"type": "ZActBehaviorEntity.EMovementType",
+			"value": "MT_WALK"
+		},
+		"m_AlignRotation": {
+			"type": "ZActBehaviorEntity.ERotationAlignment",
+			"value": "RA_EXACT"
+		},
+		"m_fActTimeout": {
+			"type": "float32",
+			"value": -1
+		},
+		"m_pActor": {
+			"type": "SEntityTemplateReference",
+			"value": "[ID OF Guard 03 Role]",
+			"postInit": true
+		},
+		"m_eidParent": {
+			"type": "SEntityTemplateReference",
+			"value": "fffffffffffffffe",
+			"postInit": true
+		}
+	},
+	"events": {
+		"OnActTimeout": {
+			"Start": ["[ID OF Guard 03 Act 1]"]
+		}
+	}
+}
+```
+
+The act never ends, as its `m_fActTimeout` is `-1`. Whenever the guard is done with something else, the game starts the drama again, and he walks back to it.
+
+Make the same for the other guards who stand still, with their own positions and rotations.
 
 ### A patrol
 A guard who walks around makes it harder to sneak in. `Guard 08` has a loop with four acts, one near each corner of the fence. Copy the loop of one of the civilians, and change the ids and the positions:
