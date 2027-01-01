@@ -5,7 +5,7 @@ description: Trash cans and closets where 47 can hide a gun or a body
 
 # Hiding Guns and Bodies
 
-Before 47 is searched, he has to get rid of his gun. If he just drops it, a guard finds it. For this tutorial, we will put a trash can around the corner from the reception, where he can hide it and get it back later. And we'll put a closet for a body next to the desk with the hammer.
+Before 47 is searched, he has to get rid of his gun. If he just drops it, a guard finds it. For this tutorial, we will put a trash can around the corner from the reception, where he can hide it and get it back later. And we'll put a closet for a body next to the desk with the hammer, and one in the reception.
 
 ## Adding the trash can
 In the `scenario_modtown.entity.json` file, right-click on the `Gameplay > Setpieces` node and create an entity named `Street Bin`:
@@ -107,6 +107,50 @@ We've already added a chest for a body on the [Adding Items and Hiding Places](i
 47 can also hide in it himself, until the guards have gone.
 
 > The back of the closet has to be at the wall. The prompt and the animations are at its front, which is on the negative `y` side.
+
+### One for the locker room
+In the back of the reception, a closet would look out of place. There's also a metal one, which fits in there. On the [Locked Doors](locked_doors.md) page, we'll put more lockers next to it. Create an entity named `Locker Room Body Closet`:
+```json
+	"name": "Locker Room Body Closet",
+	"factory": "[assembly:/_pro/design/setpieces/setpieces_containers.template?/setpiece_container_body_closet_locker_a.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/design/setpieces/setpieces_containers.template?/setpiece_container_body_closet_locker_a.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"m_mTransform": {
+			"type": "SMatrix43",
+			"value": {
+				"rotation": {
+					"x": 0,
+					"y": 0,
+					"z": 180
+				},
+				"position": {
+					"x": 15,
+					"y": 21.78,
+					"z": 0
+				}
+			}
+		},
+		"m_sId": {
+			"type": "ZGuid",
+			"value": "35610d9b-af9f-4135-a62e-0999bd086ac7"
+		},
+		"m_eRoomBehaviour": {
+			"type": "ZSpatialEntity.ERoomBehaviour",
+			"value": "ROOM_DYNAMIC"
+		},
+		"m_eidParent": {
+			"type": "SEntityTemplateReference",
+			"value": "fffffffffffffffe",
+			"postInit": true
+		}
+	},
+	"subsets": {
+		"AudioEmitters": ["fffffffffffffffe"]
+	}
+}
+```
+
+![locker_body_closet.jpg](/img/customcampaigns/locker_body_closet.jpg)
 
 ## Other containers
 Set the dropdown on the `Game content` tab of GlacierKit to `Templates`, and search for `setpiece_container`. These are some of them:
