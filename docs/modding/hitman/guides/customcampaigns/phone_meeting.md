@@ -118,19 +118,20 @@ And next to the `Telephone`, a timer named `Nobody Answers`:
 	"properties": {
 		"Delay time (ms)": {
 			"type": "int32",
-			"value": 14000
+			"value": 20000
 		}
 	},
 	"events": {
 		"Out": {
 			"ConversationDone": ["[ID OF Telephone]"],
-			"SetFalse": ["[ID OF Super Targetman Was Called]"]
+			"SetFalse": ["[ID OF Super Targetman Was Called]"],
+			"Done": ["[ID OF Phone Meeting Proxy]", "[ID OF Sidekick Waits Proxy]"]
 		}
 	}
 }
 ```
 
-If Super Targetman can't come to the phone, because he's dead, for instance, it ends the call after 14 seconds.
+If Super Targetman can't come to the phone, because he's dead, for instance, it ends the call after 20 seconds, and the meeting with it. We'll add the `Phone Meeting Proxy` and the `Sidekick Waits Proxy` below.
 
 ### The text
 The text of the prompt is a `sweetline` that doesn't exist in the game, so we have to say what's in it. In the `manifest.json` file, add the text to the `localisation` section:
@@ -205,9 +206,7 @@ In the `NPCs > Dramas` node, create an entity named `Phone Meeting`, and in that
 	},
 	"events": {
 		"OnStart": {
-			"Start": ["[ID OF Answer Act]"],
-			"In": ["[ID OF Pick Up Delay]"],
-			"Abort": ["[ID OF Nobody Answers]"]
+			"Start": ["[ID OF Answer Act]"]
 		},
 		"OnDone": {
 			"SetFalse": ["[ID OF Super Targetman Was Called]"],
@@ -231,7 +230,7 @@ In the `NPCs > Dramas` node, create an entity named `Phone Meeting`, and in that
 }
 ```
 
-When the drama starts, the proxy does three things: Super Targetman answers his phone, a timer starts for the first line, and `Nobody Answers` is stopped.
+When the drama starts, the proxy makes Super Targetman answer his phone.
 
 When he's done, it sets `Super Targetman Was Called` back to `false`, so that 47 can call him again.
 
@@ -284,6 +283,37 @@ In the first act, he stops where he is, and takes out his phone. With `MT_IGNORE
 }
 ```
 
+He may have to walk down some stairs or put something away before he can do that, so a fixed delay isn't enough: 47 would talk to nobody. The act has a pin that tells us when he's really on the phone, `IsTalking`. So we wait for that one:
+
+`Targetman Is on the Phone`:
+```json
+	"name": "Targetman Is on the Phone",
+	"factory": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_operation.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_operation.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"m_aValues": {
+			"type": "TArray<SEntityTemplateReference>",
+			"value": [
+				{
+					"ref": "[ID OF Answer Act]",
+					"externalScene": null,
+					"exposedEntity": "IsTalking"
+				}
+			],
+			"postInit": true
+		}
+	},
+	"events": {
+		"OnTrue": {
+			"In": ["[ID OF Pick Up Delay]"],
+			"Abort": ["[ID OF Nobody Answers]"]
+		}
+	}
+}
+```
+
+It starts a short timer for the first line, and stops `Nobody Answers`.
+
 Then they talk. A **one-liner** plays a single line of a conversation from the game. There is one kind for 47, and one for other NPCs:
 
 `Pick Up Delay`:
@@ -294,7 +324,7 @@ Then they talk. A **one-liner** plays a single line of a conversation from the g
 	"properties": {
 		"Delay time (ms)": {
 			"type": "int32",
-			"value": 3000
+			"value": 800
 		}
 	},
 	"events": {
@@ -325,10 +355,31 @@ Then they talk. A **one-liner** plays a single line of a conversation from the g
 	},
 	"events": {
 		"Completed": {
-			"Start": ["[ID OF Targetman Answer]"]
+			"Start": ["[ID OF Targetman Answer]"],
+			"In": ["[ID OF Answer Time]"]
 		},
 		"Aborted": {
-			"Start": ["[ID OF Targetman Answer]"]
+			"Start": ["[ID OF Targetman Answer]"],
+			"In": ["[ID OF Answer Time]"]
+		}
+	}
+}
+```
+`Answer Time`:
+```json
+	"name": "Answer Time",
+	"factory": "[assembly:/_pro/design/logic.template?/timersimple.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/design/logic.template?/timersimple.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"Delay time (ms)": {
+			"type": "int32",
+			"value": 2500
+		}
+	},
+	"events": {
+		"Out": {
+			"ConversationDone": ["[ID OF Telephone]"],
+			"Start": ["[ID OF Meeting Act 1]"]
 		}
 	}
 }
@@ -355,27 +406,21 @@ Then they talk. A **one-liner** plays a single line of a conversation from the g
 				"type": "normal"
 			}
 		}
-	},
-	"events": {
-		"Completed": {
-			"ConversationDone": ["[ID OF Telephone]"],
-			"Start": ["[ID OF Meeting Act 1]"]
-		},
-		"Aborted": {
-			"ConversationDone": ["[ID OF Telephone]"],
-			"Start": ["[ID OF Meeting Act 1]"]
-		}
 	}
 }
 ```
 
 | Entity | What happens |
 |---|---|
-| `Pick Up Delay` | Waits for 3 seconds, until Super Targetman has the phone at his ear. |
+| `Targetman Is on the Phone` | Waits until Super Targetman has answered his phone. |
+| `Pick Up Delay` | Gives him a moment to hold it to his ear. |
 | `47 Password` | 47 says the code word. |
-| `Targetman Answer` | Super Targetman answers. After that, 47 puts down the phone, and Super Targetman sets off. |
+| `Targetman Answer` | Super Targetman answers. |
+| `Answer Time` | Starts together with the answer, and is as long as that line. After that, 47 puts down the phone, and Super Targetman sets off. |
 
 Both `Completed` and `Aborted` are connected. If a line is interrupted, it still goes on, and 47 doesn't get stuck.
+
+> The `Completed` pin of the answer fires too early, as Super Targetman is far away. 47 would hang up in the middle of it. That's why there is a timer for it. If you use another line, change its `Delay time (ms)` to the length of that one.
 
 To find other lines, search for `dialogevent` in the `Game content` tab of GlacierKit. The name of a line ends with the character who says it, such as `47` or `marcusstuyvesant`. An NPC can say the lines of any character, so choose a voice that fits. `m_bEnableDistanceCulling` is `false`, as 47 is usually too far away to hear him otherwise.
 
@@ -626,13 +671,13 @@ Both of them have to drop what they're doing. Add the new dramas to the `m_aHigh
 | `Follow Targetman` | `Sidekick Waits` |
 
 ## Testing
-Redeploy, and start the mission. Go into the house, and use the phone. 47 should pick it up and say his line, and Super Targetman should answer. Then he should come in, wait for a while, and check his own phone. Super Sidekick should stay outside.
+Redeploy, and start the mission. Go into the house, and use the phone. 47 should pick it up, and say his line as soon as Super Targetman has taken out his phone. Super Targetman should answer, and 47 should put down the phone after that. Then he should come in, wait for a while, and check his own phone. Super Sidekick should stay outside.
 
 ![phone_meeting.jpg](/img/customcampaigns/phone_meeting.jpg)
 
 If he doesn't come, signal `SetTrue` of `Super Targetman Was Called` from GlacierKit. If that works, the problem is the phone. If it doesn't, check the priorities.
 
-If 47 never puts the phone down, check the events of `Targetman Answer` and `Nobody Answers`.
+If 47 doesn't say anything, and hangs up after 20 seconds, check `Targetman Is on the Phone`. If he never puts the phone down, check the events of `Answer Time` and `Nobody Answers`.
 
 To compare your files with a working example, look at [scenario_modtown.entity.json](https://github.com/dbierek/HitmanCampaignDemo/blob/main/modland/scenario_modtown.entity.json) in the Hitman Campaign Demo mod.
 
