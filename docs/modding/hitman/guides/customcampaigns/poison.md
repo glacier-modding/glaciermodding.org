@@ -1,11 +1,11 @@
 ---
-sidebar_position: 31
+sidebar_position: 34
 description: Poisoning food, and a bathroom for the victim
 ---
 
 # Poison
 
-For this tutorial, we will have Super Targetman eat lunch, and let 47 poison it. With the emetic poison from the locker, he gets sick, and runs to the bathroom, where he's alone.
+For this tutorial, we will have Super Targetman eat lunch, and let 47 poison it. With rat poison, he gets sick, and runs to the bathroom, where he's alone. With the lethal poison from the locker, he doesn't get that far.
 
 There are three parts to it: the food that can be poisoned, someone who eats it, and a place to throw up.
 
@@ -22,11 +22,11 @@ Copy the `Bathroom` node from the [modtown_buildings.entity.json](/files/customc
 				"rotation": {
 					"x": 0,
 					"y": 0,
-					"z": 0
+					"z": 90
 				},
 				"position": {
-					"x": 9,
-					"y": -40.85,
+					"x": 9.15,
+					"y": -43,
 					"z": 0
 				}
 			}
@@ -358,29 +358,30 @@ The act is its `m_eidParent`, so it's right in front of him, on the plate. It gi
 
 | Poison | What it does |
 |---|---|
-| Emetic | He gets sick, and runs to the nearest toilet or bin. |
+| Emetic, such as rat poison | He gets sick, and runs to the nearest toilet or bin. |
 | Lethal | He dies. The guards treat the body as an accident. |
 | Sedative | He falls asleep. |
 
 To set off something of your own when the food is poisoned, look at the output pins of the template in GlacierKit.
 
-### A vial of lethal poison
-The emetic poison is in the locker. For players who would rather not wait for the bathroom, we'll put a vial of lethal poison on the desk with the hammer. In the `Gameplay > Items` node:
+### Rat poison
+The lethal poison is in the locker. For the other kind, we'll put a can of rat poison on the ground next to the [cleaning cart](hide_in_plain_sight.md), where the staff would keep it. In the `Gameplay > Items > Keys and Keycards` node, create an entity named `Rat Poison Key`:
 ```json
-	"name": "Lethal Poison Key",
+	"name": "Rat Poison Key",
 	"factory": "[modules:/zitemrepositorykeyentity.class].pc_entitytype",
 	"blueprint": "[modules:/zitemrepositorykeyentity.class].pc_entityblueprint",
 	"properties": {
 		"m_RepositoryId": {
 			"type": "ZGuid",
-			"value": "7d668011-77f9-4cae-97f1-e3eda5e0c8b2"
+			"value": "8b37a3a8-8a20-4262-81c5-0fcd15f4bba9"
 		}
 	}
 }
 ```
 
+And in the `Gameplay > Items` node, one named `Rat Poison`:
 ```json
-	"name": "Lethal Poison",
+	"name": "Rat Poison",
 	"factory": "[modules:/zitemspawner.class].pc_entitytype",
 	"blueprint": "[modules:/zitemspawner.class].pc_entityblueprint",
 	"properties": {
@@ -390,18 +391,18 @@ The emetic poison is in the locker. For players who would rather not wait for th
 				"rotation": {
 					"x": 0,
 					"y": 0,
-					"z": 0
+					"z": 20
 				},
 				"position": {
-					"x": 14.4,
-					"y": -5.2,
-					"z": 1.02
+					"x": 17.5,
+					"y": 4.75,
+					"z": 0.02
 				}
 			}
 		},
 		"m_rMainItemKey": {
 			"type": "SEntityTemplateReference",
-			"value": "[ID OF Lethal Poison Key]",
+			"value": "[ID OF Rat Poison Key]",
 			"postInit": true
 		},
 		"m_eidParent": {
@@ -413,11 +414,11 @@ The emetic poison is in the locker. For players who would rather not wait for th
 }
 ```
 
-![lethal_poison.jpg](/img/customcampaigns/lethal_poison.jpg)
+![rat_poison.jpg](/img/customcampaigns/rat_poison.jpg)
 
 
 ## Testing
-Make a new NAVP and AIRG. Redeploy, and start the mission. Get the emetic poison out of the locker, and put it in the food before Super Targetman comes for lunch.
+Make a new NAVP and AIRG. Redeploy, and start the mission. Get the rat poison next to the cart, and put it in the food before Super Targetman comes for lunch.
 
 ![poison_food.jpg](/img/customcampaigns/poison_food.jpg)
 
