@@ -11,7 +11,7 @@ First we'll make a drama that loops through three acts forever. Then we'll make 
 
 ## What is a drama?
 
-An act is one thing that an NPC does at one place, for instance texting on a phone. A drama puts acts together, and says who does them and when. It is made of these entities:
+An act is one thing that an NPC does at one place, for instance looking in a mirror. A drama puts acts together, and says who does them and when. It is made of these entities:
 
 | Entity | What it does |
 |---|---|
@@ -110,8 +110,8 @@ Replace `[ID OF Super Targetman Loop]` and `[ID OF Loop Act 1]` with the ids of 
 Click on the `Loop Act 1` node and replace everything after the `parent` field with:
 ```json
 	"name": "Loop Act 1",
-	"factory": "[assembly:/_pro/design/actor/acts/mr.template?/act_mr_stand_phone_text.entitytemplate].pc_entitytype",
-	"blueprint": "[assembly:/_pro/design/actor/acts/mr.template?/act_mr_stand_phone_text.entitytemplate].pc_entityblueprint",
+	"factory": "[assembly:/_pro/design/actor/acts/mr.template?/act_mr_stand_mirror_macho.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/design/actor/acts/mr.template?/act_mr_stand_mirror_macho.entitytemplate].pc_entityblueprint",
 	"properties": {
 		"m_mTransform": {
 			"type": "SMatrix43",
@@ -123,7 +123,7 @@ Click on the `Loop Act 1` node and replace everything after the `parent` field w
 				},
 				"position": {
 					"x": 15,
-					"y": -6.4,
+					"y": -6.1,
 					"z": 0
 				}
 			}
@@ -158,7 +158,7 @@ Click on the `Loop Act 1` node and replace everything after the `parent` field w
 	}
 }
 ```
-Super Targetman will walk to this place, text on his phone for 10 seconds, and then start the second act.
+Super Targetman will walk to this place, admire himself in the mirror for 10 seconds, and then start the second act.
 
 Click on the `Loop Act 2` node and replace everything after the `parent` field with:
 ```json
