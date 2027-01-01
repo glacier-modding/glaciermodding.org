@@ -4495,8 +4495,8 @@
 					"type": "SMatrix43",
 					"value": {
 						"position": {
-							"x": 8,
-							"y": -42,
+							"x": -15,
+							"y": 25,
 							"z": 0
 						},
 						"rotation": {
@@ -4537,8 +4537,8 @@
 					"type": "SMatrix43",
 					"value": {
 						"position": {
-							"x": 8,
-							"y": -42,
+							"x": -15,
+							"y": 25,
 							"z": 0
 						},
 						"rotation": {
@@ -4571,8 +4571,8 @@
 					"type": "SMatrix43",
 					"value": {
 						"position": {
-							"x": 8,
-							"y": -40,
+							"x": -15,
+							"y": 27,
 							"z": 1.4
 						},
 						"rotation": {
@@ -4981,8 +4981,8 @@
 					"type": "SMatrix43",
 					"value": {
 						"position": {
-							"x": 8,
-							"y": -42,
+							"x": -15,
+							"y": 25,
 							"z": 3
 						},
 						"rotation": {

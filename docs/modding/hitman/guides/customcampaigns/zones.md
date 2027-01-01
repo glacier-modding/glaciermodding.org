@@ -22,7 +22,7 @@ Its `Modtown Buildings` node has a node for each building, and one for the fence
 | `Guardhouse` | `54, -30` | The building in the hostile area. |
 | `Fence` | Around the guardhouse | A low wall with a tall fence on it. |
 | `Reception` | `15, 25` | For the [Frisk Zones](frisk_zones.md) and [Locked Doors](locked_doors.md) pages. |
-| `Bathroom` | `8, -42` | For the [Poison](poison.md) page. |
+| `Bathroom` | `-15, 25` | For the [Poison](poison.md) page. |
 | `Security Room` | `65, -30` | For the [Security Cameras](security_cameras.md) page. |
 
 In the `scenario_modtown.entity.json` file, delete the nodes of the small house. Then, for the `House`, the `Guardhouse` and the `Fence`, right-click on the node in the downloaded file and click `Clipboard > Copy`, and right-click on the `Environment > 000_Outside > Geometry` node of your scenario and click `Clipboard > Paste`.

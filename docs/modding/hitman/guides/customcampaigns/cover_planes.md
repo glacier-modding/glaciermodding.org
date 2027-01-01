@@ -143,8 +143,8 @@ If you've made the roof of the bathroom, add two cover planes for its wall. They
 					"z": 180
 				},
 				"position": {
-					"x": 8,
-					"y": -39.95,
+					"x": -15,
+					"y": 27.05,
 					"z": 6
 				}
 			}
@@ -207,8 +207,8 @@ If you've made the roof of the bathroom, add two cover planes for its wall. They
 					"z": -90
 				},
 				"position": {
-					"x": 10.05,
-					"y": -42,
+					"x": -12.95,
+					"y": 25,
 					"z": 6
 				}
 			}

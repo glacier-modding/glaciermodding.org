@@ -25,8 +25,8 @@ Copy the `Bathroom` node from the [modtown_buildings.entity.json](/files/customc
 					"z": 90
 				},
 				"position": {
-					"x": 9.15,
-					"y": -43,
+					"x": -13.85,
+					"y": 24,
 					"z": 0
 				}
 			}
@@ -87,38 +87,8 @@ A bathroom should have a sink. That one is only a prop, in the `300_Bathroom` no
 
 ![poison_bathroom.jpg](/img/customcampaigns/poison_bathroom.jpg)
 
-## Adding the table
-In the `Props` node, create an entity named `Lunch Table`:
-```json
-	"name": "Lunch Table",
-	"factory": "[assembly:/_pro/environment/templates/props/furniture/antique_furniture_a.template?/medieval_oak_desk_a.entitytemplate].pc_entitytype",
-	"blueprint": "[assembly:/_pro/environment/templates/props/furniture/antique_furniture_a.template?/medieval_oak_desk_a.entitytemplate].pc_entityblueprint",
-	"properties": {
-		"m_mTransform": {
-			"type": "SMatrix43",
-			"value": {
-				"rotation": {
-					"x": 0,
-					"y": 0,
-					"z": 0
-				},
-				"position": {
-					"x": -2,
-					"y": -44.1,
-					"z": 0
-				}
-			}
-		},
-		"m_eidParent": {
-			"type": "SEntityTemplateReference",
-			"value": "[ID OF 000_Outside]",
-			"postInit": true
-		}
-	}
-}
-```
-
-And one named `Lunch Plate`:
+## Adding the plate
+He eats at the desk below his mirror, from the [NPC Interactions](npc_interactions.md) page. In the `Props` node, create an entity named `Lunch Plate`:
 ```json
 	"name": "Lunch Plate",
 	"factory": "[assembly:/_pro/environment/templates/props/food/food_props_a.template?/food_plate_b_00.entitytemplate].pc_entitytype",
@@ -133,8 +103,8 @@ And one named `Lunch Plate`:
 					"z": 0
 				},
 				"position": {
-					"x": -2,
-					"y": -43.65,
+					"x": 15,
+					"y": -5.55,
 					"z": 1
 				}
 			}
@@ -175,7 +145,8 @@ Super Targetman has lunch after he has checked on his duck. So we need another d
 			"type": "TArray<SEntityTemplateReference>",
 			"value": [
 				"[ID OF Phone Meeting]",
-				"[ID OF Duck Check]"
+				"[ID OF Duck Check]",
+				"[ID OF Crying]"
 			],
 			"postInit": true
 		}
@@ -257,11 +228,11 @@ Super Targetman has lunch after he has checked on his duck. So we need another d
 				"rotation": {
 					"x": 0,
 					"y": 0,
-					"z": 0
+					"z": 180
 				},
 				"position": {
-					"x": -2,
-					"y": -43,
+					"x": 15,
+					"y": -6.2,
 					"z": 0
 				}
 			}
@@ -313,6 +284,47 @@ Add `Lunch` to the `m_aHigherPriority` lists of the `Super Targetman Loop`, `Sup
 
 
 The act is one that eats. What makes the food dangerous is its `m_rSetPiece`, which points to the poison trap.
+
+### Not into the trash can
+Most trash cans of the game are also a place to throw up, like the one from the [Containers](containers.md) page. That one is closer to him than the bathroom, so he'd run there, in front of everyone. In the `Gameplay > Setpieces` node, create these two:
+
+`Sick at the Bin`:
+```json
+	"name": "Sick at the Bin",
+	"factory": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_basic.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_basic.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"m_bValue": {
+			"type": "bool",
+			"value": false
+		}
+	}
+}
+```
+`Sick at the Bin Conditions`:
+```json
+	"name": "Sick at the Bin Conditions",
+	"factory": "[assembly:/_pro/design/actor/spsystem.template?/enableconditions.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/design/actor/spsystem.template?/enableconditions.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"m_aValues": {
+			"type": "TArray<SEntityTemplateReference>",
+			"value": ["[ID OF Sick at the Bin]"],
+			"postInit": true
+		}
+	}
+}
+```
+
+And in the `Street Bin`, add this to the `properties`:
+```json
+"m_EnableSickSpotConditions": {
+	"type": "TArray<SEntityTemplateReference>",
+	"value": ["[ID OF Sick at the Bin Conditions]"]
+}
+```
+
+As the value is `false`, nobody uses it for that anymore. 47 can still hide items in it.
 
 ## Adding the poison trap
 In the `Setpieces` node, create an entity named `Poison Trap`:
@@ -427,4 +439,4 @@ After the first bites, he should hold his stomach, and go to the bathroom. If he
 To compare your files with a working example, look at [scenario_modtown.entity.json](https://github.com/dbierek/HitmanCampaignDemo/blob/main/modland/scenario_modtown.entity.json) in the Hitman Campaign Demo mod.
 
 ## Next Steps
-Now 47 can make Super Targetman go to the bathroom. On the next page, he'll make him come to the phone.
+Now 47 can make Super Targetman go to the bathroom. On the next page, we'll give him something to drink, too.
