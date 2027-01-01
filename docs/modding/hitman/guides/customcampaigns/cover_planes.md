@@ -208,14 +208,14 @@ If you've made the roof of the bathroom, add two cover planes for its wall. They
 				},
 				"position": {
 					"x": 10.05,
-					"y": -40.64,
+					"y": -42,
 					"z": 6
 				}
 			}
 		},
 		"m_fCoverLength": {
 			"type": "float32",
-			"value": 1.4
+			"value": 4
 		},
 		"m_fCoverDepth": {
 			"type": "float32",

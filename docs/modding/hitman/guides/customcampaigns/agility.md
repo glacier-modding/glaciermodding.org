@@ -1,6 +1,6 @@
 ---
 sidebar_position: 23
-description: Letting 47 climb over fences, through windows and up pipes
+description: Letting 47 climb over fences, through windows, up pipes and onto ledges
 ---
 
 # Agility
@@ -198,8 +198,8 @@ The pipe itself is just a prop. In this case, it's four pieces of 1.5 meters, on
 					"z": 0
 				},
 				"position": {
-					"x": 10.34,
-					"y": -43.6,
+					"x": 6.4,
+					"y": -44.34,
 					"z": 1.5
 				}
 			}
@@ -227,11 +227,11 @@ What makes it climbable is the `Drainpipe Climb` entity, in the `Agility` node:
 				"rotation": {
 					"x": 0,
 					"y": 0,
-					"z": 90
+					"z": 180
 				},
 				"position": {
-					"x": 10.34,
-					"y": -43.6,
+					"x": 6.4,
+					"y": -44.34,
 					"z": 0
 				}
 			}
@@ -278,11 +278,11 @@ At the top, he jumps from the pipe to the edge of the roof:
 				"rotation": {
 					"x": 0,
 					"y": 0,
-					"z": 90
+					"z": 180
 				},
 				"position": {
-					"x": 9.865,
-					"y": -42.2,
+					"x": 7.8,
+					"y": -43.865,
 					"z": 6
 				}
 			}
@@ -415,16 +415,390 @@ The roof needs a wall that 47 can hide behind. We'll use the same concrete barri
 | Wall | Position | `z` rotation | `x` scale |
 |---|---|---|---|
 | `Roof Wall North` | `8, -39.84, 6` | `0` | `1.507` |
-| `Roof Wall South` | `8, -44.16, 6` | `0` | `1.507` |
 | `Roof Wall West` | `5.84, -42, 6` | `90` | `1.373` |
-| `Roof Wall East 1` | `10.16, -43.36, 6` | `90` | `0.467` |
-| `Roof Wall East 2` | `10.16, -40.64, 6` | `90` | `0.467` |
+| `Roof Wall East` | `10.16, -42, 6` | `90` | `1.373` |
+| `Roof Wall South 1` | `6.54, -44.16, 6` | `0` | `0.533` |
+| `Roof Wall South 2` | `9.46, -44.16, 6` | `0` | `0.533` |
 
-The east side has two short ones, with a gap between them, where 47 climbs onto the roof.
+The south side has two short ones, with a gap between them, where 47 climbs onto the roof.
 
 From up there, 47 can see the way that Super Targetman walks. The guards face other ways most of the time, except for the one on patrol, who looks in this direction now and then.
 
 ![agility_roof.jpg](/img/customcampaigns/agility_roof.jpg)
+
+## The steps and ledges of the town
+The ground of Modtown has different heights, and its steps look like 47 could get up there. So let's allow that. This is the guide for one side of the lowest step, in a new `Level Ledges` node in `Agility`:
+```json
+	"name": "Step 1 West",
+	"factory": "[modules:/zguideledge.class].pc_entitytype",
+	"blueprint": "[modules:/zguideledge.class].pc_entityblueprint",
+	"properties": {
+		"m_mTransform": {
+			"type": "SMatrix43",
+			"value": {
+				"rotation": {
+					"x": 0,
+					"y": 0,
+					"z": -90
+				},
+				"position": {
+					"x": 21.135,
+					"y": 15.5,
+					"z": 1
+				}
+			}
+		},
+		"m_vSize": {
+			"type": "SVector2",
+			"value": {
+				"x": 10.6,
+				"y": 1
+			}
+		},
+		"m_bCanMountBothSides": {
+			"type": "bool",
+			"value": false
+		},
+		"m_bMountableFromBottom": {
+			"type": "bool",
+			"value": true
+		},
+		"m_bMountableFromTop": {
+			"type": "bool",
+			"value": true
+		},
+		"m_bWalkable": {
+			"type": "bool",
+			"value": false
+		},
+		"m_bCanHang": {
+			"type": "bool",
+			"value": false
+		},
+		"m_bAllowDropDown": {
+			"type": "bool",
+			"value": false
+		},
+		"m_bAllowJumpToLedgeLeft": {
+			"type": "bool",
+			"value": false
+		},
+		"m_bAllowJumpToLedgeRight": {
+			"type": "bool",
+			"value": false
+		},
+		"m_bCanStandOnLedge": {
+			"type": "bool",
+			"value": false
+		},
+		"m_bMountDismountLeft": {
+			"type": "bool",
+			"value": false
+		},
+		"m_bMountDismountRight": {
+			"type": "bool",
+			"value": false
+		},
+		"m_bGrabNPCEnabled": {
+			"type": "bool",
+			"value": false
+		},
+		"m_bKickNPCEnabled": {
+			"type": "bool",
+			"value": false
+		},
+		"m_bIllegal": {
+			"type": "bool",
+			"value": false
+		},
+		"m_eidParent": {
+			"type": "SEntityTemplateReference",
+			"value": "fffffffffffffffe",
+			"postInit": true
+		}
+	}
+}
+```
+
+As with the roof, the guide is one meter deep, and its outer side is at the edge. The outer side is its positive `y`, so the `z` rotation is `-90` for an edge on the west side, `0` for the north, `90` for the east, and `180` for the south. These are the others:
+
+| Ledge | Position | `z` rotation | Width |
+|---|---|---|---|
+| `Step 1 North A` | `23.2, 20.865, 1` | `0` | `4` |
+| `Step 1 North B` | `33.2, 20.865, 1` | `0` | `9.2` |
+| `Step 2 North` | `29.5, 9.865, 2` | `0` | `16.4` |
+| `Step 2 West` | `21.135, 0, 2` | `-90` | `19.4` |
+| `Step 3 West` | `38.135, 0, 3` | `-90` | `19.4` |
+| `Step 4 West` | `47.135, 0, 4` | `-90` | `19.4` |
+
+Leave a gap in the guides where there is a slope or a stair, like the one between `Step 1 North A` and `Step 1 North B`. Otherwise, 47 gets a prompt where he can simply walk.
+
+![level_step.jpg](/img/customcampaigns/level_step.jpg)
+
+### Hanging from a ledge
+On the other sides, the town ends with a drop of three or four meters. That's too high to vault, but 47 can hang from the edge, move along it, and wait there until nobody is looking:
+```json
+	"name": "Ledge 4 East",
+	"factory": "[modules:/zguideledge.class].pc_entitytype",
+	"blueprint": "[modules:/zguideledge.class].pc_entityblueprint",
+	"properties": {
+		"m_mTransform": {
+			"type": "SMatrix43",
+			"value": {
+				"rotation": {
+					"x": 0,
+					"y": 0,
+					"z": 90
+				},
+				"position": {
+					"x": 66.865,
+					"y": 0,
+					"z": 4
+				}
+			}
+		},
+		"m_vSize": {
+			"type": "SVector2",
+			"value": {
+				"x": 19.4,
+				"y": 1
+			}
+		},
+		"m_bCanMountBothSides": {
+			"type": "bool",
+			"value": false
+		},
+		"m_bMountableFromBottom": {
+			"type": "bool",
+			"value": true
+		},
+		"m_bMountableFromTop": {
+			"type": "bool",
+			"value": true
+		},
+		"m_bWalkable": {
+			"type": "bool",
+			"value": false
+		},
+		"m_bCanHang": {
+			"type": "bool",
+			"value": true
+		},
+		"m_bAllowDropDown": {
+			"type": "bool",
+			"value": true
+		},
+		"m_bAllowJumpToLedgeLeft": {
+			"type": "bool",
+			"value": false
+		},
+		"m_bAllowJumpToLedgeRight": {
+			"type": "bool",
+			"value": false
+		},
+		"m_bCanStandOnLedge": {
+			"type": "bool",
+			"value": true
+		},
+		"m_bMountDismountLeft": {
+			"type": "bool",
+			"value": false
+		},
+		"m_bMountDismountRight": {
+			"type": "bool",
+			"value": false
+		},
+		"m_bGrabNPCEnabled": {
+			"type": "bool",
+			"value": false
+		},
+		"m_bKickNPCEnabled": {
+			"type": "bool",
+			"value": false
+		},
+		"m_bIllegal": {
+			"type": "bool",
+			"value": false
+		},
+		"m_bAnchorEnabled": {
+			"type": "bool",
+			"value": true
+		},
+		"m_eidParent": {
+			"type": "SEntityTemplateReference",
+			"value": "fffffffffffffffe",
+			"postInit": true
+		}
+	}
+}
+```
+
+| Ledge | Position | `z` rotation | Width |
+|---|---|---|---|
+| `Ledge 3 South` | `42.5, -9.865, 3` | `180` | `8.4` |
+| `Ledge 4 South` | `57, -9.865, 4` | `180` | `19.4` |
+
+These settings belong together. If one of them is missing, there is no prompt to climb down from the top:
+
+| Property | What it does |
+|---|---|
+| `m_bCanHang` | 47 can hang from it. |
+| `m_bCanStandOnLedge` | He can stand on it, and climb down from there. |
+| `m_bAllowDropDown` | He can let go, and land on the ground below. |
+| `m_bAnchorEnabled` | The game can use it as a place to start hanging from. |
+| `m_bMountableFromBottom`, `m_bMountableFromTop` | He can get onto it from below and from above. |
+
+![level_ledge.jpg](/img/customcampaigns/level_ledge.jpg)
+
+### The tower
+The tower is 19 meters high. It works like the bathroom: a pipe, a ledge next to it, and a low wall around the roof with a gap. Put them all in a `Tower` node in `Gameplay`.
+
+The pipe has 13 pieces of 1.5 meters, with the same template as before. They're at `38.34, -16`, and go from a height of `1` to `19`. This is the guide:
+```json
+	"name": "Tower Pipe Climb",
+	"factory": "[modules:/zguidedrainpipe.class].pc_entitytype",
+	"blueprint": "[modules:/zguidedrainpipe.class].pc_entityblueprint",
+	"properties": {
+		"m_mTransform": {
+			"type": "SMatrix43",
+			"value": {
+				"rotation": {
+					"x": 0,
+					"y": 0,
+					"z": 90
+				},
+				"position": {
+					"x": 38.34,
+					"y": -16,
+					"z": 0
+				}
+			}
+		},
+		"m_nNumSteps": {
+			"type": "int32",
+			"value": 34
+		},
+		"m_bBottomEnabled": {
+			"type": "bool",
+			"value": true
+		},
+		"m_bTopEnabled": {
+			"type": "bool",
+			"value": false
+		},
+		"m_bVisible": {
+			"type": "bool",
+			"value": true
+		},
+		"m_eidParent": {
+			"type": "SEntityTemplateReference",
+			"value": "fffffffffffffffe",
+			"postInit": true
+		}
+	}
+}
+```
+
+For a height of 19 meters, `m_nNumSteps` is `34`. And this is the ledge at the top:
+```json
+	"name": "Tower Ledge",
+	"factory": "[modules:/zguideledge.class].pc_entitytype",
+	"blueprint": "[modules:/zguideledge.class].pc_entityblueprint",
+	"properties": {
+		"m_mTransform": {
+			"type": "SMatrix43",
+			"value": {
+				"rotation": {
+					"x": 0,
+					"y": 0,
+					"z": 90
+				},
+				"position": {
+					"x": 37.865,
+					"y": -14.6,
+					"z": 19
+				}
+			}
+		},
+		"m_vSize": {
+			"type": "SVector2",
+			"value": {
+				"x": 2.2,
+				"y": 1
+			}
+		},
+		"m_bCanMountBothSides": {
+			"type": "bool",
+			"value": false
+		},
+		"m_bMountableFromBottom": {
+			"type": "bool",
+			"value": true
+		},
+		"m_bMountableFromTop": {
+			"type": "bool",
+			"value": true
+		},
+		"m_bWalkable": {
+			"type": "bool",
+			"value": false
+		},
+		"m_bCanHang": {
+			"type": "bool",
+			"value": true
+		},
+		"m_bAllowDropDown": {
+			"type": "bool",
+			"value": true
+		},
+		"m_bAllowJumpToLedgeLeft": {
+			"type": "bool",
+			"value": false
+		},
+		"m_bAllowJumpToLedgeRight": {
+			"type": "bool",
+			"value": false
+		},
+		"m_bCanStandOnLedge": {
+			"type": "bool",
+			"value": true
+		},
+		"m_bMountDismountLeft": {
+			"type": "bool",
+			"value": false
+		},
+		"m_bMountDismountRight": {
+			"type": "bool",
+			"value": false
+		},
+		"m_bGrabNPCEnabled": {
+			"type": "bool",
+			"value": false
+		},
+		"m_bKickNPCEnabled": {
+			"type": "bool",
+			"value": false
+		},
+		"m_bIllegal": {
+			"type": "bool",
+			"value": true
+		},
+		"m_bAnchorEnabled": {
+			"type": "bool",
+			"value": true
+		},
+		"m_eidParent": {
+			"type": "SEntityTemplateReference",
+			"value": "fffffffffffffffe",
+			"postInit": true
+		}
+	}
+}
+```
+
+![tower_pipe.jpg](/img/customcampaigns/tower_pipe.jpg)
+
+Put some barriers and cover planes around the edge of the roof, and there's a place for a sniper, with a view of the whole town. We'll use it on the [Starting Locations](starting_locations.md) page.
 
 ## If there's no prompt
 * Check the direction. Turn the guide by 90 or 180 degrees around the `z` axis.
