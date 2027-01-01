@@ -598,7 +598,7 @@ Press the save button, redeploy, relaunch, and start the mission. The two should
 
 ![npc_interactions_conversation.jpg](/img/customcampaigns/npc_interactions_conversation.jpg)
 
-> A drama always starts from the beginning. So after the conversation, the loop goes on with its first act, and not with the one that it was at. If your loop is long, only let the conversation start at the last act. The section about [any NPC playing a role](#letting-any-npc-play-a-role) shows how.
+> When a drama interrupts another one, the other one goes on with the act that it was at. So after the conversation, Super Targetman goes back to the act where he was, and does it again. That's fine for now, but it matters when a drama always interrupts the same act. The section about [any NPC playing a role](#letting-any-npc-play-a-role) has an example.
 
 ## Using a real conversation from the game
 The game has complete conversations, with every line and gesture in it, and each one is an entity of its own. In GlacierKit, search for `.sweetdialog` in the `Game content` tab with the dropdown set to `Templates`, or look for one in the scenario of a mission.
@@ -649,6 +649,58 @@ So far, each role was for one specific NPC. A role can also take whoever is at t
 }
 ```
 `m_aWaypoints` is a list of acts from other dramas, and the role goes to an NPC who is at one of them. In this example, the conversation can only start while Super Targetman is at the last act of his loop, so it never cuts the loop short. The game does this a lot, to make a conversation start at a natural moment, or to let any of the guards at a post answer.
+
+There is a catch, though. When the conversation starts, it interrupts Act 3, and the game still counts Super Targetman as standing there, no matter where he goes. So as soon as the cooldown is over, the conversation could start again, from anywhere, and he would never get back to the first two acts of his loop. To prevent that, only allow the conversation once he has really walked to Act 3.
+
+In the `Conversation` node, create an entity named `Conversation Ready`:
+```json
+	"name": "Conversation Ready",
+	"factory": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_basic.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_basic.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"m_bValue": {
+			"type": "bool",
+			"value": false
+		}
+	}
+}
+```
+And one named `Conversation Conditions`:
+```json
+	"name": "Conversation Conditions",
+	"factory": "[assembly:/_pro/design/actor/spsystem.template?/enableconditions.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/design/actor/spsystem.template?/enableconditions.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"m_aValues": {
+			"type": "TArray<SEntityTemplateReference>",
+			"value": ["[ID OF Conversation Ready]"],
+			"postInit": true
+		}
+	}
+}
+```
+Then:
+1. Add this to the `properties` of the `Conversation` node:
+```json
+"m_aStartConditions": {
+	"type": "TArray<SEntityTemplateReference>",
+	"value": ["[ID OF Conversation Conditions]"],
+	"postInit": true
+}
+```
+2. Add this to the `events` of the `Loop Act 3` node:
+```json
+"OnReached": {
+	"SetTrue": ["[ID OF Conversation Ready]"]
+}
+```
+3. In the `Conversation Proxy` node, add `[ID OF Conversation Ready]` to the `SetFalse` list of its `OnDone` event, so that it has to become true again for the next conversation.
+4. In the same `OnDone` event, start the first act of the loop:
+```json
+"Start": ["[ID OF Loop Act 1]"]
+```
+
+The last one is important. An interrupted drama goes on with the act that it was at, which is always Act 3 here. Without it, he would return to Act 3, have the same conversation again, and never see the rest of his loop.
 
 ## Searching for a missing NPC
 What if Super Targetman suddenly isn't there anymore? Super Sidekick should notice, and go to all the places where Super Targetman usually is, to look for him.
