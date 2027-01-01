@@ -15,7 +15,7 @@ Open the `hitman_campaign_demo.repository.json` file, click on the `New item` bu
 {
 	"CharacterSetIndex": 0.0,
 	"Description": "Super Sidekick",
-	"Description_LOC": "actor_description",
+	"Description_LOC": "NPC_SUPER_SIDEKICK_DESC",
 	"Image": "images/campaign_demo/modtown/super_sidekick.jpg",
 	"Name": "Super Sidekick",
 	"Outfit": "[SUPER SIDEKICK'S OUTFIT'S REPOSITORY ENTRY UUID]",
@@ -23,7 +23,14 @@ Open the `hitman_campaign_demo.repository.json` file, click on the `New item` bu
 	"Tile": "images/campaign_demo/modtown/super_sidekick.jpg"
 }
 ```
-Then add another new item, for his outfit:
+His intel goes under the `data > localisation` section of the `manifest.json` file:
+```json
+"NPC_SUPER_SIDEKICK_DESC": {
+	"english": "Super Sidekick works for Super Targetman, and meets with him in Modtown. The sidekick's outfit makes a good disguise."
+}
+```
+
+In the repository file, add another new item, for his outfit:
 ```json
 {
 	"CommonName": "Outfit Super Sidekick",

@@ -55,7 +55,7 @@ Now let's create our NPC repository entry. Click the `New item` button and set t
 {
 	"CharacterSetIndex": 0.0,
 	"Description": "Target McTargetface",
-	"Description_LOC": "actor_description",
+	"Description_LOC": "NPC_TARGET_MCTARGETFACE_DESC",
 	"Image": "images/campaign_demo/bank/target_mc_targetface.jpg",
 	"Name": "Target McTargetface",
 	"Outfit": "[NEW TARGET'S OUTFIT UUID]",
@@ -63,6 +63,8 @@ Now let's create our NPC repository entry. Click the `New item` button and set t
 	"Tile": "images/campaign_demo/bank/target_mc_targetface.jpg"
 }
 ```
+
+`Description_LOC` is the intel about the target, which the player can read in the mission menu and in the notebook. It's the name of the text that we've just added to the `manifest.json` file, so write down there what a player should know: who this is, what they do, and where they go.
 
 Copy the id of the new outfit repository entry from under the `Editor` header text and paste it into the `Outfit` field of the new NPC entry.
 

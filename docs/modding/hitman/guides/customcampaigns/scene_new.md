@@ -32,7 +32,7 @@ Let's open the `manifest.json` file and add some new entries to the end of the `
       "UI_STARTING_LOCATION_MODTOWN_OUTSIDE_DEFAULT_NAME": { "english": "Outside" },
       "UI_STARTING_LOCATION_MODTOWN_OUTSIDE_DESC": { "english": "47 has made his way outside in Modtown." },
       "NPC_SUPER_TARGETMAN_NAME": { "english": "Super Targetman" },
-      "NPC_SUPER_TARGETMAN_DESC": { "english": "Super Targetman is the villian of Modlandia." }
+      "NPC_SUPER_TARGETMAN_DESC": { "english": "Super Targetman is the villain of Modlandia." }
 ```
 
 ## Updating the repository file
@@ -75,7 +75,7 @@ Click on the `New item` button again. In the new item, replace the contents with
 {
 	"CharacterSetIndex": 0.0,
 	"Description": "Super Targetman",
-	"Description_LOC": "actor_description",
+	"Description_LOC": "NPC_SUPER_TARGETMAN_DESC",
 	"Image": "images/campaign_demo/modtown/super_targetman.jpg",
 	"Name": "Super Targetman",
 	"Outfit": "[NEW OUTFIT REPOSITORY ENTRY UUID]",
@@ -84,6 +84,8 @@ Click on the `New item` button again. In the new item, replace the contents with
 }
 ```
 Replace `[NEW OUTFIT REPOSITORY ENTRY UUID]` with the UUID of the new outfit repository entry.
+
+`NPC_SUPER_TARGETMAN_DESC` is his intel, which we've just added to the `manifest.json` file. He doesn't do much yet, but he will later on, so add to that text whenever he gets a new habit that helps the player.
 
 We will need to add a new image: `images/campaign_demo/modtown/super_targetman.jpg`, which should have a resolution of 693 x 517.
 
