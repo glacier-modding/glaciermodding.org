@@ -1,5 +1,5 @@
 ---
-sidebar_position: 33
+sidebar_position: 37
 description: More places to start and to leave, and a stash for equipment
 ---
 
@@ -8,9 +8,9 @@ description: More places to start and to leave, and a stash for equipment
 So far, 47 always starts in the same place, and leaves in the same way. For this tutorial, we will add:
 
 * A starting location in the house, where 47 is already dressed as a member of the staff.
-* A starting location in a back alley.
+* A starting location in a back alley, and three more.
 * An exit that needs a key.
-* A stash, where 47 finds the equipment that he chose before the mission.
+* Two stashes, where 47 finds the equipment that he chose before the mission. One of them has room for a rifle.
 
 ## A new starting location
 We made our first one on the [Creating a New Mission](scene_new.md) page. Each starting location has to be in five places:
@@ -240,6 +240,57 @@ It works in the same way with the other templates. A guard could start on a chai
 The second one works in the same way. The entity is named `Back Alley`, its position is `33, -55, 0`, its `z` rotation is `180`, and its `Equip` list is empty.
 
 ![modtown_starting_locations.jpg](/img/customcampaigns/modtown_starting_locations.jpg)
+
+### Three more
+The others are made of the same parts, each with its own UUID and texts:
+
+| Entity | Position | `z` rotation | `Equip` |
+|---|---|---|---|
+| `At the DJ Booth` | `-6.87, 24.2, 0` | `-90` | `TOKEN_OUTFIT_FOX_WORKER_DJ` |
+| `On the Tower` | `29.5, -20, 19` | `180` |  |
+| `In the Guardhouse` | `51.8, -32, 0` | `180` | `TOKEN_OUTFIT_MODTOWN_GUARD` |
+
+**At the DJ Booth** starts like `Inside the House`, with an `OnSpawn` that puts 47 to work:
+```json
+"events": {
+	"OnSpawn": {
+		"EnterSafeZoneNoAnim": ["[ID OF DJ Booth]"]
+	}
+}
+```
+
+The booth is from the [DJ Booth](dj_booth.md) page. The DJ there has two dramas: he plays, unless 47 is dressed as the DJ. Then he steps aside, and watches. So nothing else is needed for this.
+
+**On the Tower** is on the roof of the tower from the [Agility](agility.md) page. 47 can only leave it by the pipe, so check that it works first.
+
+![starting_tower.jpg](/img/customcampaigns/starting_tower.jpg)
+
+**In the Guardhouse** needs a disguise that isn't in the game's list of unlockables, so we add one of our own. `RepositoryId` is the outfit of the guards:
+```json
+"TOKEN_OUTFIT_MODTOWN_GUARD": {
+	"Guid": "204d2d8e-fdaa-46eb-a85f-67a651a109f1",
+	"Type": "disguise",
+	"Subtype": "disguise",
+	"RMTPrice": -1,
+	"GamePrice": -1,
+	"IsPurchasable": false,
+	"IsPublished": true,
+	"IsDroppable": false,
+	"Capabilities": [],
+	"Qualities": {},
+	"Properties": {
+		"Quality": 1,
+		"Rarity": "common",
+		"LoadoutSlot": "disguise",
+		"RepositoryId": "f0a52fef-608a-4fa8-9fd6-bd5c15506188",
+		"OrderIndex": 600
+	},
+	"Rarity": "common"
+},
+```
+
+![starting_guardhouse.jpg](/img/customcampaigns/starting_guardhouse.jpg)
+
 
 ## An exit that needs a key
 Our exit is open as soon as the objectives are done. This one also needs a key: a motorcycle.
@@ -529,8 +580,6 @@ This template is for small items, and it is only the item itself, so it needs so
 }
 ```
 
-For a rifle, use the `setpiece_agencypickup_briefcase.entitytemplate` template instead, which is a briefcase.
-
 It needs a repository entry:
 ```json
 {
@@ -590,8 +639,81 @@ Save the picture as `blobs/images/campaign_demo/modtown/stash.jpg`.
 
 ![stash.jpg](/img/customcampaigns/stash.jpg)
 
+### A large stash
+That one is only for small items. For a sniper rifle, there is another template: `setpiece_agencypickup_briefcase`, which is a big case. We'll put one on the tower. In the `Agency Pickups` node, create an entity named `Tower Stash`:
+```json
+	"name": "Tower Stash",
+	"factory": "[assembly:/_pro/design/setpieces/setpieces_agencypickups.template?/setpiece_agencypickup_briefcase.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/design/setpieces/setpieces_agencypickups.template?/setpiece_agencypickup_briefcase.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"m_mTransform": {
+			"type": "SMatrix43",
+			"value": {
+				"rotation": {
+					"x": 0,
+					"y": 0,
+					"z": 0
+				},
+				"position": {
+					"x": 27.5,
+					"y": -25,
+					"z": 19
+				}
+			}
+		},
+		"m_sId": {
+			"type": "ZGuid",
+			"value": "[UUID OF THE STASH]"
+		},
+		"m_eRoomBehaviour": {
+			"type": "ZSpatialEntity.ERoomBehaviour",
+			"value": "ROOM_DYNAMIC"
+		},
+		"m_eidParent": {
+			"type": "SEntityTemplateReference",
+			"value": "fffffffffffffffe",
+			"postInit": true
+		}
+	}
+}
+```
+
+It stands on the floor, and has its own prompt, so it needs neither a table nor an interaction place.
+
+It needs a repository entry and texts, like the first one. What makes it a large one is the `Subtype` of the unlockable:
+```json
+"AGENCYPICKUP_MODTOWN_TOWER": {
+	"Guid": "[NEW UUID]",
+	"Type": "agencypickup",
+	"Subtype": "large",
+	"RMTPrice": -1,
+	"GamePrice": -1,
+	"IsPurchasable": false,
+	"IsPublished": true,
+	"IsDroppable": false,
+	"Capabilities": [],
+	"Qualities": {},
+	"Properties": {
+		"Location": "LOCATION_PARENT_MODLANDIA",
+		"RepositoryId": "[UUID OF THE STASH]",
+		"UnlockOrder": 8
+	}
+},
+```
+
+And in the planning contract, `AllowLargerItems` and `AllowOutfits` are `true`:
+```json
+{
+	"id": "[UUID OF THE STASH]",
+	"WorldTransform": "0, 0, 0, 0, 0, 0, 0, 0, 1, 27.5, -25, 19",
+	"AllowOutfits": true,
+	"AllowLargerItems": true,
+	"UnlockedByDefault": false
+}
+```
+
 ## Testing
-Redeploy, and start the mission from the menu. The planning screen should let you choose between three starting locations, and have a place for a smuggled item.
+Redeploy, and start the mission from the menu. The planning screen should let you choose between six starting locations, and have two places for smuggled items.
 
 * If a starting location isn't in the list, check that its UUID is the same in all five places.
 * If 47 doesn't have the right clothes on, check the name in `Equip`. It has to be an unlockable of the game, or one of our own.

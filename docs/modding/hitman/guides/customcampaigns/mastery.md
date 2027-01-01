@@ -1,11 +1,11 @@
 ---
-sidebar_position: 39
+sidebar_position: 44
 description: Mastery levels, and rewards to unlock
 ---
 
 # Mastery
 
-Every location of the game has mastery levels, which unlock starting locations, stashes and equipment. For this tutorial, we will give Modtown five levels, with a reward for each one after the first:
+Every location of the game has mastery levels, which unlock starting locations, stashes and equipment. For this tutorial, we will give Modtown nine levels, with a reward for each one after the first:
 
 | Level | Reward |
 |---|---|
@@ -13,8 +13,12 @@ Every location of the game has mastery levels, which unlock starting locations, 
 | 3 | Stash: Behind the Reception |
 | 4 | Starting location: Back Alley |
 | 5 | Super Sidekick's suit |
+| 6 | Starting location: DJ Booth |
+| 7 | Starting location: On the Tower |
+| 8 | Large stash: On the Tower |
+| 9 | Starting location: In the Guardhouse |
 
-Each level takes 4,500 XP. The [challenges](challenges.md) give 52,000 altogether, so there's no need to do all of them.
+Each level takes 4,500 XP. The [challenges](challenges.md) give 60,000 altogether, so there's no need to do all of them.
 
 Like challenges, mastery comes from the server, so this only works with Peacock.
 
@@ -26,7 +30,7 @@ In the plugin, below the challenges, add this:
 	controller.masteryService.registerMasteryData({
 		LocationId: "LOCATION_PARENT_MODLANDIA",
 		GameVersions: ["h3"],
-		MaxLevel: 5,
+		MaxLevel: 9,
 		XpPerLevel: 4500,
 		HideProgression: false,
 		Drops: [
@@ -45,6 +49,22 @@ In the plugin, below the challenges, add this:
 			{
 				Id: "TOKEN_OUTFIT_HERO_SUPER_SIDEKICK",
 				Level: 5
+			},
+			{
+				Id: "STARTING_LOCATION_MODTOWN_DJ",
+				Level: 6
+			},
+			{
+				Id: "STARTING_LOCATION_MODTOWN_TOWER",
+				Level: 7
+			},
+			{
+				Id: "AGENCYPICKUP_MODTOWN_TOWER",
+				Level: 8
+			},
+			{
+				Id: "STARTING_LOCATION_MODTOWN_GUARDHOUSE",
+				Level: 9
 			}
 		]
 	})
@@ -63,7 +83,7 @@ Our location also needs the starting progression from the [Creating a Peacock Pl
 > An unlockable that isn't in any `Drops` list is available from the start.
 
 ## A suit as a reward
-The starting locations and the stash are unlockables already, from the [Starting Locations](starting_locations.md) page. The suit is new. We'll take the outfit that we made for Super Sidekick, and make a version for 47.
+The starting locations and the stashes are unlockables already, from the [Starting Locations](starting_locations.md) page. The suit is new. We'll take the outfit that we made for Super Sidekick, and make a version for 47.
 
 That takes three files:
 
@@ -73,7 +93,7 @@ That takes three files:
 | [outfit_agent47_super_sidekick_v0.entity.json](/files/customcampaigns/outfit_agent47_super_sidekick_v0.entity.json) | The outfit. It's Super Sidekick's, but with 47's head. |
 | [globaldata_super_sidekick_suit.entity.patch.json](/files/customcampaigns/globaldata_super_sidekick_suit.entity.patch.json) | A patch for `globaldata.brick`, which is where the game keeps all of 47's suits. |
 
-Download them, and save them in the `modland/Outfits` folder. If you used other names for Super Sidekick's outfit, change the paths in the outfit file.
+Download them, and save them in the `modland/Outfits` folder. You already have the second one, if you made the disguise on the [Enforcers](enforcers.md) page. If you used other names for Super Sidekick's outfit, change the paths in the outfit file.
 
 > The charset has to be referenced as `.pc_entitytemplate`, and not as `.pc_entitytype`. Otherwise, the game crashes.
 
@@ -165,7 +185,10 @@ That's it for this guide! After following this guide, you should now be able to:
 12. Let 47 climb, take cover, and hide in plain sight
 13. Add starting locations, exits and stashes
 14. Play an intro when the mission starts
-15. Bring the mission online with Peacock, with challenges and mastery
+15. Make a party with a DJ, lights and dancers
+16. Play music that fits what's happening
+17. Set up traps
+18. Bring the mission online with Peacock, with challenges and mastery
 
 
 Good luck and have fun creating custom campaigns!
