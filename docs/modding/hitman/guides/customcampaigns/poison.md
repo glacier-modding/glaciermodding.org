@@ -352,6 +352,11 @@ In the `Setpieces` node, create an entity named `Poison Trap`:
 			"type": "ZGuid",
 			"value": "368d2b8c-9790-4b04-8122-28dc22c54967"
 		},
+		"m_aConditions": {
+			"type": "TArray<SEntityTemplateReference>",
+			"value": ["[ID OF Lunch Is Not Poisoned Yet]"],
+			"postInit": true
+		},
 		"m_eidParent": {
 			"type": "SEntityTemplateReference",
 			"value": "[ID OF Lunch Act]",
@@ -359,9 +364,12 @@ In the `Setpieces` node, create an entity named `Poison Trap`:
 		}
 	},
 	"subsets": {
-		"AudioEmitters": [
-			"fffffffffffffffe"
-		]
+		"AudioEmitters": ["fffffffffffffffe"]
+	},
+	"events": {
+		"HasBeenPoisoned": {
+			"SetFalse": ["[ID OF Lunch Is Not Poisoned Yet]"]
+		}
 	}
 }
 ```
@@ -374,7 +382,21 @@ The act is its `m_eidParent`, so it's right in front of him, on the plate. It gi
 | Lethal | He dies. The guards treat the body as an accident. |
 | Sedative | He falls asleep. |
 
-To set off something of your own when the food is poisoned, look at the output pins of the template in GlacierKit.
+Once Super Targetman has eaten, the trap is clean again, and the prompt would come back. Poisoning him once is enough, so we turn it off. `m_aConditions` is a list of values that all have to be `true` for the prompt to show. Next to the trap, create `Lunch Is Not Poisoned Yet`:
+```json
+	"name": "Lunch Is Not Poisoned Yet",
+	"factory": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_basic.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_basic.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"m_bValue": {
+			"type": "bool",
+			"value": true
+		}
+	}
+}
+```
+
+The `HasBeenPoisoned` pin of the trap sets it to `false`. To set off something else when the food is poisoned, connect it to the same pin.
 
 ### Rat poison
 The lethal poison is in the locker. For the other kind, we'll put a can of rat poison on the ground next to the [cleaning cart](hide_in_plain_sight.md), where the staff would keep it. In the `Gameplay > Items > Keys and Keycards` node, create an entity named `Rat Poison Key`:
@@ -434,7 +456,7 @@ Make a new NAVP and AIRG. Redeploy, and start the mission. Get the rat poison ne
 
 ![poison_food.jpg](/img/customcampaigns/poison_food.jpg)
 
-After the first bites, he should hold his stomach, and go to the bathroom. If he throws up on the spot instead, he can't get to the toilet. Check the NAVP, and that the door of the bathroom isn't locked.
+After the first bites, he should hold his stomach, and go to the bathroom. The prompt shouldn't come back, even if 47 finds more poison. If he throws up on the spot instead, he can't get to the toilet. Check the NAVP, and that the door of the bathroom isn't locked.
 
 To compare your files with a working example, look at [scenario_modtown.entity.json](https://github.com/dbierek/HitmanCampaignDemo/blob/main/modland/scenario_modtown.entity.json) in the Hitman Campaign Demo mod.
 

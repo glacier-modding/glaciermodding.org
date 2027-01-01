@@ -51,7 +51,7 @@ And put something on them. The tops are at a height of `0.99`:
 
 | Entity | Position | Template |
 |---|---|---|
-| `Drinks Tray 1` | `-1.2, 16.2, 0.99` | `food_props_b: tray_drinks_a_00` |
+| `Drinks Tray 1` | `-1.2, 16.36, 0.99` | `food_props_b: tray_drinks_a_00` |
 | `Drinks Tray 2` | `-2.4, 30, 0.99` | `food_props_b: tray_drinks_b_00` |
 | `Wine Bottle 1` | `1.45, 16.3, 0.99` | `food_props_a: wine_bottle_a_00` |
 | `Wine Glass 1` | `0.95, 16.35, 0.99` | `kitchen_utensils_a: glass_wine_a_00` |
@@ -794,7 +794,7 @@ This is a glass that an NPC can take, and not a prop. And in the `Super Targetma
 To add the stop to his loop, change the `OnActTimeout` of `Loop Act 1`, so that it starts `Whiskey Act` instead of `Loop Act 2`.
 
 ### The poison
-On the [last page](poison.md), anyone could poison the food. This time, 47 needs the right clothes. In the `Setpieces` node, create `Whiskey Poison Trap`:
+On the [last page](poison.md), anyone could poison the food. This time, 47 has to be dressed as a server. In the `Setpieces` node, create `Whiskey Poison Trap`:
 ```json
 	"name": "Whiskey Poison Trap",
 	"factory": "[assembly:/_pro/design/setpieces/setpieces_traps.template?/setpiece_trap_poison_100cm.entitytemplate].pc_entitytype",
@@ -823,6 +823,11 @@ On the [last page](poison.md), anyone could poison the food. This time, 47 needs
 			"type": "bool",
 			"value": true
 		},
+		"m_aConditions": {
+			"type": "TArray<SEntityTemplateReference>",
+			"value": ["[ID OF 47 Is Dressed as a Server]", "[ID OF Whiskey Is Not Poisoned Yet]"],
+			"postInit": true
+		},
 		"m_eidParent": {
 			"type": "SEntityTemplateReference",
 			"value": "[ID OF Whiskey Act]",
@@ -830,14 +835,50 @@ On the [last page](poison.md), anyone could poison the food. This time, 47 needs
 		}
 	},
 	"subsets": {
-		"AudioEmitters": [
-			"fffffffffffffffe"
-		]
+		"AudioEmitters": ["fffffffffffffffe"]
+	},
+	"events": {
+		"HasBeenPoisoned": {
+			"SetFalse": ["[ID OF Whiskey Is Not Poisoned Yet]"]
+		}
 	}
 }
 ```
 
-And in the `AI > Professions` node, the profession of the server:
+As with the lunch, it can only be poisoned once. Next to it, create `Whiskey Is Not Poisoned Yet`:
+```json
+	"name": "Whiskey Is Not Poisoned Yet",
+	"factory": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_basic.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_basic.entitytemplate].pc_entityblueprint",
+	"properties": {
+		"m_bValue": {
+			"type": "bool",
+			"value": true
+		}
+	}
+}
+```
+
+And `47 Is Dressed as a Server`, which is `true` as long as 47 wears the clothes of someone with that profession:
+```json
+	"name": "47 Is Dressed as a Server",
+	"factory": "[modules:/zherokeywordcondition.class].pc_entitytype",
+	"blueprint": "[modules:/zherokeywordcondition.class].pc_entityblueprint",
+	"properties": {
+		"m_rRequirements": {
+			"type": "SEntityTemplateReference",
+			"value": "[ID OF Server Profession]",
+			"postInit": true
+		},
+		"m_bShouldSubscribeItemEvents": {
+			"type": "bool",
+			"value": false
+		}
+	}
+}
+```
+
+In the `AI > Professions` node, create the profession of the server:
 ```json
 	"name": "Server Profession",
 	"factory": "[assembly:/_pro/design/actor/profession.template?/prof_elegant_waiter.entitytemplate].pc_entitytype",
@@ -850,6 +891,11 @@ And in the `AI > Professions` node, the profession of the server:
 					"ref": "[ID OF Whiskey Poison Trap]",
 					"externalScene": null,
 					"exposedEntity": "LegalKeywords"
+				},
+				{
+					"ref": "[ID OF Poison Trap]",
+					"externalScene": null,
+					"exposedEntity": "LegalKeywords"
 				}
 			],
 			"postInit": true
@@ -858,13 +904,61 @@ And in the `AI > Professions` node, the profession of the server:
 }
 ```
 
-With `m_bActionHasValidDisguise`, pouring the poison is suspicious, except for those who are in the `LegalKeywords` of the trap. The profession connects itself to that, with `m_aHolders`.
+Nobody but a server gets near someone's food without being noticed, so the same goes for the lunch. Add these to the `properties` of the `Poison Trap` from the last page:
+```json
+"m_bActionHasValidDisguise": {
+	"type": "bool",
+	"value": true
+},
+"m_aConditions": {
+	"type": "TArray<SEntityTemplateReference>",
+	"value": ["[ID OF 47 Is Dressed as a Server]", "[ID OF Lunch Is Not Poisoned Yet]"],
+	"postInit": true
+}
+```
+
+There are two parts to it:
+
+| Property | What it does |
+|---|---|
+| `m_aConditions` | Whether there's a prompt at all. In his suit, or dressed as the staff, 47 doesn't get one. |
+| `m_bActionHasValidDisguise` | Pouring the poison is suspicious, except for those who are in the `LegalKeywords` of the trap. The profession connects itself to that, with `m_aHolders`. |
 
 ![drinks_poison.jpg](/img/customcampaigns/drinks_poison.jpg)
 
-## Testing
-The tables are in the way, so make a new NAVP and AIRG. Redeploy, and start the mission. The server should go from one stop to the next without spilling anything. Get the clothes, and the rat poison from the cleaning cart, and wait for Super Targetman after you've mixed his drink.
+## A server on a break
+The first server never leaves the party, so it's hard to get the clothes without being seen. A second one will take breaks in the locker room of the reception, where it's quiet.
 
+Make a copy of the `Server` entity, name it `Locker Room Server`, and change these properties:
+
+| Property | Value |
+|---|---|
+| Position | `6.5, 19.6, 0` |
+| `z` rotation | `135` |
+| `RepositoryId` | `babac020-e545-4473-817c-3212c3f516b7` |
+| `m_sActorName` | `Oliverios Nunez` |
+| `m_nOutfitVariation` | `1` |
+
+`RepositoryId` is another waiter of the game. The variation gives him another face.
+
+This one has no tray, so the path is a normal one, like those on the [Civilians](civilians.md) page. In the `Dramas` node, create `Locker Room Server Path`, with a role, a proxy, and these acts from `mr.template`. Each `OnActTimeout` starts the next one, and the last one starts the first:
+
+| Entity | Act | Position | `z` rotation | `m_fActTimeout` |
+|---|---|---|---|---|
+| `Locker Room Server Act 1` | `act_mr_stand_armscrossed` | `6.5, 19.6, 0` | `135` | `15` |
+| `Locker Room Server Act 2` | `act_mr_stand_neutral` | `14.8, 27, 0` | `180` | `8` |
+| `Locker Room Server Act 3` | `act_mr_stand_phone_text` | `12.4, 27.4, 0` | `-90` | `25` |
+
+The second stop is in front of the lockers, and the third one is next to them.
+
+To follow him in those clothes, 47 has to get past the guard at the door. Add the `Server Profession` to both the `m_aDisguisesAllowed` and the `m_aDisguisesFriskExempt` list of the `Frisk Zone at the Reception`, as we did with the `DJ Profession` on the [DJ Booth](dj_booth.md) page.
+
+![drinks_locker_room.jpg](/img/customcampaigns/drinks_locker_room.jpg)
+
+## Testing
+The tables are in the way, so make a new NAVP and AIRG. Redeploy, and start the mission. The server should go from one stop to the next without spilling anything, and the other one should go to the locker room and back. Get the clothes, and the rat poison from the cleaning cart, and wait for Super Targetman after you've mixed his drink.
+
+* **There is no prompt to poison the drink.** 47 has to wear the clothes of the server, and have some poison. If he does, check `m_rRequirements` of `47 Is Dressed as a Server`.
 * **The server stands still.** The first act has to be a normal one, such as `act_mr_stand_neutral`.
 * **The tray hangs at an angle.** Check the `CarryAnimSetType` of the item, and that `OnItemGrabbed` is connected.
 * **The server doesn't have the item.** Check that the item is inside of the box when the mission starts.
