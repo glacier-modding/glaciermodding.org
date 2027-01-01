@@ -357,7 +357,7 @@
 				},
 				"m_bEnabled": {
 					"type": "bool",
-					"value": true
+					"value": false
 				},
 				"m_eidParent": {
 					"type": "SEntityTemplateReference",

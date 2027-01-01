@@ -62,6 +62,14 @@ This is one of the patches:
 
 `m_rParentArea` has to be the `AIAreaWorldEntity` of the scene. Without it, the grass looks the same, but doesn't hide anyone.
 
+NPCs hear a coin that lands in the grass or the pond, but they only go and look if the way there isn't too long for them. The game's tiles and bushes have a `PFObstacle`, which makes the ground below them count as a much longer way, so a guard would turn around, and then go back to his post. That's why it's turned off here, with `m_bEnabled` in `tall_grass.entity.json`, and with this property on each `Meadow Ground`:
+```json
+		"PFObstacle_Enabled": {
+			"type": "bool",
+			"value": false
+		},
+```
+
 > Leave the tile below the water out, or the ground sticks out of it. The water is only a surface: 47 can walk through the pond, and it doesn't hide him.
 
 ![tall_grass.jpg](/img/customcampaigns/tall_grass.jpg)
@@ -144,7 +152,7 @@ It needs a box for the water, which ends a little above the surface:
 It doesn't matter how someone gets there: 47 can knock them out in the pond, or drag them in from somewhere else. Everyone who is awake can still walk through it. The game counts it as an accident.
 
 ## Testing
-The grass isn't in anyone's way, so NPCs walk through it. But the ground is new, so make a new NAVP and AIRG. Redeploy, and start the mission. Walk into the grass, and crouch. `Concealed` should appear in the corner of the screen, and go away when 47 stands up.
+The grass isn't in anyone's way, so NPCs walk through it. But the ground is new, so make a new NAVP and AIRG. Redeploy, and start the mission. Walk into the grass, and crouch. `Concealed` should appear in the corner of the screen, and go away when 47 stands up. Then throw a coin into the grass near a guard. He should walk in to look for it.
 
 ![tall_grass_hidden.jpg](/img/customcampaigns/tall_grass_hidden.jpg)
 
