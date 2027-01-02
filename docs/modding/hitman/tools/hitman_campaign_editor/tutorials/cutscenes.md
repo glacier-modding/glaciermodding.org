@@ -35,7 +35,12 @@ Pick another language at the top right to translate them.
 | Where | How |
 |---|---|
 | Between the missions of a campaign | In *Campaigns*, click *Add a cutscene*, and choose it. |
-| As the briefing of a mission | Open the mission, go to *Play*, and choose it for *Briefing video*. |
+| As the briefing of a mission | Open the mission, and click *Add a briefing video* below the briefing. |
+
+Both also let you add a new video right there. For a briefing, choose *A video from my computer…*. *Edit the subtitles* then
+takes you to its subtitles.
+
+![A mission with a briefing video](/img/hitman_campaign_editor/briefing_video.jpg)
 
 The cutscenes of the game work here too. To see them, click *From the game* on the *Cutscenes* page, and click on one to play
 it.
