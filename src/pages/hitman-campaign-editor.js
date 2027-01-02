@@ -30,7 +30,7 @@ export default function HitmanCampaignEditor() {
                     </p>
                     <p className="hero__subtitle">
                         Hitman Campaign Editor shows the campaigns, missions, destinations, challenges and mastery of a
-                        mod like the game's menus do, and lets you edit them there. It writes the changes to all the
+                        mod like the game's menus do, and lets you edit them there, along with cutscenes, dialogue and music. It writes the changes to all the
                         files that need them, including the Peacock plugin.
                     </p>
                     <div className="dropdown dropdown--hoverable">

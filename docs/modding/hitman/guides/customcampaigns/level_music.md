@@ -70,6 +70,17 @@ In the `scenario_modtown.entity.json` file, right-click on the `Scenario_Modtown
 
 To use the music of another mission, search for `play_composition` in the `Game content` tab of GlacierKit.
 
+### Using your own music
+Instead of the music of the game, you can use a file of your own. It doesn't react to what happens, and plays the same from the start of the mission to its end.
+
+1. In Hitman Campaign Editor, go to `Media`, then `Music`, and click `Add music`. Choose your file, and click `Save`.
+2. Click on the ID next to `Start` to copy it.
+3. In GlacierKit, replace the ID of `Composition_PlayEvent` with it.
+
+![editor_music.jpg](/img/customcampaigns/editor_music.jpg)
+
+`ProceduralMoment_PlayEvent` still belongs to the music of Sapienza, so you may hear pieces of it in special moments. The [Music](/docs/modding/hitman/tools/hitman_campaign_editor/tutorials/music) tutorial has more about the formats that you can use.
+
 ### The exits
 Create a box for each exit in the `Level Music Collector` node:
 

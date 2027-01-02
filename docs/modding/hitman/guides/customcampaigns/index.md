@@ -45,5 +45,7 @@ You can switch between the two whenever you like, as the editor opens the same f
 * The editor picks the names of new files, text keys and images by itself, and generates the UUIDs. So they may be different from the ones in this guide. When a later page needs one of them, use the one from your own files.
 * Save your files in GlacierKit before you save in the Campaign Editor, and the other way around. If a file has changed in the meantime, the Campaign Editor asks before it overwrites it.
 
+The editor can do more than this guide needs, such as cutscenes, dialogue, and options for players. The [Tutorials and Guides](/docs/modding/hitman/tools/hitman_campaign_editor/tutorials) of the editor show how.
+
 ## Next Steps
 Let's get modding!
