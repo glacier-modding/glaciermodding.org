@@ -1,0 +1,103 @@
+{
+	"factory": "[assembly:/_pro/characters/templates/hitman_campaign_demo/charset_agent47_super_sidekick.entitytemplate].pc_entitytemplate",
+	"blueprint": "[assembly:/_pro/characters/templates/hitman_campaign_demo/charset_agent47_super_sidekick.entitytemplate].pc_entityblueprint",
+	"subType": "template",
+	"rootEntity": "cafee87f0e36bb5f",
+	"subEntities": {
+		"cafee6605578042a": {
+			"parent": "cafe914ffefc9c98",
+			"name": "Var0",
+			"factory": "[modules:/zoutfitvariation.class].pc_entitytype",
+			"blueprint": "[modules:/zoutfitvariation.class].pc_entityblueprint"
+		},
+		"cafe914ffefc9c98": {
+			"parent": "cafee87f0e36bb5f",
+			"name": "Nude",
+			"factory": "[modules:/zcharsetcharactertype.class].pc_entitytype",
+			"blueprint": "[modules:/zcharsetcharactertype.class].pc_entityblueprint",
+			"properties": {
+				"m_aVariations": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": [
+						"cafee6605578042a"
+					]
+				}
+			}
+		},
+		"cafec7453910ea02": {
+			"parent": "cafe252d8fc48551",
+			"name": "0",
+			"factory": "[modules:/zoutfitvariation.class].pc_entitytype",
+			"blueprint": "[modules:/zoutfitvariation.class].pc_entityblueprint"
+		},
+		"cafee87f0e36bb5f": {
+			"parent": null,
+			"name": "CHARSET_Agent47_Super_Sidekick",
+			"factory": "[assembly:/_pro/characters/templates/_sourcefiles/outfit.template?/charset_base.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/characters/templates/_sourcefiles/outfit.template?/charset_base.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_aCharacters": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": [
+						"cafe252d8fc48551",
+						"cafe914ffefc9c98",
+						"cafee2a6b413cb43"
+					],
+					"postInit": true
+				}
+			}
+		},
+		"cafe394a0914eb7d": {
+			"parent": "cafee2a6b413cb43",
+			"name": "Var0",
+			"factory": "[modules:/zoutfitvariation.class].pc_entitytype",
+			"blueprint": "[modules:/zoutfitvariation.class].pc_entityblueprint",
+			"properties": {
+				"m_Outfit": {
+					"type": "ZRuntimeResourceID",
+					"value": {
+						"id": "[assembly:/_pro/characters/templates/hitman_campaign_demo/outfit_agent47_super_sidekick_heroa_v0.entitytemplate].pc_entitytemplate",
+						"type": "weak"
+					}
+				}
+			}
+		},
+		"cafe252d8fc48551": {
+			"parent": "cafee87f0e36bb5f",
+			"name": "Actor",
+			"factory": "[modules:/zcharsetcharactertype.class].pc_entitytype",
+			"blueprint": "[modules:/zcharsetcharactertype.class].pc_entityblueprint",
+			"properties": {
+				"m_aVariations": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": [
+						"cafec7453910ea02"
+					]
+				}
+			}
+		},
+		"cafee2a6b413cb43": {
+			"parent": "cafee87f0e36bb5f",
+			"name": "HeroA",
+			"factory": "[modules:/zcharsetcharactertype.class].pc_entitytype",
+			"blueprint": "[modules:/zcharsetcharactertype.class].pc_entityblueprint",
+			"properties": {
+				"m_aVariations": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": [
+						"cafe394a0914eb7d"
+					]
+				}
+			}
+		}
+	},
+	"propertyOverrides": [],
+	"overrideDeletes": [],
+	"pinConnectionOverrides": [],
+	"pinConnectionOverrideDeletes": [],
+	"externalScenes": [],
+	"quickEntityVersion": 3.2,
+	"extraFactoryReferences": [],
+	"extraBlueprintReferences": [],
+	"comments": []
+}

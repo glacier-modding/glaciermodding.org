@@ -5,7 +5,28 @@ description: Mission Contracts
 
 # Mission Contract
 
-For this tutorial, we will go over creating a custom mission contract.
+For this tutorial, we will go over creating a custom mission contract. It has the title, the briefing, the objectives, and everything else that the game needs to know about the mission.
+
+## With the Campaign Editor
+The contract is already there, so we only have to fill in the rest. On the `Campaigns` page, click on the image of the `Bank` mission.
+
+1. Click on the title, and change it to `Bank mission`.
+2. Click on the briefing below `Objectives`, and change it to `I need to take out Target McTargetface.`
+3. Go to `Play`, and give the mission an image, which is the tile in the menu. Here is an example that you can use:  
+   ![bank_tile_template.jpg](/img/customcampaigns/bank_tile_template.jpg)
+4. Click `Save`.
+
+![editor_play.jpg](/img/customcampaigns/editor_play.jpg)
+
+`Play` also shows the path of the scene, `assembly:/_pro/scenes/missions/hitman_campaign_demo/mission_bank/scene_bank.entity`. It says that the scene isn't in the mod yet, which is right, as we'll make it on the next page.
+
+The mission doesn't have any objectives yet. We'll add one when we have a target.
+
+To see what the mission looks like in the game, go on with [Deploying the mod](#deploying-the-mod).
+
+:::info Under the hood
+The next sections show what's in the mission contract. If you've used the editor, there's nothing left to do there. You can also see the whole contract in the editor: open `Contract as JSON` at the bottom of `Play`. To do it by hand instead, follow these steps.
+:::
 
 ## Creating the `mission_bank.contract.json` file
 
@@ -59,13 +80,19 @@ Set the `CreatorUserId` to your personal `CreatorUserId` if there is one that yo
 
 Press the save button.
 
+Then add the texts for the title and the briefing to the `localisation` section of the `manifest.json` file:
+```json
+"UI_BANK_TITLE": { "english": "Bank mission" },
+"UI_BANK_DESC": { "english": "I need to take out Target McTargetface." }
+```
+
 ## Create the mission tile image
 In the `blobs/images/campaign_demo` folder, create a new folder named `bank`, and in that folder, create a new image file for named `tile.jpg` with a resolution of 693 by 517.
 ![bank_tile_template.jpg](/img/customcampaigns/bank_tile_template.jpg)
 > Here is an example you can use for the `tile.jpg` file 
 
-## Deploying mod
-Let's deploy the mod and see what it looks like. In Simple Mod Framework, go to the `Mods` page, click `Enable` next to the mod if it isn't enabled yet, and then click `Apply Mods`. The bank mission's scene doesn't exist yet, so you can ignore a warning about that.
+## Deploying the mod
+Let's deploy the mod and see what it looks like. In Simple Mod Framework, go to the `Mods` page, click `Enable` next to the mod if it isn't enabled yet, and then click `Apply Mods`. If you've used the Campaign Editor, the mod has a Peacock plugin. As plugins can run any code on the user's computer, Simple Mod Framework asks for permission first, so allow it. The bank mission's scene doesn't exist yet, so you can ignore a warning about that.
 
 Go to the `Campaigns` tab and you will see the new `Hitman Campaign Demo` campaign.
 
@@ -86,46 +113,12 @@ If you click the new location, it will show our new starting location as the onl
 
 If you go back and press the Play button, the game will crash, as we haven't actually created this scene.
 
-## Committing and merging into the `next-release` branch
-Now seems like a good time to make another commit if you haven't yet. This time let's commit to our `more-setup` branch and merge it into our `next-release` branch, but let's not make a new release.
-
-In WebStorm opened to your mod folder, open the `Commit` tab. Select every file, right-click one and press `Add to VCS`.
-
-Press the `Terminal` button and in the terminal enter:
-```batch
-git commit -am "Added menu items, repository, unlockables, and planning and mission contracts"
+## Saving your work
+Now seems like a good time to make another commit. In GlacierKit, open the `Git` tab, choose `New feature` for the type, and enter this message:
 ```
-and press enter. Then enter:
-```batch
-git push -u origin head
+add the bank mission to the menus
 ```
-Click the `Create a pull request for 'more-setup'` link and create a new pull request with the base branch set to `next-release`.
-
-We only have one commit, but just to build some muscle memory, let's change the merge button dropdown to `Squash and Merge`, and click that button.
-
-For the commit message, use your original commit message but add `feat: ` at the beginning, so it says:
-`feat: Added menu items, repository, unlockables, and planning and mission contracts`
-and continue with the merge. Also delete the branch when prompted.
-
-Back in WebStorm, on the terminal enter:
-```batch
-git pull
-```
-It will say that your `more-setup` branch is not on the remote. This time, since the `next-release` branch still exists on the remote, and has our changes, let's check out that branch instead of `main`. Enter:
-```batch
-git checkout next-release
-```
-Let's also delete our local copy of the `more-setup` branch. Enter:
-```batch
-git branch -D more-setup
-```
-> Note: We need to capitalize the `-D` flag this time to force the branch deletion, because we merged the `more-setup` into the `next-release` branch, but not into the `main` branch.
-
-The next step we'll be taking is creating a new scenario and scene, so let's check out a new branch. Enter:
-```batch
-git checkout -b create-scenario-and-scene
-```
-This creates a new branch based on our `next-release` branch.
+As the mission can't be played yet, we don't want a new version of the mod. So click `Commit locally` this time.
 
 ## Next Steps
 Now that we have the menus set up for our new mission, lets make a new scene file and a new scenario file for it.

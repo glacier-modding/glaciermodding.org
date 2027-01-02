@@ -1,0 +1,1372 @@
+{
+	"factory": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/item_locker_unlocked.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/item_locker_unlocked.entitytemplate].pc_entityblueprint",
+	"subType": "template",
+	"rootEntity": "d7fed6abf1a38d4b",
+	"subEntities": {
+		"7003d0014dd46bad": {
+			"parent": "d7fed6abf1a38d4b",
+			"name": "Crowbar_position",
+			"factory": "[assembly:/_pro/design/gamecore/vrhelpers.template?/vrhelper_spatial.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/design/gamecore/vrhelpers.template?/vrhelper_spatial.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 10.204437987540663
+						},
+						"position": {
+							"x": -0.3235589861869812,
+							"y": -0.030424000695347786,
+							"z": 0.9618369936943054
+						}
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "d7fed6abf1a38d4b",
+					"postInit": true
+				}
+			}
+		},
+		"746bf17b7f45db31": {
+			"parent": "d7fed6abf1a38d4b",
+			"name": "OpenDoor1",
+			"factory": "[modules:/zsequenceentity.class].pc_entitytype",
+			"blueprint": "[modules:/zsequenceentity.class].pc_entityblueprint",
+			"properties": {
+				"m_duration": {
+					"type": "ZGameTime",
+					"value": {
+						"m_nTicks": 471859
+					}
+				},
+				"m_startTime": {
+					"type": "ZGameTime",
+					"value": {
+						"m_nTicks": 0
+					}
+				},
+				"m_bCanBeInterrupted": {
+					"type": "bool",
+					"value": false
+				},
+				"m_bResetOnStop": {
+					"type": "bool",
+					"value": false
+				},
+				"m_aTracksAndGroups": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": ["4ff3403ffde4fcf2", "6761181e52234fed"],
+					"postInit": true
+				}
+			}
+		},
+		"b092458497efb62b": {
+			"parent": "2d6f7af93a84599a",
+			"name": "EntityTrack_ Lockers_Door_A_00_01",
+			"factory": "[modules:/zentitygroup.class].pc_entitytype",
+			"blueprint": "[modules:/zentitygroup.class].pc_entityblueprint",
+			"properties": {
+				"m_targetEntity": {
+					"type": "SEntityTemplateReference",
+					"value": "332af521fc68e5cb",
+					"postInit": true
+				},
+				"m_aTracksAndGroups": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": ["668d05db7563c463"],
+					"postInit": true
+				}
+			}
+		},
+		"668d05db7563c463": {
+			"parent": "b092458497efb62b",
+			"name": "TrajectoryTrack",
+			"factory": "[modules:/ztrajectorytrack.class].pc_entitytype",
+			"blueprint": "[modules:/ztrajectorytrack.class].pc_entityblueprint",
+			"properties": {
+				"m_entityGroup": {
+					"type": "SEntityTemplateReference",
+					"value": "b092458497efb62b"
+				},
+				"m_bRestoreValueAfterEnd": {
+					"type": "bool",
+					"value": false
+				},
+				"m_aItems": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": ["4be98b3095c0251d"],
+					"postInit": true
+				}
+			}
+		},
+		"76060e483c0554fc": {
+			"parent": "d7fed6abf1a38d4b",
+			"name": "Access_Helper_LockerLogic",
+			"factory": "[assembly:/_pro/design/gamecore/accesshelpers.template?/access_helper_lockerlogic.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/design/gamecore/accesshelpers.template?/access_helper_lockerlogic.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": -180
+						},
+						"position": {
+							"x": -0.43802300095558167,
+							"y": -0.6121029853820801,
+							"z": 0
+						}
+					}
+				},
+				"m_rPromptDescriptionTextResource": {
+					"type": "ZRuntimeResourceID",
+					"value": {
+						"id": "[assembly:/localization/hitman6/conversations/ui/pro/setpieces_names.sweetmenutext?/setpieces_localization_description_locker.sweetline].pc_sweetline",
+						"type": "normal"
+					}
+				},
+				"BreakDoorOnExplosion": {
+					"type": "bool",
+					"value": true
+				},
+				"CrowbarLeftAnim": {
+					"type": "ZRuntimeResourceID",
+					"value": {
+						"id": "[assembly:/animationnetworks/hitman01/tampering/hm_interact_crowbar_90cm_right.aln].pc_rtn",
+						"type": "weak"
+					}
+				},
+				"InteractionPoint": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"position": {
+							"x": -0.25999999046325684,
+							"y": -0.6000000238418579,
+							"z": 1.190000057220459
+						}
+					}
+				},
+				"CrowbarEnabled": {
+					"type": "bool",
+					"value": true
+				},
+				"m_bIsIllegal_Key": {
+					"type": "bool",
+					"value": false
+				},
+				"VisibilityOuter": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": []
+				},
+				"m_aUIHighlightGeom": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": ["4aac1be7d55f120d"],
+					"postInit": true
+				},
+				"OuterGlowTargets": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": ["4aac1be7d55f120d"],
+					"postInit": true
+				},
+				"IsTargetLocked": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": ["110a77baebcb6198"],
+					"postInit": true
+				},
+				"m_VRKeyInteractionSpatial": {
+					"type": "SEntityTemplateReference",
+					"value": "98c8bdb2969206eb",
+					"postInit": true
+				},
+				"m_VRCrowbarSpatial": {
+					"type": "SEntityTemplateReference",
+					"value": "7003d0014dd46bad",
+					"postInit": true
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "d7fed6abf1a38d4b",
+					"postInit": true
+				},
+				"StartUnlocked": {
+					"type": "bool",
+					"value": true
+				}
+			},
+			"events": {
+				"CrowbarCompleted": {
+					"SetTrue": ["e39550c57cb3e82d"]
+				},
+				"LockpickCompleted": {
+					"SetTrue": ["e39550c57cb3e82d"]
+				},
+				"KeyCompleted": {
+					"SetTrue": ["e39550c57cb3e82d"]
+				}
+			},
+			"subsets": {
+				"AudioEmitters": ["d7fed6abf1a38d4b"]
+			}
+		},
+		"f6d5369c4ad81d96": {
+			"parent": "11696431c0fa9ae1",
+			"name": "CurveTrajectoryItem",
+			"factory": "[modules:/zeulerangletrajectorysource.class].pc_entitytype",
+			"blueprint": "[modules:/zeulerangletrajectorysource.class].pc_entityblueprint",
+			"properties": {
+				"m_startTime": {
+					"type": "ZGameTime",
+					"value": {
+						"m_nTicks": 0
+					}
+				},
+				"m_duration": {
+					"type": "ZGameTime",
+					"value": {
+						"m_nTicks": 471859
+					}
+				},
+				"m_CurveX": {
+					"type": "ZCurve",
+					"value": {
+						"data": [
+							[
+								0,
+								-0.027845382690429688,
+								0.03267860412597656,
+								-0.0816965103149414,
+								0.0871429443359375,
+								-0.049017906188964844,
+								0,
+								-0.027845382690429688
+							],
+							[
+								1,
+								-0.038738250732421875,
+								0,
+								0,
+								0,
+								0,
+								0,
+								-0.038738250732421875
+							]
+						]
+					}
+				},
+				"m_CurveRotX": {
+					"type": "ZCurve",
+					"value": {
+						"data": [
+							[0, 0, 0, 0, 0, 0, 0, 0],
+							[1, 0, 0, 0, 0, 0, 0, 0]
+						]
+					}
+				},
+				"m_CurveY": {
+					"type": "ZCurve",
+					"value": {
+						"data": [
+							[
+								0,
+								0.015490531921386719,
+								0.047484397888183594,
+								-0.11871099472045898,
+								0.12662506103515625,
+								-0.07122659683227539,
+								0,
+								0.015490531921386719
+							],
+							[
+								1,
+								-0.0003376007080078125,
+								0,
+								0,
+								0,
+								0,
+								0,
+								-0.0003376007080078125
+							]
+						]
+					}
+				},
+				"m_CurveRotY": {
+					"type": "ZCurve",
+					"value": {
+						"data": [
+							[0, 0, 0, 0, 0, 0, 0, 0],
+							[1, 0, 0, 0, 0, 0, 0, 0]
+						]
+					}
+				},
+				"m_CurveZ": {
+					"type": "ZCurve",
+					"value": {
+						"data": [
+							[
+								0,
+								0.10775800049304962,
+								0,
+								0,
+								0,
+								0,
+								0,
+								0.10775800049304962
+							],
+							[
+								1,
+								0.10775800049304962,
+								0,
+								0,
+								0,
+								0,
+								0,
+								0.10775800049304962
+							]
+						]
+					}
+				},
+				"m_CurveRotZ": {
+					"type": "ZCurve",
+					"value": {
+						"data": [
+							[
+								0,
+								0,
+								350.23126220703125,
+								-875.578125,
+								933.9500122070312,
+								-525.3468627929688,
+								0,
+								0
+							],
+							[
+								1,
+								-116.7437515258789,
+								0,
+								0,
+								0,
+								0,
+								0,
+								-116.7437515258789
+							]
+						]
+					}
+				}
+			}
+		},
+		"11696431c0fa9ae1": {
+			"parent": "4ff3403ffde4fcf2",
+			"name": "TrajectoryTrack",
+			"factory": "[modules:/ztrajectorytrack.class].pc_entitytype",
+			"blueprint": "[modules:/ztrajectorytrack.class].pc_entityblueprint",
+			"properties": {
+				"m_aItems": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": ["f6d5369c4ad81d96"]
+				},
+				"m_bRestoreValueAfterEnd": {
+					"type": "bool",
+					"value": false
+				},
+				"m_entityGroup": {
+					"type": "SEntityTemplateReference",
+					"value": "4ff3403ffde4fcf2",
+					"postInit": true
+				}
+			}
+		},
+		"ac9130dc66e79e1f": {
+			"parent": "d7fed6abf1a38d4b",
+			"name": "ItemSpawner 2",
+			"factory": "[modules:/zitemspawner.class].pc_entitytype",
+			"blueprint": "[modules:/zitemspawner.class].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 0.01976704358638215
+						},
+						"position": {
+							"x": 0.001677999971434474,
+							"y": -0.7423639893531799,
+							"z": -1.96989905834198
+						}
+					}
+				},
+				"m_ePhysicsMode": {
+					"type": "ZItemSpawner.EPhysicsMode",
+					"value": "EPM_DEFINED_BY_ITEM"
+				},
+				"m_bUsePlacementAttach": {
+					"type": "bool",
+					"value": true
+				},
+				"m_bSpawnOnStart": {
+					"type": "bool",
+					"value": false
+				},
+				"m_rMainItemKey": {
+					"type": "SEntityTemplateReference",
+					"value": null
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "9ca73ca3d0d412de",
+					"postInit": true
+				}
+			}
+		},
+		"4ff3403ffde4fcf2": {
+			"parent": "746bf17b7f45db31",
+			"name": "EntityTrack_ Lockers_Door_A_00",
+			"factory": "[modules:/zentitygroup.class].pc_entitytype",
+			"blueprint": "[modules:/zentitygroup.class].pc_entityblueprint",
+			"properties": {
+				"m_aTracksAndGroups": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": ["11696431c0fa9ae1"]
+				},
+				"m_targetEntity": {
+					"type": "SEntityTemplateReference",
+					"value": "4aac1be7d55f120d",
+					"postInit": true
+				}
+			}
+		},
+		"af1f344d4c35dbcc": {
+			"parent": "d7fed6abf1a38d4b",
+			"name": "Lockers_A_00",
+			"factory": "[assembly:/templates/aspectdummy.aspect]([assembly:/_pro/environment/geometry/props/furniture/lockers_a.wl2?/lockers_a_00.prim].entitytype,[modules:/zexplosionblockeraspect.class].entitytype).pc_entitytype",
+			"blueprint": "[assembly:/templates/aspectdummy.aspect]([assembly:/templates/geometrytemplatestaticcoll.template?/geomentity01.entitytemplate].entitytype,[modules:/zexplosionblockeraspect.class].entitytype).pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"position": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						}
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "d7fed6abf1a38d4b",
+					"postInit": true
+				}
+			}
+		},
+		"110a77baebcb6198": {
+			"parent": "d7fed6abf1a38d4b",
+			"name": "Locked",
+			"factory": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_basic.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_basic.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_bValue": {
+					"type": "bool",
+					"value": true
+				}
+			},
+			"events": {
+				"OnFalse": {
+					"Start": ["746bf17b7f45db31"]
+				}
+			}
+		},
+		"145e2372a729b6a7": {
+			"parent": "d7fed6abf1a38d4b",
+			"name": "ValueBool_Poll",
+			"factory": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_poll.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_poll.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_rValueEntity": {
+					"type": "SEntityTemplateReference",
+					"value": "110a77baebcb6198"
+				}
+			},
+			"events": {
+				"PollFalse": {
+					"StartAndSkipToEnd": ["746bf17b7f45db31"]
+				}
+			}
+		},
+		"4aac1be7d55f120d": {
+			"parent": "d7fed6abf1a38d4b",
+			"name": "Lockers_Door_A_00",
+			"factory": "[assembly:/_pro/environment/geometry/props/furniture/lockers_a.wl2?/lockers_door_a_00_dynamic.prim].pc_entitytype",
+			"blueprint": "[assembly:/templates/geometrytemplaterigidbody.template?/geomentity01.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"position": {
+							"x": -0.03159499913454056,
+							"y": 0.023194000124931335,
+							"z": 0.10775800049304962
+						}
+					}
+				},
+				"m_eRoomBehaviour": {
+					"type": "ZSpatialEntity.ERoomBehaviour",
+					"value": "ROOM_DYNAMIC"
+				},
+				"m_bRemovePhysics": {
+					"type": "bool",
+					"value": false
+				},
+				"m_bKinematic": {
+					"type": "bool",
+					"value": true
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "d7fed6abf1a38d4b",
+					"postInit": true
+				}
+			}
+		},
+		"98c8bdb2969206eb": {
+			"parent": "d7fed6abf1a38d4b",
+			"name": "Key_Lockpick_position",
+			"factory": "[assembly:/_pro/design/gamecore/vrhelpers.template?/vrhelper_spatial.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/design/gamecore/vrhelpers.template?/vrhelper_spatial.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"position": {
+							"x": -0.3235589861869812,
+							"y": -0.030424000695347786,
+							"z": 0.9618369936943054
+						}
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "d7fed6abf1a38d4b",
+					"postInit": true
+				}
+			}
+		},
+		"4be98b3095c0251d": {
+			"parent": "668d05db7563c463",
+			"name": "CurveTrajectoryItem",
+			"factory": "[modules:/zeulerangletrajectorysource.class].pc_entitytype",
+			"blueprint": "[modules:/zeulerangletrajectorysource.class].pc_entityblueprint",
+			"properties": {
+				"m_startTime": {
+					"type": "ZGameTime",
+					"value": {
+						"m_nTicks": 0
+					}
+				},
+				"m_duration": {
+					"type": "ZGameTime",
+					"value": {
+						"m_nTicks": 398458
+					}
+				},
+				"m_CurveX": {
+					"type": "ZCurve",
+					"value": {
+						"data": [
+							[
+								0,
+								0.7835350036621094,
+								0,
+								0,
+								0,
+								0,
+								0,
+								0.7835350036621094
+							],
+							[
+								1,
+								0.7835350036621094,
+								0,
+								0,
+								0,
+								0,
+								0,
+								0.7835350036621094
+							]
+						]
+					}
+				},
+				"m_CurveRotX": {
+					"type": "ZCurve",
+					"value": {
+						"data": [
+							[0, 0, 0, 0, 0, 0, 0, 0],
+							[1, 0, 0, 0, 0, 0, 0, 0]
+						]
+					}
+				},
+				"m_CurveY": {
+					"type": "ZCurve",
+					"value": {
+						"data": [
+							[
+								0,
+								0.02100372314453125,
+								-5.7220458984375e-06,
+								1.430511474609375e-05,
+								-1.52587890625e-05,
+								8.58306884765625e-06,
+								0,
+								0.02100372314453125
+							],
+							[
+								1,
+								0.021005630493164062,
+								0,
+								0,
+								0,
+								0,
+								0,
+								0.021005630493164062
+							]
+						]
+					}
+				},
+				"m_CurveRotY": {
+					"type": "ZCurve",
+					"value": {
+						"data": [
+							[0, 0, 0, 0, 0, 0, 0, 0],
+							[1, 0, 0, 0, 0, 0, 0, 0]
+						]
+					}
+				},
+				"m_CurveZ": {
+					"type": "ZCurve",
+					"value": {
+						"data": [
+							[
+								0,
+								0.10775800049304962,
+								0,
+								0,
+								0,
+								0,
+								0,
+								0.10775800049304962
+							],
+							[
+								1,
+								0.10775800049304962,
+								0,
+								0,
+								0,
+								0,
+								0,
+								0.10775800049304962
+							]
+						]
+					}
+				},
+				"m_CurveRotZ": {
+					"type": "ZCurve",
+					"value": {
+						"data": [
+							[
+								0,
+								-0.5671801567077637,
+								432.0868835449219,
+								-1080.21728515625,
+								1152.231689453125,
+								-648.13037109375,
+								0,
+								-0.5671801567077637
+							],
+							[
+								1,
+								-144.5961456298828,
+								0,
+								0,
+								0,
+								0,
+								0,
+								-144.5961456298828
+							]
+						]
+					}
+				}
+			}
+		},
+		"2d6f7af93a84599a": {
+			"parent": "d7fed6abf1a38d4b",
+			"name": "OpenDoor2",
+			"factory": "[modules:/zsequenceentity.class].pc_entitytype",
+			"blueprint": "[modules:/zsequenceentity.class].pc_entityblueprint",
+			"properties": {
+				"m_aTracksAndGroups": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": ["b092458497efb62b"]
+				},
+				"m_duration": {
+					"type": "ZGameTime",
+					"value": {
+						"m_nTicks": 398458
+					}
+				},
+				"m_startTime": {
+					"type": "ZGameTime",
+					"value": {
+						"m_nTicks": 0
+					}
+				},
+				"m_bCanBeInterrupted": {
+					"type": "bool",
+					"value": false
+				},
+				"m_bResetOnStop": {
+					"type": "bool",
+					"value": false
+				}
+			},
+			"events": {
+				"OnStart": {
+					"Disable": ["438f42290ca62a0a"]
+				}
+			}
+		},
+		"9ca73ca3d0d412de": {
+			"parent": "d7fed6abf1a38d4b",
+			"name": "Spatial",
+			"factory": "[modules:/zspatialentity.class].pc_entitytype",
+			"blueprint": "[modules:/zspatialentity.class].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 90
+						},
+						"position": {
+							"x": 0.6284899711608887,
+							"y": 0.1780090034008026,
+							"z": 2.102077007293701
+						}
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "d7fed6abf1a38d4b",
+					"postInit": true
+				}
+			}
+		},
+		"e39550c57cb3e82d": {
+			"parent": "d7fed6abf1a38d4b",
+			"name": "ValueBool_Basic",
+			"factory": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_basic.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_basic.entitytemplate].pc_entityblueprint",
+			"events": {
+				"OnTrue": {
+					"Send": ["8be6776e1c4f2c19"],
+					"SetFalse": ["110a77baebcb6198"],
+					"Start": ["746bf17b7f45db31"],
+					"LidOpen": ["eb182fc7800ac04a"],
+					"SetTrue": ["15f6f751b17b49c5"],
+					"SpawnItem": ["ac9130dc66e79e1f"]
+				}
+			},
+			"outputForwardings": {
+				"OnTrue": {
+					"Opened": ["d7fed6abf1a38d4b"]
+				}
+			}
+		},
+		"eaf6de194ef862e5": {
+			"parent": "d7fed6abf1a38d4b",
+			"name": "GameEventListener",
+			"factory": "[modules:/zgameeventlistenerentity.class].pc_entitytype",
+			"blueprint": "[modules:/zgameeventlistenerentity.class].pc_entityblueprint",
+			"properties": {
+				"m_eEvent": {
+					"type": "EGameEventType",
+					"value": "GET_SavegameRestored"
+				}
+			},
+			"events": {
+				"EventOccurred": {
+					"Poll": ["145e2372a729b6a7"]
+				}
+			}
+		},
+		"15f6f751b17b49c5": {
+			"parent": "d7fed6abf1a38d4b",
+			"name": "Item01Spawned",
+			"factory": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_basic.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_basic.entitytemplate].pc_entityblueprint",
+			"events": {
+				"OnTrue": {
+					"SpawnItem": ["602b74f04737187c"]
+				}
+			}
+		},
+		"d315259d0d0a0699": {
+			"parent": "d7fed6abf1a38d4b",
+			"name": "ValueBool_Poll_01",
+			"factory": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_poll.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_poll.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_rValueEntity": {
+					"type": "SEntityTemplateReference",
+					"value": "15f6f751b17b49c5"
+				}
+			},
+			"events": {
+				"PollFalse": {
+					"SpawnItem": ["602b74f04737187c"]
+				}
+			}
+		},
+		"eb182fc7800ac04a": {
+			"parent": "d7fed6abf1a38d4b",
+			"name": "Sound_HideBodyContainers",
+			"factory": "[assembly:/templates/sound/customsoundtemplates.template?/sound_hidebodycontainers.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/templates/sound/customsoundtemplates.template?/sound_hidebodycontainers.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"Is_Closet": {
+					"type": "bool",
+					"value": true
+				},
+				"MainEvent_Bodydump": {
+					"type": "ZRuntimeResourceID",
+					"value": {
+						"id": "[assembly:/sound/wwise/exportedwwisedata/events/props_events/setpieces/containers/container_body_closet_locker/play_body_container_locker_bodyfall.wwiseevent].pc_wwisebank",
+						"type": "normal"
+					}
+				},
+				"MainEvent_CloseLid": {
+					"type": "ZRuntimeResourceID",
+					"value": {
+						"id": "[assembly:/sound/wwise/exportedwwisedata/events/props_events/setpieces/containers/container_body_closet_locker/play_body_container_locker_close_nosqueak.wwiseevent].pc_wwisebank",
+						"type": "normal"
+					}
+				},
+				"Main_Event_CloseLid_NoSlam": {
+					"type": "ZRuntimeResourceID",
+					"value": {
+						"id": "[assembly:/sound/wwise/exportedwwisedata/events/props_events/setpieces/containers/container_body_closet_locker/play_body_container_locker_close_noslam.wwiseevent].pc_wwisebank",
+						"type": "normal"
+					}
+				},
+				"MainEvent_OpenLid": {
+					"type": "ZRuntimeResourceID",
+					"value": {
+						"id": "[assembly:/sound/wwise/exportedwwisedata/events/props_events/setpieces/containers/container_body_closet_locker/play_body_container_locker_open.wwiseevent].pc_wwisebank",
+						"type": "normal"
+					}
+				},
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"position": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						}
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "4aac1be7d55f120d"
+				}
+			},
+			"subsets": {
+				"AudioEmitters": ["d7fed6abf1a38d4b"]
+			}
+		},
+		"9f5af6a2ae1fb4ad": {
+			"parent": "d7fed6abf1a38d4b",
+			"name": "ItemKey__Grenade_ Flash",
+			"factory": "[modules:/zitemrepositorykeyentity.class].pc_entitytype",
+			"blueprint": "[modules:/zitemrepositorykeyentity.class].pc_entityblueprint",
+			"properties": {
+				"m_RepositoryId": {
+					"type": "ZGuid",
+					"value": "c19d9d55-a01b-4c18-a35a-67e18a6432b7"
+				}
+			}
+		},
+		"6761181e52234fed": {
+			"parent": "746bf17b7f45db31",
+			"name": "Active Camera Track",
+			"factory": "[modules:/zrenderdestinationtrack.class].pc_entitytype",
+			"blueprint": "[modules:/zrenderdestinationtrack.class].pc_entityblueprint"
+		},
+		"d1e9cb811bba526c": {
+			"parent": "d7fed6abf1a38d4b",
+			"name": "RepositoryItem",
+			"factory": "[modules:/zrepositoryitementity.class].pc_entitytype",
+			"blueprint": "[modules:/zrepositoryitementity.class].pc_entityblueprint",
+			"properties": {
+				"m_sId": {
+					"type": "ZGuid",
+					"value": "91b0d599-3269-4412-b9f1-16df0c7a98c2"
+				}
+			}
+		},
+		"8be6776e1c4f2c19": {
+			"parent": "d7fed6abf1a38d4b",
+			"name": "Setpiece_metric_ActivatorNoTool",
+			"factory": "[assembly:/templates/online/contractstemplates.template?/setpiece_metric_template.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/templates/online/contractstemplates.template?/setpiece_metric_template.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"setpieceType_metricvalue": {
+					"type": "ZString",
+					"value": "ItemSafe"
+				},
+				"toolUsed_metricvalue": {
+					"type": "ZString",
+					"value": "NA"
+				},
+				"m_Item": {
+					"type": "SEntityTemplateReference",
+					"value": "d1e9cb811bba526c"
+				},
+				"setpieceHelper_metricvalue": {
+					"type": "ZString",
+					"value": "Access_Helper_LockerLogic"
+				},
+				"name_metricvalue": {
+					"type": "ZString",
+					"value": "Unlock"
+				},
+				"Item_triggered_metricvalue": {
+					"type": "ZString",
+					"value": "NotAvailable"
+				}
+			}
+		},
+		"438f42290ca62a0a": {
+			"parent": "d7fed6abf1a38d4b",
+			"name": "SetpieceHelper_ShotAndImpulseListener",
+			"factory": "[assembly:/_pro/design/gamecore/setpiecehelpers.template?/setpiecehelper_shotandimpulselistener.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/design/gamecore/setpiecehelpers.template?/setpiecehelper_shotandimpulselistener.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_sId": {
+					"type": "ZGuid",
+					"value": "034d5282-c967-4060-82cc-53fe5f77852a"
+				},
+				"m_ExplosionListenerTargets": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": ["4aac1be7d55f120d"]
+				}
+			},
+			"events": {
+				"OnExplosion": {
+					"SetFalse": ["110a77baebcb6198"],
+					"Send": ["8be6776e1c4f2c19"],
+					"Disable": ["438f42290ca62a0a"],
+					"LidOpen": ["eb182fc7800ac04a"],
+					"LidCloseNoSlam": ["eb182fc7800ac04a"],
+					"Start": ["2d6f7af93a84599a"],
+					"Poll": ["d315259d0d0a0699"],
+					"SpawnItem": ["ac9130dc66e79e1f"]
+				}
+			}
+		},
+		"332af521fc68e5cb": {
+			"parent": "d7fed6abf1a38d4b",
+			"name": "Lockers_Door_A_00_01",
+			"factory": "[assembly:/_pro/environment/geometry/props/furniture/lockers_a.wl2?/lockers_door_a_00_dynamic.prim].pc_entitytype",
+			"blueprint": "[assembly:/templates/geometrytemplaterigidbody.template?/geomentity01.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 1.2395190429316623
+						},
+						"position": {
+							"x": 0.7835350036621094,
+							"y": 0.021004000678658485,
+							"z": 0.10775800049304962
+						}
+					}
+				},
+				"m_ResourceID": {
+					"type": "ZRuntimeResourceID",
+					"value": {
+						"id": "[assembly:/_pro/environment/geometry/props/furniture/lockers_a.wl2?/lockers_door_a_00_dynamic.prim].pc_prim",
+						"type": "normal"
+					}
+				},
+				"m_bKinematic": {
+					"type": "bool",
+					"value": true
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "d7fed6abf1a38d4b",
+					"postInit": true
+				}
+			}
+		},
+		"38a2de9c8ec18203": {
+			"parent": "af1f344d4c35dbcc",
+			"name": "DarkLight",
+			"factory": "[modules:/zdarklightentity.class].pc_entitytype",
+			"blueprint": "[modules:/zdarklightentity.class].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"position": {
+							"x": -0.014491000212728977,
+							"y": 0.32107800245285034,
+							"z": 0.6741539835929871
+						}
+					}
+				},
+				"m_eLightType": {
+					"type": "ILightEntity.ELightType",
+					"value": "LT_ENVIRONMENT"
+				},
+				"m_vBoxSize": {
+					"type": "SVector3",
+					"value": {
+						"x": 2.41441011428833,
+						"y": 1.1505800485610962,
+						"z": 1.7185200452804565
+					}
+				},
+				"m_vBoxFadePos": {
+					"type": "SVector3",
+					"value": {
+						"x": 0.4655210077762604,
+						"y": 0.3152090013027191,
+						"z": 1.2856600284576416
+					}
+				},
+				"m_vBoxFadeNeg": {
+					"type": "SVector3",
+					"value": {
+						"x": 0.5368880033493042,
+						"y": 0.3458560109138489,
+						"z": 0
+					}
+				},
+				"m_fDiffusePower": {
+					"type": "float32",
+					"value": 0.6000000238418579
+				},
+				"m_bEnableLightFade": {
+					"type": "bool",
+					"value": true
+				},
+				"m_fLightFadeDistance": {
+					"type": "float32",
+					"value": 15
+				},
+				"m_fLightFadeLength": {
+					"type": "float32",
+					"value": 5
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "af1f344d4c35dbcc"
+				}
+			}
+		},
+		"5d5fd09766a94995": {
+			"parent": "d7fed6abf1a38d4b",
+			"name": "Spatial 2",
+			"factory": "[modules:/zspatialentity.class].pc_entitytype",
+			"blueprint": "[modules:/zspatialentity.class].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 90
+						},
+						"position": {
+							"x": -0.2382510006427765,
+							"y": 0.1180109977722168,
+							"z": 2.107485055923462
+						}
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "d7fed6abf1a38d4b",
+					"postInit": true
+				}
+			}
+		},
+		"602b74f04737187c": {
+			"parent": "d7fed6abf1a38d4b",
+			"name": "ItemSpawner 3",
+			"factory": "[modules:/zitemspawner.class].pc_entitytype",
+			"blueprint": "[modules:/zitemspawner.class].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 153.49570084130175
+						},
+						"position": {
+							"x": -0.07179299741983414,
+							"y": 0.12437000125646591,
+							"z": -0.49130600690841675
+						}
+					}
+				},
+				"m_ePhysicsMode": {
+					"type": "ZItemSpawner.EPhysicsMode",
+					"value": "EPM_DEFINED_BY_ITEM"
+				},
+				"m_bUsePlacementAttach": {
+					"type": "bool",
+					"value": true
+				},
+				"m_bSpawnOnStart": {
+					"type": "bool",
+					"value": false
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "5d5fd09766a94995"
+				},
+				"m_rMainItemKey": {
+					"type": "SEntityTemplateReference",
+					"value": null
+				}
+			},
+			"outputForwardings": {
+				"OnPickup": {
+					"OnPickup": ["d7fed6abf1a38d4b"]
+				}
+			}
+		},
+		"d7fed6abf1a38d4b": {
+			"parent": null,
+			"name": "Item_Locker_Unlocked",
+			"factory": "[modules:/zcompositeentity.class].pc_entitytype",
+			"blueprint": "[modules:/zcompositeentity.class].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"position": {
+							"x": -28.01766014099121,
+							"y": 13.077239990234375,
+							"z": 0
+						}
+					}
+				}
+			},
+			"propertyAliases": {
+				"VisibilityOuter": [
+					{
+						"originalProperty": "VisibilityOuter",
+						"originalEntity": "76060e483c0554fc"
+					}
+				],
+				"m_rMainItemKey": [
+					{
+						"originalProperty": "m_rMainItemKey",
+						"originalEntity": "ac9130dc66e79e1f"
+					}
+				],
+				"m_rMainItemKey2": [
+					{
+						"originalProperty": "m_rMainItemKey",
+						"originalEntity": "602b74f04737187c"
+					}
+				]
+			},
+			"exposedEntities": {
+				"RequiredKey": {
+					"isArray": false,
+					"refersTo": [
+						{
+							"ref": "76060e483c0554fc",
+							"externalScene": null,
+							"exposedEntity": "RequiredKey"
+						}
+					]
+				},
+				"legalProfession": {
+					"isArray": false,
+					"refersTo": [
+						{
+							"ref": "76060e483c0554fc",
+							"externalScene": null,
+							"exposedEntity": "legalProfession"
+						}
+					]
+				}
+			}
+		},
+		"cafe0000000010c4": {
+			"name": "Open Interaction",
+			"factory": "[assembly:/_pro/design/gamecore/setpiecehelpers.template?/setpiecehelpers_activator_singlepress.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/design/gamecore/setpiecehelpers.template?/setpiecehelpers_activator_singlepress.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"position": {
+							"x": -0.44,
+							"y": -0.38,
+							"z": 1.15
+						}
+					}
+				},
+				"m_sId": {
+					"type": "ZGuid",
+					"value": "69630ccd-9f4b-46a6-ba63-cdca1f3833d4"
+				},
+				"name_metricvalue": {
+					"type": "ZString",
+					"value": "OpenLocker"
+				},
+				"m_rPromptTextResource": {
+					"type": "ZRuntimeResourceID",
+					"value": {
+						"id": "[assembly:/localization/hitman6/conversations/ui/pro/setpieces.sweetmenutext?/setpieces_localization_prompt_open.sweetline].pc_sweetline",
+						"type": "normal"
+					}
+				},
+				"m_bRequiresHitmanFacing": {
+					"type": "bool",
+					"value": true
+				},
+				"m_bValueuseonce": {
+					"type": "bool",
+					"value": true
+				},
+				"m_bIsIllegal": {
+					"type": "bool",
+					"value": false
+				},
+				"m_fOverrideInteractionRangeValue": {
+					"type": "float32",
+					"value": 2
+				},
+				"m_bOverrideInteractionRange": {
+					"type": "bool",
+					"value": true
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "d7fed6abf1a38d4b",
+					"postInit": true
+				}
+			},
+			"events": {
+				"Completed": {
+					"SetTrue": ["e39550c57cb3e82d"]
+				}
+			},
+			"parent": "d7fed6abf1a38d4b"
+		}
+	},
+	"propertyOverrides": [],
+	"overrideDeletes": [],
+	"pinConnectionOverrides": [],
+	"pinConnectionOverrideDeletes": [],
+	"externalScenes": [],
+	"quickEntityVersion": 3.2,
+	"extraFactoryReferences": [
+		{
+			"id": "[assembly:/animationnetworks/hitman01/tampering/hm_interact_key_90cm.aln].pc_rtn",
+			"type": "weak"
+		},
+		{
+			"id": "[assembly:/animationnetworks/hitman01/tampering/hm_interact_lockpick_90cm.aln].pc_rtn",
+			"type": "weak"
+		},
+		{
+			"id": "[assembly:/_pro/environment/geometry/props/furniture/lockers_a.wl2?/lockers_a_00.prim].pc_prim",
+			"type": "normal"
+		},
+		{
+			"id": "[assembly:/_pro/environment/geometry/props/furniture/lockers_a.wl2?/lockers_a_00.prim].pc_coll",
+			"type": "normal"
+		},
+		{
+			"id": "[assembly:/_pro/environment/geometry/props/furniture/lockers_a.wl2?/lockers_door_a_00_dynamic.prim].pc_coll",
+			"type": "normal"
+		},
+		{
+			"id": "[assembly:/sound/wwise/exportedwwisedata/events/props_events/setpieces/containers/containers_genericpeeking/play_metalhingeopen.wwiseevent].pc_wwisebank",
+			"type": "normal"
+		},
+		{
+			"id": "[assembly:/sound/wwise/exportedwwisedata/events/props_events/setpieces/containers/containers_genericpeeking/play_metalhingeclose.wwiseevent].pc_wwisebank",
+			"type": "normal"
+		},
+		{
+			"id": "[assembly:/sound/wwise/exportedwwisedata/events/props_events/setpieces/containers/play_body_container_plastic_hingemove.wwiseevent].pc_wwisebank",
+			"type": "normal"
+		}
+	],
+	"extraBlueprintReferences": [],
+	"comments": []
+}

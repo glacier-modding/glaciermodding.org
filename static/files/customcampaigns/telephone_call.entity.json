@@ -1,0 +1,547 @@
+{
+	"factory": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/telephone_call.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/telephone_call.entitytemplate].pc_entityblueprint",
+	"subType": "template",
+	"rootEntity": "2934aef0c69275be",
+	"subEntities": {
+		"0aaeaacb5b4c1f15": {
+			"parent": "2934aef0c69275be",
+			"name": "HeroAccessoryItemAction",
+			"factory": "[modules:/zheroaccessoryitemaction.class].pc_entitytype",
+			"blueprint": "[modules:/zheroaccessoryitemaction.class].pc_entityblueprint",
+			"properties": {
+				"m_pDetachPoint": {
+					"type": "SEntityTemplateReference",
+					"value": "f4e8cc99e9888c0b",
+					"postInit": true
+				},
+				"m_rAccessoryItem": {
+					"type": "SEntityTemplateReference",
+					"value": "dbe368534f81b975",
+					"postInit": true
+				}
+			}
+		},
+		"7aec6f8e25155d51": {
+			"parent": "2934aef0c69275be",
+			"name": "OuterConditions",
+			"factory": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_operation.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_operation.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_bValue": {
+					"type": "bool",
+					"value": true
+				},
+				"m_bValueOnNoOperators": {
+					"type": "bool",
+					"value": true
+				},
+				"m_aValues": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": []
+				}
+			}
+		},
+		"8ebe7c9485ee98a1": {
+			"parent": "2934aef0c69275be",
+			"name": "phone_socket_a_00",
+			"factory": "[assembly:/_pro/environment/templates/props/electronics/mobile_phones_a.template?/phone_socket_a_00.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/environment/templates/props/electronics/mobile_phones_a.template?/phone_socket_a_00.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"position": {
+							"x": 0,
+							"y": 0,
+							"z": 1
+						}
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "2934aef0c69275be",
+					"postInit": true
+				}
+			}
+		},
+		"dbe368534f81b975": {
+			"parent": "2934aef0c69275be",
+			"name": "AccessoryItem_LandlineTelephone_A",
+			"factory": "[assembly:/_pro/items/templates/accessories/landlinetelephone.template?/accessoryitem_landlinetelephone_a.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/items/templates/accessories/landlinetelephone.template?/accessoryitem_landlinetelephone_a.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"position": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						}
+					}
+				},
+				"m_bVisibleOnStartup": {
+					"type": "bool",
+					"value": true
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "f4e8cc99e9888c0b",
+					"postInit": true
+				}
+			},
+			"subsets": {
+				"Replicable": ["2934aef0c69275be"]
+			}
+		},
+		"eed3fa565656e631": {
+			"parent": "2934aef0c69275be",
+			"name": "Delay",
+			"factory": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_basic.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_basic.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_bValue": {
+					"type": "bool",
+					"value": false
+				}
+			}
+		},
+		"a125303acc396846": {
+			"parent": "2934aef0c69275be",
+			"name": "2DAE_Phone_ringing",
+			"factory": "[assembly:/templates/sound/wwise/soundentities.template?/2daudioemitter.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/templates/sound/wwise/soundentities.template?/2daudioemitter.entitytemplate].pc_entityblueprint",
+			"subsets": {
+				"AudioEmitters": ["2934aef0c69275be"]
+			}
+		},
+		"5386587cabc69ccb": {
+			"parent": "2934aef0c69275be",
+			"name": "play_sfx_phone_ringing_stingray",
+			"factory": "[modules:/zaudioevententity.class].pc_entitytype",
+			"blueprint": "[modules:/zaudioevententity.class].pc_entityblueprint",
+			"properties": {
+				"m_pMainEvent": {
+					"type": "ZRuntimeResourceID",
+					"value": {
+						"id": "[assembly:/sound/wwise/exportedwwisedata/events/animation/acts/fol_phonehandling/play_sfx_phone_ringing_stingray.wwiseevent].pc_wwisebank",
+						"type": "normal"
+					}
+				},
+				"m_pEmitter": {
+					"type": "SEntityTemplateReference",
+					"value": "a125303acc396846"
+				}
+			},
+			"events": {
+				"MainEventEnded": {
+					"Poll": ["a95ba1f41d5f3b6f"]
+				}
+			}
+		},
+		"f4e8cc99e9888c0b": {
+			"parent": "2934aef0c69275be",
+			"name": "Spatial",
+			"factory": "[modules:/zspatialentity.class].pc_entitytype",
+			"blueprint": "[modules:/zspatialentity.class].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"position": {
+							"x": -0.06465482711791992,
+							"y": -0.07149100303649902,
+							"z": 0.13735100626945496
+						}
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "8ebe7c9485ee98a1"
+				}
+			}
+		},
+		"7158f16cb0cb401a": {
+			"parent": "2934aef0c69275be",
+			"name": "GameEventListener",
+			"factory": "[modules:/zgameeventlistenerentity.class].pc_entitytype",
+			"blueprint": "[modules:/zgameeventlistenerentity.class].pc_entityblueprint",
+			"events": {
+				"EventOccurred": {
+					"ResetToDetachPoint": ["0aaeaacb5b4c1f15"]
+				}
+			}
+		},
+		"56bcc60e925240c5": {
+			"parent": "2934aef0c69275be",
+			"name": "SignalFork_Void",
+			"factory": "[modules:/zsignalforkentity_void.class].pc_entitytype",
+			"blueprint": "[modules:/zsignalforkentity_void.class].pc_entityblueprint",
+			"events": {
+				"Out01": {
+					"Detach": ["0aaeaacb5b4c1f15"]
+				},
+				"Out02": {
+					"ResetToDetachPoint": ["0aaeaacb5b4c1f15"]
+				}
+			}
+		},
+		"a43ca08cf140140a": {
+			"parent": "2934aef0c69275be",
+			"name": "VRConfig_Trigger",
+			"factory": "[assembly:/_pro/design/gamecore/vrhelpers.template?/vrconfig_trigger.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/design/gamecore/vrhelpers.template?/vrconfig_trigger.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_eAnimMode": {
+					"type": "EVRConfigAnimationMode",
+					"value": "EVRCAM_FullAnimationFreeze"
+				},
+				"m_eHeadAnchorMode": {
+					"type": "EVRConfigHeadAnchorMode",
+					"value": "EVRCHAM_HeadBone"
+				},
+				"m_eSpineIK": {
+					"type": "EVRIKElementMode",
+					"value": "EVRIKEM_Enabled"
+				},
+				"m_ePelvisIK": {
+					"type": "EVRIKElementMode",
+					"value": "EVRIKEM_Enabled"
+				},
+				"m_eLeftHandIK": {
+					"type": "EVRIKElementMode",
+					"value": "EVRIKEM_Disabled"
+				},
+				"m_eRightHandIK": {
+					"type": "EVRIKElementMode",
+					"value": "EVRIKEM_Enabled"
+				},
+				"m_EnabledInNeoVR": {
+					"type": "bool",
+					"value": false
+				}
+			}
+		},
+		"4205baad84cb7f79": {
+			"parent": "2934aef0c69275be",
+			"name": "TimerSimple",
+			"factory": "[assembly:/_pro/design/logic.template?/timersimple.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/design/logic.template?/timersimple.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"Delay time (ms)": {
+					"type": "int32",
+					"value": 3000
+				}
+			},
+			"events": {
+				"Out": {
+					"SetTrue": ["eed3fa565656e631"]
+				}
+			}
+		},
+		"c398fc4c043d4b54": {
+			"parent": "2934aef0c69275be",
+			"name": "Spatial 1",
+			"factory": "[modules:/zspatialentity.class].pc_entitytype",
+			"blueprint": "[modules:/zspatialentity.class].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": -164.00002416057356
+						},
+						"position": {
+							"x": -0.24300000071525574,
+							"y": -0.6970000267028809,
+							"z": -0.004999999888241291
+						}
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "2934aef0c69275be",
+					"postInit": true
+				}
+			}
+		},
+		"60c8d5a2e4f2e204": {
+			"parent": "2934aef0c69275be",
+			"name": "SetpieceHelper_FocusedInteraction_Logic",
+			"factory": "[assembly:/_pro/design/gamecore/setpiecehelpers.template?/setpiecehelper_focusedinteraction_logic.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/design/gamecore/setpiecehelpers.template?/setpiecehelper_focusedinteraction_logic.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"position": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						}
+					}
+				},
+				"m_sId": {
+					"type": "ZGuid",
+					"value": "ffaf8e4f-7aba-4d78-a09b-9727a1a4c490"
+				},
+				"m_bBlendOutCloth": {
+					"type": "bool",
+					"value": false
+				},
+				"m_bIsIllegal": {
+					"type": "bool",
+					"value": false
+				},
+				"m_RuntimeNetworkResourceID": {
+					"type": "ZRuntimeResourceID",
+					"value": {
+						"id": "[assembly:/animationnetworks/hitman01/disguiseacts/safezones/hm_disguise_hips_talk_landlinetelephone_100cm_loop.aln].pc_rtn",
+						"type": "weak"
+					}
+				},
+				"m_aValuesconditionsvisible": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": ["7aec6f8e25155d51"]
+				},
+				"m_aUIHighlightGeom": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": ["dbe368534f81b975"]
+				},
+				"OuterGlowTargets": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": ["8ebe7c9485ee98a1"]
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "c398fc4c043d4b54"
+				},
+				"m_pSafeZoneOrigin": {
+					"type": "SEntityTemplateReference",
+					"value": "c398fc4c043d4b54"
+				},
+				"m_sPromptText": {
+					"type": "ZString",
+					"value": "Call Super Targetman"
+				},
+				"m_rPromptTextResourceexit": {
+					"type": "ZRuntimeResourceID",
+					"value": {
+						"id": "[assembly:/localization/hitman6/conversations/ui/pro/setpieces.sweetmenutext?/setpieces_localization_prompt_hangup.sweetline].pc_sweetline",
+						"type": "normal"
+					}
+				},
+				"m_rPromptTextResourceenter": {
+					"type": "ZRuntimeResourceID",
+					"value": {
+						"id": "[assembly:/localization/hitman_campaign_demo/modtown.sweetmenutext?/prompt_call_super_targetman.sweetline].pc_sweetline",
+						"type": "normal"
+					}
+				},
+				"InteractionPoint": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": -16.000001884257724
+						},
+						"position": {
+							"x": 0,
+							"y": -0.5999999046325684,
+							"z": 1.2000000476837158
+						}
+					}
+				},
+				"m_rPromptTextPassiveResource": {
+					"type": "ZRuntimeResourceID",
+					"value": {
+						"id": "[assembly:/localization/hitman6/conversations/ui/pro/setpieces_names.sweetmenutext?/setpieces_localization_description_ljudmilavetrova.sweetline].pc_sweetline",
+						"type": "normal"
+					}
+				},
+				"MayLeaveConditions": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": ["eed3fa565656e631"],
+					"postInit": true
+				}
+			},
+			"events": {
+				"ObjectEvent01": {
+					"AttachLeftHand": ["0aaeaacb5b4c1f15"]
+				},
+				"ObjectEvent02": {
+					"In": ["56bcc60e925240c5"]
+				},
+				"ObjectEvent03": {
+					"TurnOn": ["dbe368534f81b975"],
+					"Send": ["5386587cabc69ccb"]
+				},
+				"OnLeaving": {
+					"TurnOff": ["dbe368534f81b975"],
+					"Stop": ["5386587cabc69ccb"]
+				},
+				"OnEntered": {
+					"In": ["4205baad84cb7f79"]
+				},
+				"OnEntering": {
+					"SetFalse": ["eed3fa565656e631"]
+				},
+				"InLoop": {
+					"Trigger": ["a43ca08cf140140a"]
+				}
+			},
+			"outputForwardings": {
+				"OnLeaving": {
+					"HangUp": ["2934aef0c69275be"]
+				},
+				"ObjectEvent03": {
+					"OnPhoneCall": ["2934aef0c69275be"]
+				}
+			}
+		},
+		"2934aef0c69275be": {
+			"parent": null,
+			"name": "Telephone_Call",
+			"factory": "[modules:/zcompositeentity.class].pc_entitytype",
+			"blueprint": "[modules:/zcompositeentity.class].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"position": {
+							"x": -4.23842191696167,
+							"y": 1.1074600219726562,
+							"z": 0
+						}
+					}
+				}
+			},
+			"inputForwardings": {
+				"ConversationDone": {
+					"DEBUG_ExitSafeZone": ["60c8d5a2e4f2e204"]
+				}
+			},
+			"propertyAliases": {
+				"m_bVisibleOnStartup": [
+					{
+						"originalProperty": "m_bVisibleOnStartup",
+						"originalEntity": "dbe368534f81b975"
+					}
+				],
+				"m_conditions": [
+					{
+						"originalProperty": "m_aValues",
+						"originalEntity": "7aec6f8e25155d51"
+					}
+				]
+			},
+			"exposedEntities": {
+				"DisguiseKeyword": {
+					"isArray": false,
+					"refersTo": [
+						{
+							"ref": "60c8d5a2e4f2e204",
+							"externalScene": null,
+							"exposedEntity": "DisguiseKeyword"
+						}
+					]
+				},
+				"IsInUse": {
+					"isArray": false,
+					"refersTo": [
+						{
+							"ref": "60c8d5a2e4f2e204",
+							"externalScene": null,
+							"exposedEntity": "IsInUse"
+						}
+					]
+				}
+			}
+		},
+		"a95ba1f41d5f3b6f": {
+			"parent": "2934aef0c69275be",
+			"name": "ValueBool_Poll",
+			"factory": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_poll.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_poll.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_rValueEntity": {
+					"type": "SEntityTemplateReference",
+					"value": {
+						"ref": "60c8d5a2e4f2e204",
+						"externalScene": null,
+						"exposedEntity": "IsInUse"
+					}
+				}
+			},
+			"outputForwardings": {
+				"PollTrue": {
+					"Started": ["2934aef0c69275be"]
+				}
+			}
+		},
+		"14a8f68f8951f31d": {
+			"parent": "2934aef0c69275be",
+			"name": "GameEventListener 2",
+			"factory": "[modules:/zgameeventlistenerentity.class].pc_entitytype",
+			"blueprint": "[modules:/zgameeventlistenerentity.class].pc_entityblueprint",
+			"properties": {
+				"m_eEvent": {
+					"type": "EGameEventType",
+					"value": "GET_SavegameRestored"
+				}
+			},
+			"events": {
+				"EventOccurred": {
+					"ResetToDetachPoint": ["0aaeaacb5b4c1f15"]
+				}
+			}
+		}
+	},
+	"propertyOverrides": [],
+	"overrideDeletes": [],
+	"pinConnectionOverrides": [],
+	"pinConnectionOverrideDeletes": [],
+	"externalScenes": [],
+	"quickEntityVersion": 3.2,
+	"extraFactoryReferences": [
+		{
+			"id": "[assembly:/_pro/environment/geometry/props/electronics/phone_stationary_a.wl2?/phone_stationary_station_a_00.prim].pc_prim",
+			"type": "normal"
+		},
+		{
+			"id": "[assembly:/_pro/environment/geometry/props/electronics/phone_stationary_a.wl2?/phone_stationary_station_a_00.prim].pc_coll",
+			"type": "normal"
+		}
+	],
+	"extraBlueprintReferences": [],
+	"comments": []
+}

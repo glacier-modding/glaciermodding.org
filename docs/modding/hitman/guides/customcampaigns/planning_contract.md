@@ -9,6 +9,14 @@ For this tutorial, we will go over creating a custom planning contract.
 
 Each custom mission scene will need a planning contract.
 
+:::info Under the hood
+If you've added the mission with the Campaign Editor, it has made this file already, in `shared/Planning Contracts/bank`, and there's nothing to do on this page. You can change the positions of the starting locations and stashes on the `Planning` page of the mission.
+
+There is one difference: the file below is a copy of the one of the original mission, so it also has its exits. The one from the editor starts without any, so the map in the planning screen doesn't show them. To add them, copy the `Exits` list from the original file.
+
+To do it by hand instead, follow these steps.
+:::
+
 ## Creating the Planning Contract file
 Let's use the Raccoon scene's planning contract as an example and modify it to fit our new scene.
 

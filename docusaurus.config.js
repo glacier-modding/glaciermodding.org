@@ -44,6 +44,10 @@ module.exports = {
                             to: "/navkit",
                         },
                         {
+                            label: "Hitman Campaign Editor",
+                            to: "/hitman-campaign-editor",
+                        },
+                        {
                             label: "ZHMModSDK",
                             to: "/zhmmodsdk",
                         },

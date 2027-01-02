@@ -12,9 +12,59 @@ The mission will take place in:
 
 And the name of the mission will be `Modtown Throwdown`.
 
-For this new mission we'll start it off relatively simple, just a flat floor with a small buildings and one NPCs. Since we've already covered creating and editing a mission in detail before, this time around will be a little more abbreviated. There are a lot of new things to cover since this will be a new location / destination as well, so this page will be a bit of a doozy!
+For this new mission we'll start it off relatively simple, just a flat floor with a small building and one NPC. Since we've already covered creating and editing a mission in detail before, this time around will be a little more abbreviated. There are a lot of new things to cover since this will be a new location / destination as well, so this page will be a bit of a doozy!
 
 > Remember to make small, incremental changes, and to save, deploy, launch the mission, and commit your changes if they are successful. Keep in mind that sometimes the mod will crash on deployment or mission launching if there is a resource that is being referenced but has not been created yet. If you have created all the required resources, double check all the factories and blueprints, and be wary of whether it includes the square brackets (`[` and `]`) and subsequent extension, and whether that extension includes the `pc_` or not.   
+
+## With the Campaign Editor
+First, we'll make everything that the menus need: the destination, the mission, its starting location and its target.
+
+1. On the `Campaigns` page, click `New mission`. For the name, enter `Modtown`, and for the destination, choose `New destination…`. Click `Add`.
+2. For the country, enter `Modlandia`, and for the city, `Modtown`. Click `Add the mission`, and the new mission opens.
+3. Change the title to `Modtown Throwdown mission`, and the briefing to `I need to take out Super Targetman.`
+4. Go to `Planning`, and add a starting location named `Outside`, with the description `47 has made his way outside in Modtown.`
+5. Go to `Characters`, and add `Super Targetman`, with the description `Super Targetman is the villain of Modlandia.` He doesn't do much yet, but he will later on, so add to that text whenever he gets a new habit that helps the player.
+6. Go back to the mission, and add a `New objective` for eliminating him, like in the [last mission](npc_new.md).
+7. Go to `Destinations`, open `Modtown`, and go to `Details`. Under `Mission location`, change the title to `Modtown Throwdown`.
+8. Click `Save`.
+
+![editor_destination.jpg](/img/customcampaigns/editor_destination.jpg)
+
+The images are still missing. The `Issues` page lists them, and `Show` takes you to the place where you can choose each one:
+
+![editor_issues.jpg](/img/customcampaigns/editor_issues.jpg)
+
+For now, let's reuse the ones from the bank mission. When you have pictures of your own, this is how large they should be:
+
+| Image | Size |
+|---|---|
+| Tiles, starting locations and characters | 693 x 517 |
+| Backgrounds | Large enough for the whole screen, such as 1920 x 1080 |
+
+The mission also needs an exit, which the editor can't add yet. Open the planning contract in the `shared/Planning Contracts/modtown` folder. It's the only file in there. Change its `Exits` list to this:
+```json
+	"Exits": [
+		{
+			"id": "[NEW GENERATED EXIT UUID]",
+			"WorldTransform": "0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0",
+			"RequireKey": false
+		}
+	],
+```
+Replace `[NEW GENERATED EXIT UUID]` with a new UUID generated using GlacierKit. The exit then shows on the `Planning` page of the mission, too.
+
+Then go on with [Creating a new Scene and Scenario](#creating-a-new-scene-and-scenario). You'll need these UUIDs for it. Click on one in the editor to copy it:
+
+| In this guide | In the editor |
+|---|---|
+| The starting location's UUID | `Repository`, on the `Planning` page of the mission |
+| The exit's UUID | Under `Exits`, on the same page |
+| Super Targetman's UUID, and the one of his outfit | `Repository` and `Outfit`, on the `Characters` page |
+| The hash of the planning contract, `001421449C722898` | The name of the planning contract's file, without `.JSON` |
+
+:::info Under the hood
+The next sections show what the editor has added to the files. To do it by hand instead, follow these steps.
+:::
 
 ## Adding a new Location and Parent Location
 Since we are making a new mission from scratch, not based on any existing mission, let's also make a new Location and Parent Location for it, so that it will show up in the Destinations tab. This mainly involves updating the manifest and unlockables, and adding some new images.
@@ -32,7 +82,7 @@ Let's open the `manifest.json` file and add some new entries to the end of the `
       "UI_STARTING_LOCATION_MODTOWN_OUTSIDE_DEFAULT_NAME": { "english": "Outside" },
       "UI_STARTING_LOCATION_MODTOWN_OUTSIDE_DESC": { "english": "47 has made his way outside in Modtown." },
       "NPC_SUPER_TARGETMAN_NAME": { "english": "Super Targetman" },
-      "NPC_SUPER_TARGETMAN_DESC": { "english": "Super Targetman is the villian of Modlandia." }
+      "NPC_SUPER_TARGETMAN_DESC": { "english": "Super Targetman is the villain of Modlandia." }
 ```
 
 ## Updating the repository file
@@ -75,7 +125,7 @@ Click on the `New item` button again. In the new item, replace the contents with
 {
 	"CharacterSetIndex": 0.0,
 	"Description": "Super Targetman",
-	"Description_LOC": "actor_description",
+	"Description_LOC": "NPC_SUPER_TARGETMAN_DESC",
 	"Image": "images/campaign_demo/modtown/super_targetman.jpg",
 	"Name": "Super Targetman",
 	"Outfit": "[NEW OUTFIT REPOSITORY ENTRY UUID]",
@@ -84,6 +134,8 @@ Click on the `New item` button again. In the new item, replace the contents with
 }
 ```
 Replace `[NEW OUTFIT REPOSITORY ENTRY UUID]` with the UUID of the new outfit repository entry.
+
+`NPC_SUPER_TARGETMAN_DESC` is his intel, which we've just added to the `manifest.json` file. He doesn't do much yet, but he will later on, so add to that text whenever he gets a new habit that helps the player.
 
 We will need to add a new image: `images/campaign_demo/modtown/super_targetman.jpg`, which should have a resolution of 693 x 517.
 
@@ -183,7 +235,7 @@ Replace `[NEW GENERATED UUID]` with a newly generated UUID using GlacierKit.
 
 Replace `[ANOTHER NEW GENERATED UUID]` with a different newly generated UUID using GlacierKit.
 
-We will also need two more new images here: `images/locations/modtown/tile.jpg`, which should have a resolution of 693 x 517, and `images/locations/modtown/background.jpg`, which should be big enough to fit fullscreen (something like 1920 x 1080).
+We will also need two more new images here: `images/campaign_demo/modtown/tile.jpg`, which should have a resolution of 693 x 517, and `images/campaign_demo/modtown/background.jpg`, which should be big enough to fit fullscreen (something like 1920 x 1080).
 
 For now let's also reuse the `tile.jpg` file from the bank mission:  
 ![bank_tile.jpg](/img/customcampaigns/bank_tile.jpg)
@@ -194,7 +246,8 @@ And the `campaign_demo_tile.jpg` file from the campaign folder:
 Let's also create a new unlockable for the starting location. Click the `New item`. On the new item, set the contents to:
 ```json
 {
-  "Id": "STARTING_LOCATION_OUTSIDE",
+  "Id": "STARTING_LOCATION_MODTOWN_OUTSIDE",
+  "Guid": "[NEW GENERATED UUID]",
   "Type": "access",
   "Subtype": "startinglocation",
   "RMTPrice": -1,
@@ -214,6 +267,10 @@ Let's also create a new unlockable for the starting location. Click the `New ite
 ```
 
 Replace `[NEW GENERATED UUID]` with a new UUID generated with GlacierKit.
+
+Replace `[NEW STARTING LOCATION REPOSITORY ENTRY UUID]` with the UUID of the `Outside Starting Location` entry in the repository file.
+
+Press the save button.
 
 The next steps are similar to what we did for the bank mission, so let's just quickly go through them.
 
@@ -338,7 +395,7 @@ Right-click on the `shared/Mission Contracts` folder, click `New file`, and set 
         "GameChangerReferences": []
     },
     "Metadata": {
-        "Id": "[ANOTHER NEW GENERATED UUID]",
+        "Id": "[MISSION UUID FROM THE STORY CONFIG]",
         "IsPublished": true,
         "Title": "UI_MODTOWN_TITLE",
         "Description": "UI_MODTOWN_DESC",
@@ -359,7 +416,9 @@ Right-click on the `shared/Mission Contracts` folder, click `New file`, and set 
     "SMF": {}
 }
 ```
-Replace `[NEW GENERATED UUID]` and `[ANOTHER NEW GENERATED UUID]` with newly generated UUIDs using GlacierKit.
+Replace `[NEW GENERATED UUID]` with a newly generated UUID using GlacierKit.
+
+Replace `[MISSION UUID FROM THE STORY CONFIG]` with the UUID that you've just added to the `storyconfig.JSON.patch.json` file. They have to be the same, as that's how the campaign finds the mission.
 
 Replace `[TARGET'S UUID]` with the new target's repository entry UUID.  
 
@@ -898,8 +957,7 @@ Let's find Super Targetman a new head! In the `Game content` tab search for `hea
 Click on the head you'd like and click `Open in editor`, and switch to the `Metadata` tab. Copy the `Factory` value and switch back to the `outfit_super_targetman_v0.entity.json` file and paste it into the `Head_SuperTargetman` node's `factory` field. Switch back to the `head_hippowhisperer` resource and copy the `Blueprint` value and switch back to the `outfit_super_targetman_v0.entity.json` file and paste it into the `Head_SuperTargetman` node's `blueprint` field.  
 
 Next, switch to the `Metadata` tab. In the `Factory` text field enter:  
-`[assembly:/_pro/characters/templates/hitman_campaign_demo/outfit_super_targetman_actor_v0.entitytemplate].pc_entitytemplate
-`  
+`[assembly:/_pro/characters/templates/hitman_campaign_demo/outfit_super_targetman_actor_v0.entitytemplate].pc_entitytemplate`  
 In the `Blueprint` text field enter:  
 `[assembly:/_pro/characters/templates/hitman_campaign_demo/outfit_super_targetman_actor_v0.entitytemplate].pc_entityblueprint`  
 
@@ -934,7 +992,7 @@ If the game crashes when you start a mission, there may be an issue with the IOI
 
 For instance, if the `scenario_modtown.entity.json` file has `scenario_modtown.entity` in its `Factory` instead of `scenario_modtown.brick`, the scene refers to a brick that doesn't exist. In this instance, the fix would be to open the `scenario_modtown.entity.json` file and in the Metadata tab, correct the IOI string.
 
-Double check that all the IOI strings are what you expect, for instance, that each entity has both a factory and a blueprint, and that there were no copy-paste errors. To see every IOI string of the mod, search the whole folder for `hitman_campaign_demo` in WebStorm (`Edit > Find > Find in Files`).
+Double check that all the IOI strings are what you expect, for instance, that each entity has both a factory and a blueprint, and that there were no copy-paste errors. To see every IOI string of the mod, search the whole folder for `hitman_campaign_demo` in your text editor (`Ctrl+Shift+F` in VSCode and WebStorm).
 
 Also be sure that any Hex hashes you use match the IOI string that you are expecting.
 
@@ -1049,7 +1107,7 @@ Let's use these entities:
 
 In GlacierKit, if the `Game content` tab, search for `scenario_gecko.brick` and click on it, click on the `Open in Editor` button and in the `Tree` view, search for `penthouse_wall_interior_6x4_a`. Right-click on one of the entities and click `Clipboard > Copy`.  
 ![dubai_scenario_copying_a_wall.jpg](/img/customcampaigns/dubai_scenario_copying_a_wall.jpg)
-Switch back to the `scenario_modland.entity.json` file and on the tree view, right-click in the `Environment > 000_Outside > Geometry > House` node and click `Clipboard > paste`.
+Switch back to the `scenario_modtown.entity.json` file and on the tree view, right-click in the `Environment > 000_Outside > Geometry > House` node and click `Clipboard > paste`.
 
 Click on the new node and set the `m_eidParent` value to the entity id of the `House` entity. Set the `position` object to:
 ```json
@@ -1069,7 +1127,7 @@ And the `rotation` object to:
 ```
 Right-click this new node, and click `Clipboard > Copy`, and paste five more copies of this node into the `House` node.
 
-Switch back to `scenario_gecko.brick` and search for `penthouse_wall_door_interior_6x2_a`, and similarly copy and paste one of these entities into the `scenario_modland.entity.json` file and set the `m_eidParent` value to the entity id of the `House` entity. Set the `rotation` to all zeros like before and the `position` object to:
+Switch back to `scenario_gecko.brick` and search for `penthouse_wall_door_interior_6x2_a`, and similarly copy and paste one of these entities into the `scenario_modtown.entity.json` file and set the `m_eidParent` value to the entity id of the `House` entity. Set the `rotation` to all zeros like before and the `position` object to:
 ```json
 "position": {
     "x": 5.0,

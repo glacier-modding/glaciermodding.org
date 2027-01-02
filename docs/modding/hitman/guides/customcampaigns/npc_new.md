@@ -6,7 +6,31 @@ description: Creating a new NPC
 # Creating a new NPC
 For this tutorial, we will go over how to create a new NPC that will be used as a target.
 
-Building off our Bank mission, let's make a new target named `Target McTargetface`. First we'll need to update the `manifest.json` file to add some `localisation` strings.
+Building off our Bank mission, let's make a new target named `Target McTargetface`. First he needs an entry in the repository, and an objective in the mission.
+
+## With the Campaign Editor
+1. Go to `Characters`, click `New character`, enter `Target McTargetface`, and click `Add`.
+2. Click on the description, and change it to `Target McTargetface is the new CEO of the Milton-Fitzpatrick Bank.` This is the intel about the target, which the player can read in the mission menu and in the notebook. So write down there what a player should know: who this is, what they do, and where they go.
+3. Give him an image. You can use this placeholder:  
+   ![target_mc_targetface_template.jpg](/img/customcampaigns/target_mc_targetface_template.jpg)
+4. Go to `Campaigns`, open the `Bank mission`, and click `New objective`.
+5. For `What to do`, choose `Eliminate someone`, and click `Next`. For `Who`, choose `Target McTargetface`, and click `Add`.
+6. Click `Save`.
+
+![editor_objective.jpg](/img/customcampaigns/editor_objective.jpg)
+
+On the `Characters` page, he has two UUIDs. We need both of them on this page, so you can copy them from there:
+
+| In the editor | In this guide |
+|---|---|
+| `Repository` | The NPC's UUID, for the `RepositoryId` of the NPC |
+| `Outfit` | The outfit's UUID, for the `m_OutfitRepositoryID` of the NPC and the `m_sId` of the outfit |
+
+The outfit and the NPC himself are in the scene, so we'll make those in GlacierKit. Go on with [Creating a new Outfit file](#creating-a-new-outfit-file).
+
+:::info Under the hood
+The next sections show what the editor has added to the files: the texts, two entries in the repository, and the objective. To do it by hand instead, follow these steps.
+:::
 
 ## Updating the Manifest file 
 Our new NPC needs to have a name and description added to the manifest file so that the menus will be able to display them.
@@ -20,7 +44,6 @@ In full, it should now look like this:
 ```json
     "localisation": {
       "UI_HITMAN_CAMPAIGN_DEMO": { "english": "Hitman Campaign Demo" },
-      "UI_STORY": { "english": "Story" },
       "UI_BANK_DESC": { "english": "I need to take out Target McTargetface." },
       "UI_BANK_TITLE": { "english": "Bank mission" },
       "UI_STARTING_LOCATION_BANK_CEO_OFFICE_DEFAULT_NAME": { "english": "CEO's Office" },
@@ -33,7 +56,7 @@ In full, it should now look like this:
 Press the save button.
 
 ## Adding Repository entries for the NPC and Outfit 
-In GlacierKit, open the `campaign_demo.repository.json` file.
+In GlacierKit, open the `hitman_campaign_demo.repository.json` file.
 
 Let's create our outfit repository entry. Click the `New item` button, select the new item, and set the `Editor` text to be:
 ```json
@@ -55,7 +78,7 @@ Now let's create our NPC repository entry. Click the `New item` button and set t
 {
 	"CharacterSetIndex": 0.0,
 	"Description": "Target McTargetface",
-	"Description_LOC": "actor_description",
+	"Description_LOC": "NPC_TARGET_MCTARGETFACE_DESC",
 	"Image": "images/campaign_demo/bank/target_mc_targetface.jpg",
 	"Name": "Target McTargetface",
 	"Outfit": "[NEW TARGET'S OUTFIT UUID]",
@@ -63,6 +86,8 @@ Now let's create our NPC repository entry. Click the `New item` button and set t
 	"Tile": "images/campaign_demo/bank/target_mc_targetface.jpg"
 }
 ```
+
+`Description_LOC` is the intel about the target, which the player can read in the mission menu and in the notebook. It's the name of the text that we've just added to the `manifest.json` file, so write down there what a player should know: who this is, what they do, and where they go.
 
 Copy the id of the new outfit repository entry from under the `Editor` header text and paste it into the `Outfit` field of the new NPC entry.
 
@@ -118,25 +143,25 @@ Switch to the `Tree` view.
 
 Let's copy an outfit from the New York outfits and modify it. For this example, we'll use the Mateo NPC outfit.
 
-Go to the `Game content` tab and search for `outfit_` and check the `Separete tree by partition` checkbox. Scroll down to the `greedy > assembly > _pro > characters > templates > raccoon > char_raccoon_unique.template?` folder and expand it. Click on the `outfit_raccoon_unique_headofsecurity_m_actor_v0.entitytemplate` node and click the `Open in editor` button.
+Go to the `Game content` tab and search for `outfit_` and check the `Separate tree by partition` checkbox. Scroll down to the `greedy > assembly > _pro > characters > templates > raccoon > char_raccoon_unique.template?` folder and expand it. Click on the `outfit_raccoon_unique_headofsecurity_m_actor_v0.entitytemplate` node and click the `Open in editor` button.
 
 On the `Tree` tab, right-click on the root `OUTFIT_Raccoon_Unique_HeadOfSecurity_M_Actor_v0` node and click `Clipboard > Copy`.
 
 Switch back to the `outfit_target_mctargetface_v0.entity.json` file. Right-click on the `Scene` and click `Clipboard > Paste`.
 
-Now it is a child node of the `Scene` node, but we actually want it at the root. Drag the `OUTFIT_Raccoon_Unique_Lieutenant_M_Actor_v0` node to the root of the tree. It will now be on the same level as the `Scene` node.
+Now it is a child node of the `Scene` node, but we actually want it at the root. Drag the `OUTFIT_Raccoon_Unique_HeadOfSecurity_M_Actor_v0` node to the root of the tree. It will now be on the same level as the `Scene` node.
 
 We also need to set this node to be the root entity. Click on the new entity, and copy the entity id from under the `Editor` panel header text.
 
-Switch to the `Metadata` tab. Replace the value into the `Root entity` text field with the id you copied.
+Switch to the `Metadata` tab. Replace the value in the `Root entity` text field with the id you copied.
 
 Switch back to the `Tree` tab and delete the `Scene` node.
 
-Click on the `OUTFIT_Raccoon_Unique_Lieutenant_M_Actor_v0` node and change the name field to `OUTFIT_TargetMcTargetface_Actor_v0`.
+Click on the `OUTFIT_Raccoon_Unique_HeadOfSecurity_M_Actor_v0` node and change the name field to `OUTFIT_TargetMcTargetface_Actor_v0`.
 
 ## Modifying an existing outfit
 
-Let's delete Mateo's badge. Expand the `OUTFIT_Raccoon_Unique_Lieutenant_M_Actor_v0` node. If we expand the `Spine2_Attacher_01` node, we can see that the badge is a child node of that. Right-click the `Spine2_Attacher_01` node and click `Delete`.
+Let's delete Mateo's badge. Expand the `OUTFIT_TargetMcTargetface_Actor_v0` node. If we expand the `Spine2_Attacher_01` node, we can see that the badge is a child node of that. Right-click the `Spine2_Attacher_01` node and click `Delete`.
 
 Let's also delete Mateo's walkie-talkie. As with the Spine attacher, the Pelvis Attacher has the walkie-talkie as a child node. Right-click the `Pelvis_Attacher` node and click `Delete`.
 
@@ -169,9 +194,9 @@ and set the `Blueprint` to:
 Switch to the `Tree` view.
 
 ## Copying an existing character set
-Let's copy the charset for Fabien and modify it.
+Let's copy the charset for Mateo and modify it.
 
-Go to the `Game content` tab and search for `charset_` and check the `Separete tree by partition` checkbox. Scroll down to the `greedy > assembly > _pro > characters > templates > raccoon > char_raccoon_unique.template?` folder and expand it. Click on the `charset_raccoon_unique_headofsecurity_m.entitytemplate` node and click the `Open in editor` button. Switch to the `Tree` view.
+Go to the `Game content` tab and search for `charset_` and check the `Separate tree by partition` checkbox. Scroll down to the `greedy > assembly > _pro > characters > templates > raccoon > char_raccoon_unique.template?` folder and expand it. Click on the `charset_raccoon_unique_headofsecurity_m.entitytemplate` node and click the `Open in editor` button. Switch to the `Tree` view.
 
 Right-click on the `CHARSET_Raccoon_Unique_HeadOfSecurity_M` node and click `Clipboard > Copy`.
 
@@ -181,7 +206,7 @@ Now it is a child node of the `Scene` node, but we actually want it at the root.
 
 We also need to set this node to be the root entity. Click the new entity, and copy the entity id from under the `Editor` panel header text.
 
-Switch to the `Metadata` tab. Replace the value into the `Root entity` text field with the id you copied.
+Switch to the `Metadata` tab. Replace the value in the `Root entity` text field with the id you copied.
 
 Switch back to the `Tree` tab and delete the `Scene` node.
 
@@ -311,7 +336,7 @@ Replace the `factory` and `blueprint` lines with this:
 	"blueprint": "[assembly:/_pro/characters/templates/hitman_campaign_demo/charset_target_mctargetface.entitytemplate].pc_entityblueprint"
 ```
 
-Copy the id of the new `CHARSET_TargetMcTargetface` entity and in the `Target McTargetface` entity, paste it into the `m_aCharSet` value array. It should look something like this:
+Copy the id of the new `CHARSET_TargetMcTargetface` entity and in the `Target McTargetface` entity, paste it into the `m_aCharSets` value array. It should look something like this:
 ```json
     "m_aCharSets": {
       "type": "TArray<SEntityTemplateReference>",
@@ -472,8 +497,7 @@ Now that we have the mission fully setup, let's replace our template screenshots
 > Updated `target_mc_targetface.jpg`
 
 ## Making a new release
-
-Now would be a good time to make a new GitHub release. Follow a similar procedure as we did on the [Committing to GitHub](github_commit) page.
+Now would be a good time to make a new version of the mod. On the `Git` tab of GlacierKit, choose `New feature` for the type, enter a message such as `add the target of the bank mission`, and click `Commit and sync`, as described on the [Saving Your Work with Git](github_commit.md) page.
 
 ## Next Steps
 Now let's make a whole new mission from scratch.

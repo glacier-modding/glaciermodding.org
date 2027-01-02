@@ -1,0 +1,1030 @@
+{
+	"factory": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/tall_grass.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/tall_grass.entitytemplate].pc_entityblueprint",
+	"subType": "template",
+	"rootEntity": "7d39904d1dbec536",
+	"subEntities": {
+		"5c9a0a17bc8ea317": {
+			"parent": "7d39904d1dbec536",
+			"name": "ValueInt_Comparator",
+			"factory": "[assembly:/_pro/design/logic/valueint.template?/valueint_comparator.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/design/logic/valueint.template?/valueint_comparator.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_rFirstValueInt": {
+					"type": "SEntityTemplateReference",
+					"value": "8fac6e0a262e7cad",
+					"postInit": true
+				},
+				"m_rSecondValueInt": {
+					"type": "SEntityTemplateReference",
+					"value": "e98d53141c1c04d6",
+					"postInit": true
+				}
+			},
+			"events": {
+				"OnFalse": {
+					"SetTrue": [
+						"530833b804752dae"
+					]
+				},
+				"OnTrue": {
+					"SetFalse": [
+						"530833b804752dae"
+					]
+				}
+			}
+		},
+		"8f3810df1507b80a": {
+			"parent": "7d39904d1dbec536",
+			"name": "VegetationLVA",
+			"factory": "[modules:/zvegetationlvacontextentity.class].pc_entitytype",
+			"blueprint": "[modules:/zvegetationlvacontextentity.class].pc_entityblueprint",
+			"properties": {
+				"m_Areas": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": [
+						"7aa29e510d518663"
+					],
+					"postInit": true
+				}
+			}
+		},
+		"c63ac1b427812d85": {
+			"parent": "7d39904d1dbec536",
+			"name": "VolumeBox 10",
+			"factory": "[modules:/zboxvolumeentity.class].pc_entitytype",
+			"blueprint": "[modules:/zboxvolumeentity.class].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 102.8721971306371
+						},
+						"position": {
+							"x": 0.061507999897003174,
+							"y": 0.048781998455524445,
+							"z": 0.6155380010604858
+						}
+					}
+				},
+				"m_vGlobalSize": {
+					"type": "SVector3",
+					"value": {
+						"x": 6.291450023651123,
+						"y": 3.4071199893951416,
+						"z": 1.6740599870681763
+					}
+				},
+				"m_bNegativeZ": {
+					"type": "bool",
+					"value": true
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "7d39904d1dbec536",
+					"postInit": true
+				}
+			}
+		},
+		"29be994b6740ec13": {
+			"parent": "7d39904d1dbec536",
+			"name": "VolumeShape",
+			"factory": "[modules:/zvolumeshapeentity.class].pc_entitytype",
+			"blueprint": "[modules:/zvolumeshapeentity.class].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": -32.04215329054556
+						},
+						"position": {
+							"x": -0.6373209953308105,
+							"y": -0.11578399688005447,
+							"z": 0
+						}
+					}
+				},
+				"m_aControlPoints": {
+					"type": "TArray<SVector3>",
+					"value": [
+						{
+							"x": 3.0444700717926025,
+							"y": 2.634000062942505,
+							"z": -1.6450900147901848e-05
+						},
+						{
+							"x": 1.9121299982070923,
+							"y": 3.283329963684082,
+							"z": -2.980230055982247e-05
+						},
+						{
+							"x": 0.31953299045562744,
+							"y": 3.514090061187744,
+							"z": -3.790860137087293e-05
+						},
+						{
+							"x": -1.718309998512268,
+							"y": 2.7149500846862793,
+							"z": -3.218650090275332e-05
+						},
+						{
+							"x": -2.8480100631713867,
+							"y": 1.314170002937317,
+							"z": -2.1696099793189205e-05
+						},
+						{
+							"x": -3.1390700340270996,
+							"y": -0.6386929750442505,
+							"z": -3.790860137087293e-05
+						},
+						{
+							"x": -2.5045199394226074,
+							"y": -2.36122989654541,
+							"z": -4.6491601096931845e-05
+						},
+						{
+							"x": -1.1083400249481201,
+							"y": -3.5703399181365967,
+							"z": -2.884860077756457e-05
+						},
+						{
+							"x": 0.7670999765396118,
+							"y": -3.9548099040985107,
+							"z": -4.696850010077469e-05
+						},
+						{
+							"x": 2.6423699855804443,
+							"y": -3.3750998973846436,
+							"z": -3.314020068501122e-05
+						},
+						{
+							"x": 3.988830089569092,
+							"y": -1.911679983139038,
+							"z": -2.0742400010931306e-05
+						},
+						{
+							"x": 4.373499870300293,
+							"y": -0.3312230110168457,
+							"z": -4.3153799197170883e-05
+						},
+						{
+							"x": 4.016829967498779,
+							"y": 1.3380999565124512,
+							"z": -2.7894999220734462e-05
+						}
+					]
+				},
+				"m_bFlipSurfaceNormal": {
+					"type": "bool",
+					"value": false
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "7d39904d1dbec536",
+					"postInit": true
+				}
+			}
+		},
+		"398034ee2d4fc483": {
+			"parent": "7d39904d1dbec536",
+			"name": "TimerSimple",
+			"factory": "[assembly:/_pro/design/logic.template?/timersimple.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/design/logic.template?/timersimple.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"Delay time (ms)": {
+					"type": "int32",
+					"value": 500
+				}
+			},
+			"events": {
+				"Out": {
+					"Stop": [
+						"6ab2c5216a694e11"
+					]
+				}
+			}
+		},
+		"aa58896fa90357e5": {
+			"parent": "7d39904d1dbec536",
+			"name": "play_fs_sweetener_bush_start",
+			"factory": "[modules:/zaudioevententity.class].pc_entitytype",
+			"blueprint": "[modules:/zaudioevententity.class].pc_entityblueprint",
+			"properties": {
+				"m_pMainEvent": {
+					"type": "ZRuntimeResourceID",
+					"value": {
+						"id": "[assembly:/sound/wwise/exportedwwisedata/events/footsteps/play_fs_sweetener_bush_start.wwiseevent].pc_wwisebank",
+						"type": "normal"
+					}
+				},
+				"m_eCullingBehavior": {
+					"type": "AudioEventCullingBehavior",
+					"value": "NoAutoSendStop"
+				},
+				"m_bUseOcclusionForCulling": {
+					"type": "bool",
+					"value": true
+				}
+			}
+		},
+		"e98d53141c1c04d6": {
+			"parent": "7d39904d1dbec536",
+			"name": "ValueInt_Basic_01",
+			"factory": "[assembly:/_pro/design/logic/valueint.template?/valueint_basic.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/design/logic/valueint.template?/valueint_basic.entitytemplate].pc_entityblueprint"
+		},
+		"7aa29e510d518663": {
+			"parent": "7d39904d1dbec536",
+			"name": "LVA1",
+			"factory": "[modules:/zaiareaentity.class].pc_entitytype",
+			"blueprint": "[modules:/zaiareaentity.class].pc_entityblueprint",
+			"properties": {
+				"m_aAreaVolumes": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": [
+						"29be994b6740ec13"
+					]
+				},
+				"m_rParentArea": {
+					"type": "SEntityTemplateReference",
+					"value": null
+				}
+			}
+		},
+		"e9fe01a103c3c252": {
+			"parent": "7d39904d1dbec536",
+			"name": "VolumeSphere",
+			"factory": "[modules:/zspherevolumeentity.class].pc_entitytype",
+			"blueprint": "[modules:/zspherevolumeentity.class].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"position": {
+							"x": 0.13511699438095093,
+							"y": 0.02392599917948246,
+							"z": 6.000000212225132e-06
+						}
+					}
+				},
+				"m_fRadius": {
+					"type": "float32",
+					"value": 3.5
+				},
+				"m_bForceVisible": {
+					"type": "bool",
+					"value": false
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "7d39904d1dbec536",
+					"postInit": true
+				}
+			}
+		},
+		"530833b804752dae": {
+			"parent": "7d39904d1dbec536",
+			"name": "ValueBool_47Notstandingstill",
+			"factory": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_basic.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_basic.entitytemplate].pc_entityblueprint",
+			"events": {
+				"OnFalse": {
+					"Stop": [
+						"6ab2c5216a694e11"
+					],
+					"SetTrue": [
+						"752caf536c103373"
+					]
+				}
+			}
+		},
+		"a794fcafab480aa7": {
+			"parent": "7d39904d1dbec536",
+			"name": "HM5HMStateSoundController",
+			"factory": "[modules:/zhm5hmstatesoundcontroller.class].pc_entitytype",
+			"blueprint": "[modules:/zhm5hmstatesoundcontroller.class].pc_entityblueprint",
+			"events": {
+				"HMMovementIndex": {
+					"SetValue": [
+						"8fac6e0a262e7cad"
+					]
+				}
+			}
+		},
+		"530af16ac3e31586": {
+			"parent": "7d39904d1dbec536",
+			"name": "PFObstacle",
+			"factory": "[modules:/zpfobstacleentity.class].pc_entitytype",
+			"blueprint": "[modules:/zpfobstacleentity.class].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 21.920944671458557
+						},
+						"position": {
+							"x": 0.16058699786663055,
+							"y": -0.046112000942230225,
+							"z": 0.5199750065803528
+						}
+					}
+				},
+				"m_vGlobalSize": {
+					"type": "SVector3",
+					"value": {
+						"x": 7.108839988708496,
+						"y": 7.346089839935303,
+						"z": 1.812000036239624
+					}
+				},
+				"m_fPenaltyMultiplier": {
+					"type": "float32",
+					"value": 8
+				},
+				"m_bEnabled": {
+					"type": "bool",
+					"value": false
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "7d39904d1dbec536",
+					"postInit": true
+				}
+			}
+		},
+		"a745e13211a2d24f": {
+			"parent": "7d39904d1dbec536",
+			"name": "VolumeTriggerCharacterFootstepSweetener_Bush",
+			"factory": "[assembly:/templates/sound/customsoundtemplates.template?/volumetriggercharacterfootstepsweetener.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/templates/sound/customsoundtemplates.template?/volumetriggercharacterfootstepsweetener.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_sKeyword": {
+					"type": "ZString",
+					"value": "FOLEY_FSSWEET_BUSH"
+				},
+				"m_bEnabled": {
+					"type": "bool",
+					"value": true
+				},
+				"Change_Probability": {
+					"type": "bool",
+					"value": false
+				},
+				"m_TriggerOnHitman": {
+					"type": "bool",
+					"value": false
+				},
+				"m_Boxes": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": [
+						"c63ac1b427812d85"
+					],
+					"postInit": true
+				}
+			}
+		},
+		"8fac6e0a262e7cad": {
+			"parent": "7d39904d1dbec536",
+			"name": "ValueInt_Basic",
+			"factory": "[assembly:/_pro/design/logic/valueint.template?/valueint_basic.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/design/logic/valueint.template?/valueint_basic.entitytemplate].pc_entityblueprint"
+		},
+		"b0a5302d82d3004c": {
+			"parent": "7d39904d1dbec536",
+			"name": "VolumeTriggerCharacter_47EnterBush",
+			"factory": "[assembly:/templates/markup/volumetrigger.template?/volumetriggercharacter.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/templates/markup/volumetrigger.template?/volumetriggercharacter.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_Boxes": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": [
+						"c63ac1b427812d85"
+					]
+				},
+				"m_Spheres": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": [
+						"e9fe01a103c3c252"
+					]
+				}
+			},
+			"events": {
+				"OnFalse": {
+					"SetTrue": [
+						"752caf536c103373"
+					],
+					"In": [
+						"398034ee2d4fc483"
+					],
+					"Send": [
+						"f975af000f1c41c1"
+					]
+				}
+			}
+		},
+		"b90c41fdb50bc829": {
+			"parent": "7d39904d1dbec536",
+			"name": "3DAE_Llama_Bush",
+			"factory": "[assembly:/templates/sound/wwise/soundentities.template?/3daudioemitter.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/templates/sound/wwise/soundentities.template?/3daudioemitter.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": -32.04215329054556
+						},
+						"position": {
+							"x": -0.15259699523448944,
+							"y": -0.3961470127105713,
+							"z": 0.7571409940719604
+						}
+					}
+				},
+				"m_bUseRaycastObstruction": {
+					"type": "bool",
+					"value": false
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "7d39904d1dbec536",
+					"postInit": true
+				},
+				"m_ObstructionShapeRoot": {
+					"type": "SEntityTemplateReference",
+					"value": "7d39904d1dbec536",
+					"postInit": true
+				}
+			},
+			"subsets": {
+				"AudioEmitters": [
+					"7d39904d1dbec536"
+				]
+			}
+		},
+		"6ab2c5216a694e11": {
+			"parent": "7d39904d1dbec536",
+			"name": "play_fs_sweetener_bush_loop",
+			"factory": "[modules:/zaudioevententity.class].pc_entitytype",
+			"blueprint": "[modules:/zaudioevententity.class].pc_entityblueprint",
+			"properties": {
+				"m_pMainEvent": {
+					"type": "ZRuntimeResourceID",
+					"value": {
+						"id": "[assembly:/sound/wwise/exportedwwisedata/events/footsteps/play_fs_sweetener_bush_loop.wwiseevent].pc_wwisebank",
+						"type": "normal"
+					}
+				},
+				"m_aEmitters": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": [
+						"b90c41fdb50bc829"
+					]
+				},
+				"m_fTransitionTime": {
+					"type": "float32",
+					"value": 1.5
+				},
+				"m_eCullingBehavior": {
+					"type": "AudioEventCullingBehavior",
+					"value": "AutoSendStopAfterTriggered"
+				},
+				"m_bUseOcclusionForCulling": {
+					"type": "bool",
+					"value": false
+				},
+				"m_eTransitionCurve": {
+					"type": "AudioCurve",
+					"value": "AudioCurve_Exp3"
+				}
+			},
+			"events": {
+				"Duration": {
+					"SetFalse": [
+						"752caf536c103373"
+					]
+				}
+			}
+		},
+		"f975af000f1c41c1": {
+			"parent": "7d39904d1dbec536",
+			"name": "play_fs_sweetener_bush_end",
+			"factory": "[modules:/zaudioevententity.class].pc_entitytype",
+			"blueprint": "[modules:/zaudioevententity.class].pc_entityblueprint",
+			"properties": {
+				"m_pMainEvent": {
+					"type": "ZRuntimeResourceID",
+					"value": {
+						"id": "[assembly:/sound/wwise/exportedwwisedata/events/footsteps/play_fs_sweetener_bush_end.wwiseevent].pc_wwisebank",
+						"type": "normal"
+					}
+				},
+				"m_aEmitters": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": [
+						"b90c41fdb50bc829"
+					]
+				},
+				"m_eCullingBehavior": {
+					"type": "AudioEventCullingBehavior",
+					"value": "NoAutoSendStop"
+				},
+				"m_bUseOcclusionForCulling": {
+					"type": "bool",
+					"value": true
+				}
+			}
+		},
+		"6d6bcb6f9a208cf7": {
+			"parent": "7d39904d1dbec536",
+			"name": "ValueBool_Operation",
+			"factory": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_operation.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_operation.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_aValues": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": [
+						"b0a5302d82d3004c",
+						"530833b804752dae"
+					]
+				}
+			},
+			"events": {
+				"OnTrue": {
+					"Poll": [
+						"a53a1dbd13fcf957"
+					]
+				}
+			}
+		},
+		"752caf536c103373": {
+			"parent": "7d39904d1dbec536",
+			"name": "ValueBool_Basic",
+			"factory": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_basic.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_basic.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_bValue": {
+					"type": "bool",
+					"value": true
+				}
+			}
+		},
+		"a53a1dbd13fcf957": {
+			"parent": "7d39904d1dbec536",
+			"name": "ValueBool_Poll",
+			"factory": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_poll.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_poll.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_rValueEntity": {
+					"type": "SEntityTemplateReference",
+					"value": "752caf536c103373"
+				}
+			},
+			"events": {
+				"PollTrue": {
+					"Send": [
+						"6ab2c5216a694e11"
+					]
+				}
+			}
+		},
+		"244df4ef05e55053": {
+			"parent": "7d39904d1dbec536",
+			"name": "play_sfx_pos_llama_insect_bush_lp",
+			"factory": "[modules:/zaudioevententity.class].pc_entitytype",
+			"blueprint": "[modules:/zaudioevententity.class].pc_entityblueprint",
+			"properties": {
+				"m_pMainEvent": {
+					"type": "ZRuntimeResourceID",
+					"value": {
+						"id": "[assembly:/sound/wwise/exportedwwisedata/events/loc_argentina/mission_llama/llama_global_outside/pos/play_sfx_pos_llama_insect_bush_lp.wwiseevent].pc_wwisebank",
+						"type": "normal"
+					}
+				},
+				"m_eCullingBehavior": {
+					"type": "AudioEventCullingBehavior",
+					"value": "AutoSendStop"
+				},
+				"m_bIsEnabled": {
+					"type": "bool",
+					"value": false
+				},
+				"m_aEmitters": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": [
+						"b90c41fdb50bc829"
+					]
+				}
+			}
+		},
+		"7d39904d1dbec536": {
+			"parent": null,
+			"name": "Tall_Grass",
+			"factory": "[modules:/zcompositeentity.class].pc_entitytype",
+			"blueprint": "[modules:/zcompositeentity.class].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"position": {
+							"x": -34.96455001831055,
+							"y": 2.289017915725708,
+							"z": -2.5443480014801025
+						}
+					}
+				}
+			},
+			"propertyAliases": {
+				"Sound_Enabled": [
+					{
+						"originalProperty": "m_bIsEnabled",
+						"originalEntity": "244df4ef05e55053"
+					}
+				],
+				"m_rParentArea": [
+					{
+						"originalProperty": "m_rParentArea",
+						"originalEntity": "7aa29e510d518663"
+					}
+				]
+			},
+			"exposedEntities": {
+				"Bush_Sound_Emitter": {
+					"isArray": false,
+					"refersTo": [
+						"b90c41fdb50bc829"
+					]
+				},
+				"SoundTriggerSweetener": {
+					"isArray": false,
+					"refersTo": [
+						"c63ac1b427812d85"
+					]
+				}
+			}
+		},
+		"cafe000007a11001": {
+			"parent": "7d39904d1dbec536",
+			"name": "Grass 1",
+			"factory": "[assembly:/_pro/environment/geometry/foliage/grass_cattail_a.wl2?/grass_cattail_b.prim].pc_entitytype",
+			"blueprint": "[assembly:/templates/geometrytemplatenocoll.template?/geomentity01.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 20
+						},
+						"position": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						}
+					}
+				},
+				"m_PrimitiveScale": {
+					"type": "SVector3",
+					"value": {
+						"x": 1,
+						"y": 1,
+						"z": 1
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "7d39904d1dbec536",
+					"postInit": true
+				}
+			}
+		},
+		"cafe000007a11002": {
+			"parent": "7d39904d1dbec536",
+			"name": "Grass 2",
+			"factory": "[assembly:/_pro/environment/geometry/foliage/grass_cattail_a.wl2?/grass_cattail_b.prim].pc_entitytype",
+			"blueprint": "[assembly:/templates/geometrytemplatenocoll.template?/geomentity01.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 75
+						},
+						"position": {
+							"x": 1.9,
+							"y": 1.3,
+							"z": 0
+						}
+					}
+				},
+				"m_PrimitiveScale": {
+					"type": "SVector3",
+					"value": {
+						"x": 0.95,
+						"y": 0.95,
+						"z": 0.95
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "7d39904d1dbec536",
+					"postInit": true
+				}
+			}
+		},
+		"cafe000007a11003": {
+			"parent": "7d39904d1dbec536",
+			"name": "Grass 3",
+			"factory": "[assembly:/_pro/environment/geometry/foliage/grass_cattail_a.wl2?/grass_cattail_b.prim].pc_entitytype",
+			"blueprint": "[assembly:/templates/geometrytemplatenocoll.template?/geomentity01.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": -50
+						},
+						"position": {
+							"x": -1.8,
+							"y": 1.2,
+							"z": 0
+						}
+					}
+				},
+				"m_PrimitiveScale": {
+					"type": "SVector3",
+					"value": {
+						"x": 1.05,
+						"y": 1.05,
+						"z": 1.05
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "7d39904d1dbec536",
+					"postInit": true
+				}
+			}
+		},
+		"cafe000007a11004": {
+			"parent": "7d39904d1dbec536",
+			"name": "Grass 4",
+			"factory": "[assembly:/_pro/environment/geometry/foliage/grass_cattail_a.wl2?/grass_cattail_b.prim].pc_entitytype",
+			"blueprint": "[assembly:/templates/geometrytemplatenocoll.template?/geomentity01.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 140
+						},
+						"position": {
+							"x": 1.8,
+							"y": -1.6,
+							"z": 0
+						}
+					}
+				},
+				"m_PrimitiveScale": {
+					"type": "SVector3",
+					"value": {
+						"x": 1,
+						"y": 1,
+						"z": 1
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "7d39904d1dbec536",
+					"postInit": true
+				}
+			}
+		},
+		"cafe000007a11005": {
+			"parent": "7d39904d1dbec536",
+			"name": "Grass 5",
+			"factory": "[assembly:/_pro/environment/geometry/foliage/grass_cattail_a.wl2?/grass_cattail_b.prim].pc_entitytype",
+			"blueprint": "[assembly:/templates/geometrytemplatenocoll.template?/geomentity01.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": -120
+						},
+						"position": {
+							"x": -1.6,
+							"y": -1.7,
+							"z": 0
+						}
+					}
+				},
+				"m_PrimitiveScale": {
+					"type": "SVector3",
+					"value": {
+						"x": 0.95,
+						"y": 0.95,
+						"z": 0.95
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "7d39904d1dbec536",
+					"postInit": true
+				}
+			}
+		},
+		"cafe000007a11006": {
+			"parent": "7d39904d1dbec536",
+			"name": "Grass 6",
+			"factory": "[assembly:/_pro/environment/geometry/foliage/grass_cattail_a.wl2?/grass_cattail_b.prim].pc_entitytype",
+			"blueprint": "[assembly:/templates/geometrytemplatenocoll.template?/geomentity01.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 5
+						},
+						"position": {
+							"x": 0,
+							"y": 2.5,
+							"z": 0
+						}
+					}
+				},
+				"m_PrimitiveScale": {
+					"type": "SVector3",
+					"value": {
+						"x": 0.9,
+						"y": 0.9,
+						"z": 0.9
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "7d39904d1dbec536",
+					"postInit": true
+				}
+			}
+		},
+		"cafe000007a11007": {
+			"parent": "7d39904d1dbec536",
+			"name": "Grass 7",
+			"factory": "[assembly:/_pro/environment/geometry/foliage/grass_cattail_a.wl2?/grass_cattail_b.prim].pc_entitytype",
+			"blueprint": "[assembly:/templates/geometrytemplatenocoll.template?/geomentity01.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 170
+						},
+						"position": {
+							"x": 0.2,
+							"y": -2.8,
+							"z": 0
+						}
+					}
+				},
+				"m_PrimitiveScale": {
+					"type": "SVector3",
+					"value": {
+						"x": 1,
+						"y": 1,
+						"z": 1
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "7d39904d1dbec536",
+					"postInit": true
+				}
+			}
+		},
+		"cafe000007a11008": {
+			"parent": "7d39904d1dbec536",
+			"name": "Grass 8",
+			"factory": "[assembly:/_pro/environment/geometry/foliage/grass_cattail_a.wl2?/grass_cattail_b.prim].pc_entitytype",
+			"blueprint": "[assembly:/templates/geometrytemplatenocoll.template?/geomentity01.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 95
+						},
+						"position": {
+							"x": 3.1,
+							"y": -0.2,
+							"z": 0
+						}
+					}
+				},
+				"m_PrimitiveScale": {
+					"type": "SVector3",
+					"value": {
+						"x": 0.9,
+						"y": 0.9,
+						"z": 0.9
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "7d39904d1dbec536",
+					"postInit": true
+				}
+			}
+		},
+		"cafe000007a11009": {
+			"parent": "7d39904d1dbec536",
+			"name": "Grass 9",
+			"factory": "[assembly:/_pro/environment/geometry/foliage/grass_cattail_a.wl2?/grass_cattail_b.prim].pc_entitytype",
+			"blueprint": "[assembly:/templates/geometrytemplatenocoll.template?/geomentity01.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": -85
+						},
+						"position": {
+							"x": -2.6,
+							"y": -0.2,
+							"z": 0
+						}
+					}
+				},
+				"m_PrimitiveScale": {
+					"type": "SVector3",
+					"value": {
+						"x": 0.95,
+						"y": 0.95,
+						"z": 0.95
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "7d39904d1dbec536",
+					"postInit": true
+				}
+			}
+		}
+	},
+	"propertyOverrides": [],
+	"overrideDeletes": [],
+	"pinConnectionOverrides": [],
+	"pinConnectionOverrideDeletes": [],
+	"externalScenes": [],
+	"quickEntityVersion": 3.2,
+	"extraFactoryReferences": [
+		{
+			"id": "[assembly:/geometry/g2/gizmos.wl2?/gizmo_trigger_01.prim].pc_prim",
+			"type": "normal"
+		},
+		{
+			"id": "[assembly:/_pro/environment/geometry/foliage/lavender_a.wl2?/lavender_b.prim].pc_prim",
+			"type": "normal"
+		}
+	],
+	"extraBlueprintReferences": [],
+	"comments": []
+}

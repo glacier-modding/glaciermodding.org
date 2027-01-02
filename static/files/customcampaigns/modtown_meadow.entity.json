@@ -1,0 +1,1412 @@
+{
+	"factory": "[assembly:/_pro/scenes/missions/hitman_campaign_demo/modtown_meadow.brick].pc_entitytype",
+	"blueprint": "[assembly:/_pro/scenes/missions/hitman_campaign_demo/modtown_meadow.brick].pc_entityblueprint",
+	"subType": "brick",
+	"rootEntity": "cafe000000000001",
+	"subEntities": {
+		"cafe000000000001": {
+			"parent": null,
+			"name": "Modtown Meadow",
+			"factory": "[modules:/zentity.class].pc_entitytype",
+			"blueprint": "[modules:/zentity.class].pc_entityblueprint"
+		},
+		"cafef34c07d8a2a8": {
+			"parent": "cafe000000000001",
+			"name": "Meadow",
+			"factory": "[modules:/zentity.class].pc_entitytype",
+			"blueprint": "[modules:/zentity.class].pc_entityblueprint"
+		},
+		"cafeb428a35dd145": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Meadow Ground 1",
+			"factory": "[assembly:/_pro/environment/templates/kits/suburban_house/suburban_ground_a.template?/suburban_ground_grass_8x8_a.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/environment/templates/kits/suburban_house/suburban_ground_a.template?/suburban_ground_grass_8x8_a.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"PFObstacle_Enabled": {
+					"type": "bool",
+					"value": false
+				},
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"position": {
+							"x": -8,
+							"y": -36,
+							"z": 0.02
+						}
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "cafed3731ff6ee59",
+					"postInit": true
+				}
+			}
+		},
+		"cafe8b71b1cbd517": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Meadow Ground 2",
+			"factory": "[assembly:/_pro/environment/templates/kits/suburban_house/suburban_ground_a.template?/suburban_ground_grass_8x8_a.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/environment/templates/kits/suburban_house/suburban_ground_a.template?/suburban_ground_grass_8x8_a.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"PFObstacle_Enabled": {
+					"type": "bool",
+					"value": false
+				},
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"position": {
+							"x": -8,
+							"y": -28,
+							"z": 0.02
+						}
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "cafed3731ff6ee59",
+					"postInit": true
+				}
+			}
+		},
+		"cafe58527c050fec": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Meadow Ground 3",
+			"factory": "[assembly:/_pro/environment/templates/kits/suburban_house/suburban_ground_a.template?/suburban_ground_grass_8x8_a.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/environment/templates/kits/suburban_house/suburban_ground_a.template?/suburban_ground_grass_8x8_a.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"PFObstacle_Enabled": {
+					"type": "bool",
+					"value": false
+				},
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"position": {
+							"x": -8,
+							"y": -20,
+							"z": 0.02
+						}
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "cafed3731ff6ee59",
+					"postInit": true
+				}
+			}
+		},
+		"cafe08d4a0df9f7e": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Meadow Ground 4",
+			"factory": "[assembly:/_pro/environment/templates/kits/suburban_house/suburban_ground_a.template?/suburban_ground_grass_8x8_a.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/environment/templates/kits/suburban_house/suburban_ground_a.template?/suburban_ground_grass_8x8_a.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"PFObstacle_Enabled": {
+					"type": "bool",
+					"value": false
+				},
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"position": {
+							"x": 0,
+							"y": -36,
+							"z": 0.02
+						}
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "cafed3731ff6ee59",
+					"postInit": true
+				}
+			}
+		},
+		"cafe1ff313cdbb12": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Meadow Ground 5",
+			"factory": "[assembly:/_pro/environment/templates/kits/suburban_house/suburban_ground_a.template?/suburban_ground_grass_8x8_a.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/environment/templates/kits/suburban_house/suburban_ground_a.template?/suburban_ground_grass_8x8_a.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"PFObstacle_Enabled": {
+					"type": "bool",
+					"value": false
+				},
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"position": {
+							"x": 0,
+							"y": -20,
+							"z": 0.02
+						}
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "cafed3731ff6ee59",
+					"postInit": true
+				}
+			}
+		},
+		"cafef9f9603f8575": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Meadow Ground 6",
+			"factory": "[assembly:/_pro/environment/templates/kits/suburban_house/suburban_ground_a.template?/suburban_ground_grass_8x8_a.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/environment/templates/kits/suburban_house/suburban_ground_a.template?/suburban_ground_grass_8x8_a.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"PFObstacle_Enabled": {
+					"type": "bool",
+					"value": false
+				},
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"position": {
+							"x": 8,
+							"y": -36,
+							"z": 0.02
+						}
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "cafed3731ff6ee59",
+					"postInit": true
+				}
+			}
+		},
+		"cafebac14ba8496a": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Meadow Ground 7",
+			"factory": "[assembly:/_pro/environment/templates/kits/suburban_house/suburban_ground_a.template?/suburban_ground_grass_8x8_a.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/environment/templates/kits/suburban_house/suburban_ground_a.template?/suburban_ground_grass_8x8_a.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"PFObstacle_Enabled": {
+					"type": "bool",
+					"value": false
+				},
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"position": {
+							"x": 8,
+							"y": -28,
+							"z": 0.02
+						}
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "cafed3731ff6ee59",
+					"postInit": true
+				}
+			}
+		},
+		"cafe518050ee58ff": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Meadow Ground 8",
+			"factory": "[assembly:/_pro/environment/templates/kits/suburban_house/suburban_ground_a.template?/suburban_ground_grass_8x8_a.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/environment/templates/kits/suburban_house/suburban_ground_a.template?/suburban_ground_grass_8x8_a.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"PFObstacle_Enabled": {
+					"type": "bool",
+					"value": false
+				},
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"position": {
+							"x": 8,
+							"y": -20,
+							"z": 0.02
+						}
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "cafed3731ff6ee59",
+					"postInit": true
+				}
+			}
+		},
+		"cafe67d535c40fd9": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Tall Grass 01",
+			"factory": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/tall_grass.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/tall_grass.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": -180
+						},
+						"position": {
+							"x": 11.3,
+							"y": -24.0,
+							"z": 0
+						}
+					}
+				},
+				"m_rParentArea": {
+					"type": "SEntityTemplateReference",
+					"value": "cafe30b5c77f6088",
+					"postInit": true
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "cafed3731ff6ee59",
+					"postInit": true
+				}
+			}
+		},
+		"cafe450f84ce8b84": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Tall Grass 02",
+			"factory": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/tall_grass.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/tall_grass.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": -103
+						},
+						"position": {
+							"x": 9.59,
+							"y": -19.31,
+							"z": 0
+						}
+					}
+				},
+				"m_rParentArea": {
+					"type": "SEntityTemplateReference",
+					"value": "cafe30b5c77f6088",
+					"postInit": true
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "cafed3731ff6ee59",
+					"postInit": true
+				}
+			}
+		},
+		"cafe6be528e7420d": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Tall Grass 03",
+			"factory": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/tall_grass.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/tall_grass.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": -26
+						},
+						"position": {
+							"x": 5.27,
+							"y": -16.81,
+							"z": 0
+						}
+					}
+				},
+				"m_rParentArea": {
+					"type": "SEntityTemplateReference",
+					"value": "cafe30b5c77f6088",
+					"postInit": true
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "cafed3731ff6ee59",
+					"postInit": true
+				}
+			}
+		},
+		"cafe91fc9623271c": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Tall Grass 04",
+			"factory": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/tall_grass.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/tall_grass.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 51
+						},
+						"position": {
+							"x": 0.35,
+							"y": -17.68,
+							"z": 0
+						}
+					}
+				},
+				"m_rParentArea": {
+					"type": "SEntityTemplateReference",
+					"value": "cafe30b5c77f6088",
+					"postInit": true
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "cafed3731ff6ee59",
+					"postInit": true
+				}
+			}
+		},
+		"cafe031c41a953a6": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Tall Grass 05",
+			"factory": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/tall_grass.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/tall_grass.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 128
+						},
+						"position": {
+							"x": -2.86,
+							"y": -21.5,
+							"z": 0
+						}
+					}
+				},
+				"m_rParentArea": {
+					"type": "SEntityTemplateReference",
+					"value": "cafe30b5c77f6088",
+					"postInit": true
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "cafed3731ff6ee59",
+					"postInit": true
+				}
+			}
+		},
+		"cafe2a1af091a36f": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Tall Grass 06",
+			"factory": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/tall_grass.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/tall_grass.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": -155
+						},
+						"position": {
+							"x": -2.86,
+							"y": -26.5,
+							"z": 0
+						}
+					}
+				},
+				"m_rParentArea": {
+					"type": "SEntityTemplateReference",
+					"value": "cafe30b5c77f6088",
+					"postInit": true
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "cafed3731ff6ee59",
+					"postInit": true
+				}
+			}
+		},
+		"cafed699a718c7a5": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Tall Grass 07",
+			"factory": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/tall_grass.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/tall_grass.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": -78
+						},
+						"position": {
+							"x": 0.35,
+							"y": -30.32,
+							"z": 0
+						}
+					}
+				},
+				"m_rParentArea": {
+					"type": "SEntityTemplateReference",
+					"value": "cafe30b5c77f6088",
+					"postInit": true
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "cafed3731ff6ee59",
+					"postInit": true
+				}
+			}
+		},
+		"cafe3a7f50183791": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Tall Grass 08",
+			"factory": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/tall_grass.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/tall_grass.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": -1
+						},
+						"position": {
+							"x": 5.27,
+							"y": -31.19,
+							"z": 0
+						}
+					}
+				},
+				"m_rParentArea": {
+					"type": "SEntityTemplateReference",
+					"value": "cafe30b5c77f6088",
+					"postInit": true
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "cafed3731ff6ee59",
+					"postInit": true
+				}
+			}
+		},
+		"cafe3783600625f5": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Tall Grass 09",
+			"factory": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/tall_grass.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/tall_grass.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 76
+						},
+						"position": {
+							"x": 9.59,
+							"y": -28.69,
+							"z": 0
+						}
+					}
+				},
+				"m_rParentArea": {
+					"type": "SEntityTemplateReference",
+					"value": "cafe30b5c77f6088",
+					"postInit": true
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "cafed3731ff6ee59",
+					"postInit": true
+				}
+			}
+		},
+		"cafed61231489ed1": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Tall Grass 10",
+			"factory": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/tall_grass.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/tall_grass.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 20
+						},
+						"position": {
+							"x": -5,
+							"y": -33,
+							"z": 0
+						}
+					}
+				},
+				"m_rParentArea": {
+					"type": "SEntityTemplateReference",
+					"value": "cafe30b5c77f6088",
+					"postInit": true
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "cafed3731ff6ee59",
+					"postInit": true
+				}
+			}
+		},
+		"cafeb2ec3764dd91": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Tall Grass 11",
+			"factory": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/tall_grass.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/tall_grass.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 70
+						},
+						"position": {
+							"x": 13,
+							"y": -33,
+							"z": 0
+						}
+					}
+				},
+				"m_rParentArea": {
+					"type": "SEntityTemplateReference",
+					"value": "cafe30b5c77f6088",
+					"postInit": true
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "cafed3731ff6ee59",
+					"postInit": true
+				}
+			}
+		},
+		"cafee0943c8b2ee1": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Tall Grass 12",
+			"factory": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/tall_grass.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/tall_grass.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": -40
+						},
+						"position": {
+							"x": 13,
+							"y": -15,
+							"z": 0
+						}
+					}
+				},
+				"m_rParentArea": {
+					"type": "SEntityTemplateReference",
+					"value": "cafe30b5c77f6088",
+					"postInit": true
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "cafed3731ff6ee59",
+					"postInit": true
+				}
+			}
+		},
+		"cafe1edada8f294e": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Tall Grass 13",
+			"factory": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/tall_grass.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/tall_grass.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 130
+						},
+						"position": {
+							"x": -5,
+							"y": -15,
+							"z": 0
+						}
+					}
+				},
+				"m_rParentArea": {
+					"type": "SEntityTemplateReference",
+					"value": "cafe30b5c77f6088",
+					"postInit": true
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "cafed3731ff6ee59",
+					"postInit": true
+				}
+			}
+		},
+		"cafe0bc901cf7ff8": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Tall Grass 14",
+			"factory": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/tall_grass.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/tall_grass.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"position": {
+							"x": 4,
+							"y": -34.4,
+							"z": 0
+						}
+					}
+				},
+				"m_rParentArea": {
+					"type": "SEntityTemplateReference",
+					"value": "cafe30b5c77f6088",
+					"postInit": true
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "cafed3731ff6ee59",
+					"postInit": true
+				}
+			}
+		},
+		"cafe65c5b213b66c": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Tall Grass 15",
+			"factory": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/tall_grass.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/tall_grass.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 90
+						},
+						"position": {
+							"x": -6.5,
+							"y": -24,
+							"z": 0
+						}
+					}
+				},
+				"m_rParentArea": {
+					"type": "SEntityTemplateReference",
+					"value": "cafe30b5c77f6088",
+					"postInit": true
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "cafed3731ff6ee59",
+					"postInit": true
+				}
+			}
+		},
+		"cafe66b6c05d41a3": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Tall Grass 16",
+			"factory": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/tall_grass.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/hitman_campaign_demo/setpieces.template?/tall_grass.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"position": {
+							"x": 14,
+							"y": -24,
+							"z": 0
+						}
+					}
+				},
+				"m_rParentArea": {
+					"type": "SEntityTemplateReference",
+					"value": "cafe30b5c77f6088",
+					"postInit": true
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "cafed3731ff6ee59",
+					"postInit": true
+				}
+			}
+		},
+		"cafe412c22a905a6": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Pond Water 1",
+			"factory": "[assembly:/_pro/environment/templates/kits/palace_garden/palace_garden_a.template?/palace_garden_water_plane_4x4_a.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/environment/templates/kits/palace_garden/palace_garden_a.template?/palace_garden_water_plane_4x4_a.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"position": {
+							"x": 4,
+							"y": -28,
+							"z": 0.09
+						}
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "cafed3731ff6ee59",
+					"postInit": true
+				}
+			}
+		},
+		"cafe941b7495ef21": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Pond Water 2",
+			"factory": "[assembly:/_pro/environment/templates/kits/palace_garden/palace_garden_a.template?/palace_garden_water_plane_4x4_a.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/environment/templates/kits/palace_garden/palace_garden_a.template?/palace_garden_water_plane_4x4_a.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"position": {
+							"x": 8,
+							"y": -28,
+							"z": 0.09
+						}
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "cafed3731ff6ee59",
+					"postInit": true
+				}
+			}
+		},
+		"cafe62cfd45f2e49": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Pond Water 3",
+			"factory": "[assembly:/_pro/environment/templates/kits/palace_garden/palace_garden_a.template?/palace_garden_water_plane_4x4_a.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/environment/templates/kits/palace_garden/palace_garden_a.template?/palace_garden_water_plane_4x4_a.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"position": {
+							"x": 4,
+							"y": -24,
+							"z": 0.09
+						}
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "cafed3731ff6ee59",
+					"postInit": true
+				}
+			}
+		},
+		"cafe2bc5e7a35532": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Pond Water 4",
+			"factory": "[assembly:/_pro/environment/templates/kits/palace_garden/palace_garden_a.template?/palace_garden_water_plane_4x4_a.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/environment/templates/kits/palace_garden/palace_garden_a.template?/palace_garden_water_plane_4x4_a.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"position": {
+							"x": 8,
+							"y": -24,
+							"z": 0.09
+						}
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "cafed3731ff6ee59",
+					"postInit": true
+				}
+			}
+		},
+		"cafee72c7dbfa585": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Cattails 01",
+			"factory": "[assembly:/_pro/environment/templates/foliage/grass_cattail_a.template?/grass_cattail_a.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/environment/templates/foliage/grass_cattail_a.template?/grass_cattail_a.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": -172
+						},
+						"position": {
+							"x": 8.35,
+							"y": -23.36,
+							"z": 0
+						}
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "cafed3731ff6ee59",
+					"postInit": true
+				}
+			}
+		},
+		"cafefa6d4bb4f12d": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Cattails 02",
+			"factory": "[assembly:/_pro/environment/templates/foliage/grass_cattail_a.template?/grass_cattail_c.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/environment/templates/foliage/grass_cattail_a.template?/grass_cattail_c.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": -107
+						},
+						"position": {
+							"x": 7.56,
+							"y": -21.41,
+							"z": 0
+						}
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "cafed3731ff6ee59",
+					"postInit": true
+				}
+			}
+		},
+		"cafe0eac9f9e6516": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Cattails 03",
+			"factory": "[assembly:/_pro/environment/templates/foliage/grass_cattail_a.template?/grass_cattail_a.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/environment/templates/foliage/grass_cattail_a.template?/grass_cattail_a.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": -42
+						},
+						"position": {
+							"x": 5.95,
+							"y": -20.06,
+							"z": 0
+						}
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "cafed3731ff6ee59",
+					"postInit": true
+				}
+			}
+		},
+		"cafe35944d368c1b": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Cattails 04",
+			"factory": "[assembly:/_pro/environment/templates/foliage/grass_cattail_a.template?/grass_cattail_c.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/environment/templates/foliage/grass_cattail_a.template?/grass_cattail_c.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 22
+						},
+						"position": {
+							"x": 3.89,
+							"y": -19.6,
+							"z": 0
+						}
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "cafed3731ff6ee59",
+					"postInit": true
+				}
+			}
+		},
+		"cafe1149fdbb8474": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Cattails 05",
+			"factory": "[assembly:/_pro/environment/templates/foliage/grass_cattail_a.template?/grass_cattail_a.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/environment/templates/foliage/grass_cattail_a.template?/grass_cattail_a.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 87
+						},
+						"position": {
+							"x": 1.86,
+							"y": -20.15,
+							"z": 0
+						}
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "cafed3731ff6ee59",
+					"postInit": true
+				}
+			}
+		},
+		"cafefb14f3883f9a": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Cattails 06",
+			"factory": "[assembly:/_pro/environment/templates/foliage/grass_cattail_a.template?/grass_cattail_c.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/environment/templates/foliage/grass_cattail_a.template?/grass_cattail_c.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 152
+						},
+						"position": {
+							"x": 0.32,
+							"y": -21.59,
+							"z": 0
+						}
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "cafed3731ff6ee59",
+					"postInit": true
+				}
+			}
+		},
+		"cafe9fab6464d279": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Cattails 07",
+			"factory": "[assembly:/_pro/environment/templates/foliage/grass_cattail_a.template?/grass_cattail_a.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/environment/templates/foliage/grass_cattail_a.template?/grass_cattail_a.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": -144
+						},
+						"position": {
+							"x": -0.38,
+							"y": -23.58,
+							"z": 0
+						}
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "cafed3731ff6ee59",
+					"postInit": true
+				}
+			}
+		},
+		"cafe5cb52c61e3a5": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Cattails 08",
+			"factory": "[assembly:/_pro/environment/templates/foliage/grass_cattail_a.template?/grass_cattail_c.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/environment/templates/foliage/grass_cattail_a.template?/grass_cattail_c.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": -79
+						},
+						"position": {
+							"x": -0.08,
+							"y": -25.66,
+							"z": 0
+						}
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "cafed3731ff6ee59",
+					"postInit": true
+				}
+			}
+		},
+		"cafe5dfa4e4b5bec": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Cattails 09",
+			"factory": "[assembly:/_pro/environment/templates/foliage/grass_cattail_a.template?/grass_cattail_a.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/environment/templates/foliage/grass_cattail_a.template?/grass_cattail_a.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": -14
+						},
+						"position": {
+							"x": 1.16,
+							"y": -27.36,
+							"z": 0
+						}
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "cafed3731ff6ee59",
+					"postInit": true
+				}
+			}
+		},
+		"cafea7f48f6fd9d1": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Cattails 10",
+			"factory": "[assembly:/_pro/environment/templates/foliage/grass_cattail_a.template?/grass_cattail_c.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/environment/templates/foliage/grass_cattail_a.template?/grass_cattail_c.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 51
+						},
+						"position": {
+							"x": 3.05,
+							"y": -28.3,
+							"z": 0
+						}
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "cafed3731ff6ee59",
+					"postInit": true
+				}
+			}
+		},
+		"cafeef2335c4f0c5": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Cattails 11",
+			"factory": "[assembly:/_pro/environment/templates/foliage/grass_cattail_a.template?/grass_cattail_a.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/environment/templates/foliage/grass_cattail_a.template?/grass_cattail_a.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 115
+						},
+						"position": {
+							"x": 5.16,
+							"y": -28.25,
+							"z": 0
+						}
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "cafed3731ff6ee59",
+					"postInit": true
+				}
+			}
+		},
+		"cafe38c105996098": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Cattails 12",
+			"factory": "[assembly:/_pro/environment/templates/foliage/grass_cattail_a.template?/grass_cattail_c.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/environment/templates/foliage/grass_cattail_a.template?/grass_cattail_c.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": -180
+						},
+						"position": {
+							"x": 7.0,
+							"y": -27.22,
+							"z": 0
+						}
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "cafed3731ff6ee59",
+					"postInit": true
+				}
+			}
+		},
+		"cafe13def63f0ecd": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Cattails 13",
+			"factory": "[assembly:/_pro/environment/templates/foliage/grass_cattail_a.template?/grass_cattail_a.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/environment/templates/foliage/grass_cattail_a.template?/grass_cattail_a.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": -115
+						},
+						"position": {
+							"x": 8.15,
+							"y": -25.46,
+							"z": 0
+						}
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "cafed3731ff6ee59",
+					"postInit": true
+				}
+			}
+		},
+		"cafe3653dd707d86": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Pond Water Volume",
+			"factory": "[modules:/zboxvolumeentity.class].pc_entitytype",
+			"blueprint": "[modules:/zboxvolumeentity.class].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"position": {
+							"x": 4,
+							"y": -24,
+							"z": -0.35
+						}
+					}
+				},
+				"m_vGlobalSize": {
+					"type": "SVector3",
+					"value": {
+						"x": 7.8,
+						"y": 7.8,
+						"z": 1.4
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "fffffffffffffffe",
+					"postInit": true
+				}
+			}
+		},
+		"cafe6ae3bbb21af8": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Pond Splash",
+			"factory": "[assembly:/_pro/effects/templates/water/fx_water_dumpbody_splash.template?/fx_water_dumpbody.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/effects/templates/water/fx_water_dumpbody_splash.template?/fx_water_dumpbody.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"rotation": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"position": {
+							"x": 4,
+							"y": -24,
+							"z": 0.09
+						}
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "fffffffffffffffe",
+					"postInit": true
+				}
+			},
+			"subsets": {
+				"AudioEmitters": [
+					"fffffffffffffffe"
+				]
+			}
+		},
+		"cafeca13fcf4ec3d": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Pond Splash Sound",
+			"factory": "[assembly:/templates/sound/customsoundtemplates.template?/dumpbody_watersplash.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/templates/sound/customsoundtemplates.template?/dumpbody_watersplash.entitytemplate].pc_entityblueprint",
+			"subsets": {
+				"AudioEmitters": [
+					"fffffffffffffffe"
+				]
+			}
+		},
+		"cafe7b5d18808155": {
+			"parent": "cafef34c07d8a2a8",
+			"name": "Pond Drowning",
+			"factory": "[modules:/zwatersplashgenerator.class].pc_entitytype",
+			"blueprint": "[modules:/zwatersplashgenerator.class].pc_entityblueprint",
+			"properties": {
+				"m_WaterSplashEffect": {
+					"type": "SEntityTemplateReference",
+					"value": "cafe6ae3bbb21af8",
+					"postInit": true
+				},
+				"m_bDrownEvent": {
+					"type": "bool",
+					"value": true
+				},
+				"m_aWaterVolumes": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": [
+						"cafe3653dd707d86"
+					],
+					"postInit": true
+				}
+			},
+			"events": {
+				"SplashAtPos": {
+					"SetPlaybackPosition": [
+						"cafeca13fcf4ec3d"
+					]
+				}
+			}
+		},
+		"cafed3731ff6ee59": {
+			"parent": "cafe000000000001",
+			"name": "Your 000_Outside",
+			"factory": "[modules:/zentity.class].pc_entitytype",
+			"blueprint": "[modules:/zentity.class].pc_entityblueprint"
+		},
+		"cafe30b5c77f6088": {
+			"parent": "cafe000000000001",
+			"name": "Your AIAreaWorldEntity",
+			"factory": "[modules:/zentity.class].pc_entitytype",
+			"blueprint": "[modules:/zentity.class].pc_entityblueprint"
+		}
+	},
+	"propertyOverrides": [],
+	"overrideDeletes": [],
+	"pinConnectionOverrides": [],
+	"pinConnectionOverrideDeletes": [],
+	"externalScenes": [],
+	"quickEntityVersion": 3.2,
+	"extraFactoryReferences": [],
+	"extraBlueprintReferences": [],
+	"comments": []
+}

@@ -287,46 +287,11 @@ Just as before, teleport the guard into the room and lure him with a distraction
 We can see that the guard avoids the new chair now.
 
 ## Making a new release
-Since we've made a lot of changes, let's commit our changes to the `create-scenario-and-scene` branch, merge that into the `next-release` branch, and make a new release from both of our new feature commits.
-
-In WebStorm, click the terminal button, and on the terminal, enter:
-```batch
-git commit -am "Created scenario, scene, and added navp and airg"
+The mission can be played now, so let's make a new version of the mod. In GlacierKit, open the `Git` tab, choose `New feature` for the type, and enter this message:
 ```
-Press enter and then enter:
-```batch
-git push -u origin head
+add the scene of the bank mission
 ```
-As before, click the new pull request link, create the pull request based on the `next-release` branch, `Squash & Merge` with the message being `feat: Created scenario, scene, and added navp and airg`, and delete the branch when prompted.
-
-Now go back to the repo's main page on GitHub, and click the `New Pull Request` button on the yellow bar on top for the `next-release` branch. Create the PR.
-
-This time, just use a regular `Create a Merge commit`, which will include both of your `feat:` commits rather than squashing them. The message here isn't as important, but you don't need to include `feat:`.
-
-Go ahead and delete the `next-release` branch when prompted as well.
-
-The GitHub actions workflow will run and create a new release for your mod.
-
-Back in WebStorm, let's clean up those branches. Enter:
-```batch
-git checkout main
-```
-Then:
-```batch
-git pull
-```
-Then:
-```batch
-git branch -D create-scenario-and-scene
-```
-Then:
-```batch
-git branch -d next-release
-```
-Next we will be adding an NPC so enter:  
-```batch
-git checkout -b Add-NPC
-```
+Then click `Commit and sync`. This uploads our earlier local commit as well, so both of them will be in the changelog of the new release.
 
 ## Next Steps
 Now that we can have NPCs use our custom level geometry, let's add a new NPC that will be our target.
