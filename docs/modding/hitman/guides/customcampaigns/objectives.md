@@ -35,19 +35,18 @@ Open the Modtown mission. For each of the three, click `New objective`, choose w
 
 | Objective | `What to do` | Then |
 |---|---|---|
-| Get the kill list | `Pick up an item` | For `Item`, choose the UUID of the kill list. The editor shows it instead of the name, as our item has no `Name`. |
+| Get the kill list | `Pick up an item` | For `Item`, choose `Kill List`. |
 | Eliminate Super Sidekick | `Eliminate someone (state machine, for optional targets)` | For `Who`, choose `Super Sidekick`. |
 | Destroy the rubber duck | `An event from the scene` | For the name of the event, enter `RubberDuckDestroyed`. |
 
 Then click on each of them, and fill in the rest:
 
 1. For the kill list and the duck, change the name, the `Briefing text`, and the `Text during the mission`. You can take the texts from the JSON below.
-2. For Super Sidekick and the duck, tick `Optional`. The mission menu doesn't say that an objective is optional, so start the name of the duck's objective with `(Optional)`.
-3. Give the duck's objective an image. The others have one already. If the tile is still empty after that, choose the image once more.
+2. For Super Sidekick and the duck, tick `Optional`. The mission menu doesn't say that an objective is optional, so start their names with `(Optional)`. This only changes the objective, and not the character.
+3. Give Super Sidekick's objective a `Long briefing text`, such as his description. That's what the menu shows when the player opens it.
+4. Give the duck's objective an image. The others have one already.
 
 `On the loading screen` is already ticked, so they also show while the mission is loading. For Super Sidekick, `Shown as a target` is ticked as well.
-
-> Don't change the name of Super Sidekick's objective on its tile. It's the name of the character, so that would rename him everywhere. To add `(Optional)` to it, go to `Play`, open `Contract as JSON`, and change the `BriefingName` of his objective to `(Optional) Super Sidekick`. Add the `LongBriefingText` there too, which you can find [below](#an-optional-kill).
 
 ![editor_objectives.jpg](/img/customcampaigns/editor_objectives.jpg)
 
