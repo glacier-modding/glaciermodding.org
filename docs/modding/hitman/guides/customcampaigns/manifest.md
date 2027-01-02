@@ -27,14 +27,7 @@ Using either GlacierKit or a text editor or an IDE like WebStorm, Edit the `mani
   "data": {
     "contentFolders": ["shared"],
     "blobFolders": ["blobs"],
-    "localisation": {
-      "UI_HITMAN_CAMPAIGN_DEMO": { "english": "Hitman Campaign Demo" },
-      "UI_STORY": { "english": "Story" },
-      "UI_BANK_DESC": { "english": "I need to take out Target McTargetface." },
-      "UI_BANK_TITLE": { "english": "Bank mission" },
-      "UI_STARTING_LOCATION_BANK_CEO_OFFICE_DEFAULT_NAME": { "english": "CEO's Office" },
-      "UI_STARTING_LOCATION_BANK_CEO_OFFICE_DESC": { "english": "47 has made his way to the CEO's office." }
-    }
+    "localisation": {}
   }
 }
 ```
@@ -50,9 +43,9 @@ Change `Hitman Campaign Demo` in the `name` field to your campaign's name if you
 * Everything that the mod puts in the game is in the `data` field:
   * The value of the `contentFolders` field is the folder that we will store most of our modded files in, for instance scene entity json files.
   * The `blobFolders` is a list containing the folder that we will use to store and reference binary files like images. You can also add sounds and videos here as well, but we will just be focusing on images for now.
-  * The value of the `localisation` field is an object that defines a map from keys to a map from languages to the text in that language.
+  * The value of the `localisation` field is an object that defines a map from keys to a map from languages to the text in that language. It's still empty, as we'll add each text on the page that needs it.
 * For this mod, we will not be adding any options, but if you wanted to add those, you could add an `options` field with a list of options, and each can have its own `data` with its own content folders.
 * There is no need to list the game files or scenes that the mod uses. Simple Mod Framework finds the custom scenes through the mission contracts that we'll make, and makes sure that everything they use is loaded.
 
 ## Next Steps
-Next, lets update the `storyconfig.json` file to add our mod's campaign to the Campaign Menu.
+Next, let's add our mod's campaign to the Campaign Menu.

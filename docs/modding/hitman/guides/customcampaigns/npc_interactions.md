@@ -10,6 +10,19 @@ For this tutorial, we will add a second NPC who follows the first one around. Th
 ## Adding a second NPC
 Super Targetman needs someone to talk to: his sidekick.
 
+### With the Campaign Editor
+1. Go to `Characters`, and add a `New character` named `Super Sidekick`.
+2. Change the description to `Super Sidekick works for Super Targetman, and meets with him in Modtown. The sidekick's outfit makes a good disguise.`
+3. Give him an image. The briefing shows it later on.
+4. Click `Save`.
+
+His `Repository` and `Outfit` UUIDs are next to him. You'll need them for the NPC [in the scene](#in-the-scene).
+
+:::info Under the hood
+This is what the editor has added to the files. To do it by hand instead, follow these steps.
+:::
+
+### In the repository
 Open the `hitman_campaign_demo.repository.json` file, click on the `New item` button, and replace the contents of the new item with:
 ```json
 {
@@ -46,6 +59,9 @@ In the repository file, add another new item, for his outfit:
 ```
 Press the save button.
 
+The briefing shows the picture from his repository entry, so he needs one as well. Make a picture of him of 693 x 517 pixels, like we did for Super Targetman, and save it as `blobs/images/campaign_demo/modtown/super_sidekick.jpg`.
+
+### In the scene
 In the `scenario_modtown.entity.json` file, right-click on the `Scenario_Modtown > NPCs` node and create an entity named `Super Sidekick`. Replace everything after the `parent` field with:
 ```json
 	"name": "Super Sidekick",
@@ -104,8 +120,6 @@ In the `scenario_modtown.entity.json` file, right-click on the `Scenario_Modtown
 }
 ```
 Replace `[SUPER SIDEKICK'S REPOSITORY ENTRY UUID]` with the UUID of his repository entry, and `[SUPER SIDEKICK'S OUTFIT'S REPOSITORY ENTRY UUID]` with the UUID of his outfit's entry, here and in the repository.
-
-The briefing shows the picture from his repository entry, so he needs one as well. Make a picture of him of 693 x 517 pixels, like we did for Super Targetman, and save it as `blobs/images/campaign_demo/modtown/super_sidekick.jpg`.
 
 ## Giving him his own look
 On the [Creating a new NPC](npc_new.md) page, we made an outfit out of one from the game. We can make another one much faster by copying our own.

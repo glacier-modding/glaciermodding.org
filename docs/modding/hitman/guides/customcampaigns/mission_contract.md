@@ -5,7 +5,28 @@ description: Mission Contracts
 
 # Mission Contract
 
-For this tutorial, we will go over creating a custom mission contract.
+For this tutorial, we will go over creating a custom mission contract. It has the title, the briefing, the objectives, and everything else that the game needs to know about the mission.
+
+## With the Campaign Editor
+The contract is already there, so we only have to fill in the rest. On the `Campaigns` page, click on the image of the `Bank` mission.
+
+1. Click on the title, and change it to `Bank mission`.
+2. Click on the briefing below `Objectives`, and change it to `I need to take out Target McTargetface.`
+3. Go to `Play`, and give the mission an image, which is the tile in the menu. Here is an example that you can use:  
+   ![bank_tile_template.jpg](/img/customcampaigns/bank_tile_template.jpg)
+4. Click `Save`.
+
+![editor_play.jpg](/img/customcampaigns/editor_play.jpg)
+
+`Play` also shows the path of the scene, `assembly:/_pro/scenes/missions/hitman_campaign_demo/mission_bank/scene_bank.entity`. It says that the scene isn't in the mod yet, which is right, as we'll make it on the next page.
+
+The mission doesn't have any objectives yet. We'll add one when we have a target.
+
+To see what the mission looks like in the game, go on with [Deploying the mod](#deploying-the-mod).
+
+:::info Under the hood
+The next sections show what's in the mission contract. If you've used the editor, there's nothing left to do there. You can also see the whole contract in the editor: open `Contract as JSON` at the bottom of `Play`. To do it by hand instead, follow these steps.
+:::
 
 ## Creating the `mission_bank.contract.json` file
 
@@ -59,13 +80,19 @@ Set the `CreatorUserId` to your personal `CreatorUserId` if there is one that yo
 
 Press the save button.
 
+Then add the texts for the title and the briefing to the `localisation` section of the `manifest.json` file:
+```json
+"UI_BANK_TITLE": { "english": "Bank mission" },
+"UI_BANK_DESC": { "english": "I need to take out Target McTargetface." }
+```
+
 ## Create the mission tile image
 In the `blobs/images/campaign_demo` folder, create a new folder named `bank`, and in that folder, create a new image file for named `tile.jpg` with a resolution of 693 by 517.
 ![bank_tile_template.jpg](/img/customcampaigns/bank_tile_template.jpg)
 > Here is an example you can use for the `tile.jpg` file 
 
-## Deploying mod
-Let's deploy the mod and see what it looks like. In Simple Mod Framework, go to the `Mods` page, click `Enable` next to the mod if it isn't enabled yet, and then click `Apply Mods`. The bank mission's scene doesn't exist yet, so you can ignore a warning about that.
+## Deploying the mod
+Let's deploy the mod and see what it looks like. In Simple Mod Framework, go to the `Mods` page, click `Enable` next to the mod if it isn't enabled yet, and then click `Apply Mods`. If you've used the Campaign Editor, the mod has a Peacock plugin. As plugins can run any code on the user's computer, Simple Mod Framework asks for permission first, so allow it. The bank mission's scene doesn't exist yet, so you can ignore a warning about that.
 
 Go to the `Campaigns` tab and you will see the new `Hitman Campaign Demo` campaign.
 

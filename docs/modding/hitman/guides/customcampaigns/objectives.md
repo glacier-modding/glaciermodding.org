@@ -30,6 +30,35 @@ These are the most important fields of an objective:
 
 `Definition` is a state machine. The objective begins in the `Start` state, and it's done when it gets to the `Success` state. There is also a `Failure` state, for objectives that can fail.
 
+## With the Campaign Editor
+Open the Modtown mission. For each of the three, click `New objective`, choose what has to happen, and click `Next`:
+
+| Objective | `What to do` | Then |
+|---|---|---|
+| Get the kill list | `Pick up an item` | For `Item`, choose the UUID of the kill list. The editor shows it instead of the name, as our item has no `Name`. |
+| Eliminate Super Sidekick | `Eliminate someone (state machine, for optional targets)` | For `Who`, choose `Super Sidekick`. |
+| Destroy the rubber duck | `An event from the scene` | For the name of the event, enter `RubberDuckDestroyed`. |
+
+Then click on each of them, and fill in the rest:
+
+1. For the kill list and the duck, change the name, the `Briefing text`, and the `Text during the mission`. You can take the texts from the JSON below.
+2. For Super Sidekick and the duck, tick `Optional`. The mission menu doesn't say that an objective is optional, so start the name of the duck's objective with `(Optional)`.
+3. Give the duck's objective an image. The others have one already. If the tile is still empty after that, choose the image once more.
+
+`On the loading screen` is already ticked, so they also show while the mission is loading. For Super Sidekick, `Shown as a target` is ticked as well.
+
+> Don't change the name of Super Sidekick's objective on its tile. It's the name of the character, so that would rename him everywhere. To add `(Optional)` to it, go to `Play`, open `Contract as JSON`, and change the `BriefingName` of his objective to `(Optional) Super Sidekick`. Add the `LongBriefingText` there too, which you can find [below](#an-optional-kill).
+
+![editor_objectives.jpg](/img/customcampaigns/editor_objectives.jpg)
+
+`How it gets completed` is the logic. To see it as JSON, click `Show the JSON`. You can also change it there, for anything that the list doesn't have.
+
+The editor puts the objectives in the mission contract and in the Peacock plugin. The duck itself, and the event that it sends, are in the scene. So you still need the steps under [The rubber duck](#the-rubber-duck) and [Sending the event](#sending-the-event).
+
+:::info Under the hood
+The JSON of the objectives below is what the editor makes, and the explanations are about how it works. To write it by hand instead, follow these steps.
+:::
+
 ## The required kill
 Open the `shared/Mission Contracts/mission_modtown.contract.json` file. We made this objective on the [Creating a New Mission](scene_new.md) page already:
 ```json

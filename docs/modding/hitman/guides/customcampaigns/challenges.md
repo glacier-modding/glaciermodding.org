@@ -36,6 +36,44 @@ Challenges come from the server, so they only work with Peacock. Offline, the ga
 ## How a challenge works
 A challenge has a `Definition`, which is a state machine like the ones on the [Creating Objectives](objectives.md) page. It gets the same events, and it's done when it gets to `Success`. So if you can make an objective, you can make a challenge.
 
+## With the Campaign Editor
+1. Go to `Destinations`, open `Modtown`, and go to `Challenges`.
+2. Click `New challenge`. Enter the name and the description from the table above, choose the category, and click `Add`.
+3. For `How it gets completed`, choose what the player has to do, and fill in the fields below it.
+4. Set the `Reward (mastery XP)`, and give it an image.
+
+![editor_challenges.jpg](/img/customcampaigns/editor_challenges.jpg)
+
+These are the ones that we need:
+
+| Challenge | Category | `How it gets completed` |
+|---|---|---|
+| `No More Sidekick` | `Assassination` | `Eliminate someone` |
+| `Sitting Duck` | `Assassination` | `Eliminate someone in a place`, with the events `TargetEnteredDuckRoom` and `TargetLeftDuckRoom` |
+| `Duck and Cover` | `Assassination` | `Eliminate someone with an item` |
+| `Bring Down the House` | `Assassination` | `Eliminate someone with a trap` |
+| `Sleeping with the Fishes` | `Feats` | `Eliminate someone in a place, in a certain way`, with `Drowning` and the events `TargetCameToPond` and `TargetLeftPond` |
+| `Chameleon` | `Discovery` | `Wear every disguise` |
+| `Duck Season` | `Feats` | `An event from the scene`, which is `RubberDuckDestroyed` |
+| `Wrong Number` | `Feats` | `An event from the scene`, which is `PhoneMeetingStarted` |
+| `Let's keep goin'!` | `Feats` | `Leave through an exit` |
+| `Boxed In` | `Feats` | `Knock someone out with an item, then hide them` |
+
+The others only take two clicks:
+
+* `Add Versatile Assassin` adds the five challenges for different kinds of kills, and the one for doing all of them.
+* `Add the classics` adds Silent Assassin, Suit Only, Sniper Assassin and the like. Their names start with the one of the mission, so shorten them to `Modtown`.
+
+For an item, a trap, an exit or a disguise that the editor doesn't list, enter the UUID. They're the same ones as in the sections below.
+
+To see a challenge as JSON, or to write one that isn't in the list, click `Show the JSON`.
+
+Two things are still up to you. The events for the places come from [trigger volumes in the scene](#killing-someone-in-a-certain-place), and a [redacted challenge](#a-redacted-challenge) has to be changed in the plugin.
+
+:::info Under the hood
+The rest of this page shows what each challenge looks like in the plugin, and how it works. To write them by hand instead, follow these steps.
+:::
+
 ## The first challenge
 In the plugin, below the lines for the starting locations, add a list for the challenges:
 ```js

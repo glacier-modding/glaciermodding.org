@@ -25,6 +25,28 @@ Like challenges, mastery comes from the server, so this only works with Peacock.
 
 > When playing offline, nothing is locked.
 
+## With the Campaign Editor
+First, add the suit, so that it can be a reward:
+
+1. Go to `Career > Suits`, and click `New suit`. Enter `Super Sidekick`, and click `Add`.
+2. Now change its name to `Super Sidekick's Suit`, and its description to `An open jacket, a long tie and a bowler hat. Every hero needs a sidekick.` As we've entered the short name first, its ID is `TOKEN_OUTFIT_HERO_SUPER_SIDEKICK`, like on this page.
+3. Give it an image.
+
+Do the same for Super Targetman's suit. Then add the levels:
+
+1. Go to `Destinations`, open `Modtown`, and go to `Mastery`.
+2. Choose each reward from the table under `Add a reward from this mod…`.
+3. Set the `Highest level` to `10` and the `XP per level` to `4500`, and check the `Level` of each reward. Next to it, the editor shows whether the challenges give enough XP.
+4. Click `Save`.
+
+![editor_mastery.jpg](/img/customcampaigns/editor_mastery.jpg)
+
+The editor can't make the outfit that 47 wears. You still need the three files from [A suit as a reward](#a-suit-as-a-reward), and the `localisedLines` from [The texts](#the-texts). Your suit has a UUID of its own, so replace `b39a3c77-a41c-4c6a-901f-3df8a77d522f` with its `Repository` UUID in the patch file and in the `localisedLines`. For Super Targetman's suit, replace `e4b6a0d2-7c35-4f18-9a6e-52d8c1f3b907`.
+
+:::info Under the hood
+The rest of this page shows what's in the plugin and in the other files. To do it by hand instead, follow these steps.
+:::
+
 ## Adding the levels
 In the plugin, below the challenges, add this:
 ```js

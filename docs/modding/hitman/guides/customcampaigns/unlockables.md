@@ -10,6 +10,10 @@ For this tutorial, we will go over creating an unlockables file.
 ## Brief overview of the Unlockables File
 The Unlockables file contains metadata about, well, you guessed it, things that can be unlocked. This includes things like starting locations, outfits, and locations.
 
+:::info Under the hood
+If you've added the starting location with the Campaign Editor, it's in the `.unlockables.json` file already, and there's nothing to do on this page. You can see it in the editor under `Career > Unlockables`. To do it by hand instead, follow these steps.
+:::
+
 ## Creating and modifying an Unlockables File
 In GlacierKit, on the `Game content` tab, search for unlockables. Open the `assembly:/_pro/online/default/offlineconfig/config.unlockables` file, and click the `Open in editor` button. You will see the Unlockables entries.
 ![unlockables.jpg](/img/customcampaigns/unlockables.jpg)

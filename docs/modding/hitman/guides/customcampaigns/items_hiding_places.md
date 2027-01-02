@@ -148,6 +148,8 @@ This is a copy of the entry with the UUID `c50f7a57-9e72-4029-b6f5-5ca125ee44ed`
     "UI_MODTOWN_KILL_LIST_DESC": { "english": "A USB stick with the names of everybody that Super Targetman wants gone." }
 ```
 
+> The Campaign Editor can't make new items yet, but it knows the ones in your repository. After you've added it, `Kill List` is on the `Items` page, where you can change its name, description and image, and copy its UUID. If the editor was already open, close the mod there and open it again.
+
 ### Putting it in his pocket
 Right-click on the `NPCs > Super Targetman` node and create an entity named `Kill List Key`:
 ```json

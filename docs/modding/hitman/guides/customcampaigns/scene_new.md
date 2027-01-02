@@ -16,6 +16,56 @@ For this new mission we'll start it off relatively simple, just a flat floor wit
 
 > Remember to make small, incremental changes, and to save, deploy, launch the mission, and commit your changes if they are successful. Keep in mind that sometimes the mod will crash on deployment or mission launching if there is a resource that is being referenced but has not been created yet. If you have created all the required resources, double check all the factories and blueprints, and be wary of whether it includes the square brackets (`[` and `]`) and subsequent extension, and whether that extension includes the `pc_` or not.   
 
+## With the Campaign Editor
+First, we'll make everything that the menus need: the destination, the mission, its starting location and its target.
+
+1. On the `Campaigns` page, click `New mission`. For the name, enter `Modtown`, and for the destination, choose `New destination…`. Click `Add`.
+2. For the country, enter `Modlandia`, and for the city, `Modtown`. Click `Add the mission`, and the new mission opens.
+3. Change the title to `Modtown Throwdown mission`, and the briefing to `I need to take out Super Targetman.`
+4. Go to `Planning`, and add a starting location named `Outside`, with the description `47 has made his way outside in Modtown.`
+5. Go to `Characters`, and add `Super Targetman`, with the description `Super Targetman is the villain of Modlandia.` He doesn't do much yet, but he will later on, so add to that text whenever he gets a new habit that helps the player.
+6. Go back to the mission, and add a `New objective` for eliminating him, like in the [last mission](npc_new.md).
+7. Go to `Destinations`, open `Modtown`, and go to `Details`. Under `Mission location`, change the title to `Modtown Throwdown`.
+8. Click `Save`.
+
+![editor_destination.jpg](/img/customcampaigns/editor_destination.jpg)
+
+The images are still missing. The `Issues` page lists them, and `Show` takes you to the place where you can choose each one:
+
+![editor_issues.jpg](/img/customcampaigns/editor_issues.jpg)
+
+For now, let's reuse the ones from the bank mission. When you have pictures of your own, this is how large they should be:
+
+| Image | Size |
+|---|---|
+| Tiles, starting locations and characters | 693 x 517 |
+| Backgrounds | Large enough for the whole screen, such as 1920 x 1080 |
+
+The mission also needs an exit, which the editor can't add yet. Open the planning contract in the `shared/Planning Contracts/modtown` folder. It's the only file in there. Change its `Exits` list to this:
+```json
+	"Exits": [
+		{
+			"id": "[NEW GENERATED EXIT UUID]",
+			"WorldTransform": "0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0",
+			"RequireKey": false
+		}
+	],
+```
+Replace `[NEW GENERATED EXIT UUID]` with a new UUID generated using GlacierKit. The exit then shows on the `Planning` page of the mission, too.
+
+Then go on with [Creating a new Scene and Scenario](#creating-a-new-scene-and-scenario). You'll need these UUIDs for it. Click on one in the editor to copy it:
+
+| In this guide | In the editor |
+|---|---|
+| The starting location's UUID | `Repository`, on the `Planning` page of the mission |
+| The exit's UUID | Under `Exits`, on the same page |
+| Super Targetman's UUID, and the one of his outfit | `Repository` and `Outfit`, on the `Characters` page |
+| The hash of the planning contract, `001421449C722898` | The name of the planning contract's file, without `.JSON` |
+
+:::info Under the hood
+The next sections show what the editor has added to the files. To do it by hand instead, follow these steps.
+:::
+
 ## Adding a new Location and Parent Location
 Since we are making a new mission from scratch, not based on any existing mission, let's also make a new Location and Parent Location for it, so that it will show up in the Destinations tab. This mainly involves updating the manifest and unlockables, and adding some new images.
 

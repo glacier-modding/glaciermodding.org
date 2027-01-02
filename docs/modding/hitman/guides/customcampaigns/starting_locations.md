@@ -23,8 +23,23 @@ We made our first one on the [Creating a New Mission](scene_new.md) page. Each s
 | Mission contract | That it belongs to this mission. |
 | Planning contract | Where it is on the map in the planning screen. |
 
+### With the Campaign Editor
+The Campaign Editor does all of them except the scene:
+
+1. Open the Modtown mission, and go to `Planning`.
+2. Click `New starting location`, and enter `Inside the House`.
+3. Change the description to `47 works undercover as a member of the staff.`, and give it an image.
+4. Enter its position on the map: `17.3`, `1.5` and `0`. That's the position in the scene.
+5. Click `Save`.
+
+![editor_starting_locations.jpg](/img/customcampaigns/editor_starting_locations.jpg)
+
+Click on the `Repository` UUID to copy it. That's the `[UUID OF THE STARTING LOCATION]` for the scene.
+
+The editor doesn't have a field for the disguise yet. So open the unlockables file, look for the `Unlockable ID` that the editor shows, and change `Equip`, as shown under [In the unlockables](#in-the-unlockables).
+
 ### In the scene
-In the `scenario_modtown.entity.json` file, right-click on the `Gameplay > Starting locations` node and create an entity named `Inside the House`:
+This part is always done in GlacierKit. In the `scenario_modtown.entity.json` file, right-click on the `Gameplay > Starting locations` node and create an entity named `Inside the House`:
 ```json
 	"name": "Inside the House",
 	"factory": "[assembly:/_pro/design/levelflow.template?/herospawn.entitytemplate].pc_entitytype",
@@ -66,7 +81,11 @@ In the `scenario_modtown.entity.json` file, right-click on the `Gameplay > Start
 }
 ```
 
-Generate a new UUID in the `Text tools` of GlacierKit, and use it for `[UUID OF THE STARTING LOCATION]`, here and everywhere below. `m_bDefaultHeroSpawn` and `m_bPreferredHeroSpawn` are `false`, because `Outside` is still the default.
+For `[UUID OF THE STARTING LOCATION]`, use the one from the Campaign Editor. If you do it by hand, generate a new UUID in the `Text tools` of GlacierKit, and use it here and everywhere below. `m_bDefaultHeroSpawn` and `m_bPreferredHeroSpawn` are `false`, because `Outside` is still the default.
+
+:::info Under the hood
+The next three parts show what the editor has added to the files. To do it by hand instead, follow these steps.
+:::
 
 ### In the repository
 Add a new item with that UUID to the repository file of our mod:
@@ -521,7 +540,7 @@ And the key, in the `Gameplay > Items > Keys and Keycards` node:
 
 It lies on the desk in the guardhouse, next to the rubber duck. So 47 has to go into the hostile area to leave in style.
 
-Add the exit to the `Exits` list of the planning contract, too. `RequireKey` shows a key next to it:
+Add the exit to the `Exits` list of the planning contract, too. The Campaign Editor shows the exits on the `Planning` page of the mission, but can't add new ones yet. `RequireKey` shows a key next to it:
 ```json
 {
 	"id": "[UUID OF THE EXIT]",
@@ -738,6 +757,12 @@ The cabinet is an empty shell, and the drawers are separate. The top one is pull
 }
 ```
 
+In the Campaign Editor, go to `Planning`, click `New stash`, and enter `Behind the Reception`. For the size, choose `Small items`, and click `Add`. Change its description, give it an image, and enter its position on the map: `27`, `22` and `0`. Then use its `Repository` UUID for the `m_sId` in the scene.
+
+:::info Under the hood
+The rest of this part shows what the editor has added to the files. To do it by hand instead, follow these steps.
+:::
+
 It needs a repository entry:
 ```json
 {
@@ -838,7 +863,9 @@ That one is only for small items. For a sniper rifle, there is another template:
 
 The case is 12 centimeters above the position of this template, so we put the template that much below the roof. The case lies on the floor then, and has its own prompt, so it needs neither a drawer nor an interaction place.
 
-It needs a repository entry and texts, like the first one. What makes it a large one is the `Subtype` of the unlockable:
+In the Campaign Editor, add another stash named `On the Tower`. This time, choose `Large items` for the size. Its position is `27.5`, `-25` and `19`.
+
+By hand, it needs a repository entry and texts, like the first one. What makes it a large one is the `Subtype` of the unlockable:
 ```json
 "AGENCYPICKUP_MODTOWN_TOWER": {
 	"Guid": "[NEW UUID]",
@@ -873,7 +900,7 @@ And in the planning contract, `AllowLargerItems` and `AllowOutfits` are `true`:
 ## Testing
 Redeploy, and start the mission from the menu. The planning screen should let you choose between six starting locations, and have two places for smuggled items.
 
-* If a starting location isn't in the list, check that its UUID is the same in all five places.
+* If a starting location isn't in the list, check that its UUID is the same in all five places. The `Issues` page of the Campaign Editor checks all of them except the scene.
 * If 47 doesn't have the right clothes on, check the name in `Equip`. It has to be an unlockable of the game, or one of our own.
 
 To compare your files with a working example, look at [scenario_modtown.entity.json](https://github.com/dbierek/HitmanCampaignDemo/blob/main/modland/scenario_modtown.entity.json) in the Hitman Campaign Demo mod.

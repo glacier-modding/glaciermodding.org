@@ -39,7 +39,7 @@ In GlacierKit, right-click the `bank` folder and click `New File` and set the na
 Right click [Scenario brick](/files/customcampaigns/empty_scenario_brick.entity.json) and press `Save link as...` and save it into your `bank` folder with a name of `scenario_bank.entity.json`.
 
 ## Setting the factory and blueprint for the scene
-Now we have our scene and scenario files, but the game doesn't know to tie them to the IOI strings that we created. We can fix that by setting the `Factory` and `Blueprint` for these files.
+Now we have our scene and scenario files, but the game doesn't know to tie them to the IOI strings that we created. The one of the scene has to be the same as in the mission contract. In the Campaign Editor, that's `Scene` on the `Play` page of the mission. We can fix that by setting the `Factory` and `Blueprint` for these files.
 
 In GlacierKit, click on the `scene_bank.entity.json` file, switch to the `Metadata` tab, and in the `Factory` text field enter:  
 `[assembly:/_pro/scenes/missions/hitman_campaign_demo/mission_bank/scene_bank.entity].pc_entitytemplate`  

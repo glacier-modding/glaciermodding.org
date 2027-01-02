@@ -6,7 +6,31 @@ description: Creating a new NPC
 # Creating a new NPC
 For this tutorial, we will go over how to create a new NPC that will be used as a target.
 
-Building off our Bank mission, let's make a new target named `Target McTargetface`. First we'll need to update the `manifest.json` file to add some `localisation` strings.
+Building off our Bank mission, let's make a new target named `Target McTargetface`. First he needs an entry in the repository, and an objective in the mission.
+
+## With the Campaign Editor
+1. Go to `Characters`, click `New character`, enter `Target McTargetface`, and click `Add`.
+2. Click on the description, and change it to `Target McTargetface is the new CEO of the Milton-Fitzpatrick Bank.` This is the intel about the target, which the player can read in the mission menu and in the notebook. So write down there what a player should know: who this is, what they do, and where they go.
+3. Give him an image. You can use this placeholder:  
+   ![target_mc_targetface_template.jpg](/img/customcampaigns/target_mc_targetface_template.jpg)
+4. Go to `Campaigns`, open the `Bank mission`, and click `New objective`.
+5. For `What to do`, choose `Eliminate someone`, and click `Next`. For `Who`, choose `Target McTargetface`, and click `Add`.
+6. Click `Save`.
+
+![editor_objective.jpg](/img/customcampaigns/editor_objective.jpg)
+
+On the `Characters` page, he has two UUIDs. We need both of them on this page, so you can copy them from there:
+
+| In the editor | In this guide |
+|---|---|
+| `Repository` | The NPC's UUID, for the `RepositoryId` of the NPC |
+| `Outfit` | The outfit's UUID, for the `m_OutfitRepositoryID` of the NPC and the `m_sId` of the outfit |
+
+The outfit and the NPC himself are in the scene, so we'll make those in GlacierKit. Go on with [Creating a new Outfit file](#creating-a-new-outfit-file).
+
+:::info Under the hood
+The next sections show what the editor has added to the files: the texts, two entries in the repository, and the objective. To do it by hand instead, follow these steps.
+:::
 
 ## Updating the Manifest file 
 Our new NPC needs to have a name and description added to the manifest file so that the menus will be able to display them.
@@ -20,7 +44,6 @@ In full, it should now look like this:
 ```json
     "localisation": {
       "UI_HITMAN_CAMPAIGN_DEMO": { "english": "Hitman Campaign Demo" },
-      "UI_STORY": { "english": "Story" },
       "UI_BANK_DESC": { "english": "I need to take out Target McTargetface." },
       "UI_BANK_TITLE": { "english": "Bank mission" },
       "UI_STARTING_LOCATION_BANK_CEO_OFFICE_DEFAULT_NAME": { "english": "CEO's Office" },
