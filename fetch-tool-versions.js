@@ -23,6 +23,7 @@ const repos = [
     "glacier-modding/primport",
     "glacier-modding/io_scene_glacier",
     "atampy25/glacierkit",
+    "dbierek/HitmanCampaignEditor",
     "OrfeasZ/ZHMModSDK",
     "hitman-rs/simple-mod-framework",
 ]
